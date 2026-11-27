@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Government Intervention</title>
+<style>:root{
+  --bg:#f5f3ee; --surface:#fff; --ink:#17212b; --muted:#566573; --line:#d9d4c7; --soft:#eef2f5;
+  --accent:#2b5d7c; --accent-ink:#fff; --accent-soft:#e0ecf3;
+  --good:#1d7a4c; --good-soft:#dff2e7; --bad:#b3372f; --bad-soft:#f9e2df; --warn:#a85d00; --warn-soft:#fbead2;
+  --k:#1f5fa8; --a:#1d7a4c; --n:#7a3fa0; --e:#b25a00;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 90px}
+h1,h2,h3{font-family:var(--serif);line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:-.015em}
+h2{font-size:1.45rem;margin:26px 0 10px}
+h3{font-size:1.12rem;margin:18px 0 6px}
+p{margin:0 0 .8em}
+.eyebrow{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:68ch;margin-top:8px}
+header.top{padding:6px 0 14px}
+.tablist{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;padding-top:8px}
+.tablist button{font:600 .9rem var(--sans);padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tablist button:hover{color:var(--ink)}
+.tablist button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tablist button:focus-visible,.b:focus-visible,summary:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[role=tabpanel][hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.card.big{background:var(--accent-soft);border-color:var(--accent)}
+.card h3:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid2>.card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+.grid3>.card{margin:0}
+.formula{font:600 1.05rem var(--mono);background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;overflow-x:auto}
+.kw{font-weight:700;color:var(--accent)}
+table.t{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+table.t th,table.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.tw{overflow-x:auto}
+.b{font:700 .9rem var(--sans);padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.b:hover{background:var(--soft)}
+.b.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.b:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:.88rem;color:var(--muted)}
+.pill{display:inline-block;font:700 .72rem var(--sans);padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);vertical-align:middle}
+.tip{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.tip b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.warn{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+/* stepper */
+.stp{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0 14px}
+.stp svg{display:block;width:100%;height:auto;background:var(--surface)}
+.stp-cap{padding:12px 16px;background:var(--ink);color:var(--bg);font-size:1.02rem;min-height:3.6em}
+.stp-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px}
+.stp-dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.stp-dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font:700 .72rem var(--sans);cursor:pointer;padding:0}
+.stp-dots button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stp-dots button.done{border-color:var(--accent);color:var(--accent)}
+/* svg theme classes */
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .ax{stroke:var(--ink);stroke-width:2;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;fill:none}
+svg .lbl{font-size:13px}
+svg .sm{font-size:11.5px;fill:var(--muted)}
+svg .bd{font-weight:700}
+svg .c1{stroke:var(--accent);stroke-width:3.5;fill:none}
+svg .c2{stroke:var(--bad);stroke-width:3.5;fill:none}
+svg .c3{stroke:var(--good);stroke-width:3.5;fill:none}
+svg .c4{stroke:var(--warn);stroke-width:3.5;fill:none}
+svg .f1{fill:var(--accent);opacity:.18} svg .f2{fill:var(--bad);opacity:.18} svg .f3{fill:var(--good);opacity:.2} svg .f4{fill:var(--warn);opacity:.22}
+svg .dash{stroke-dasharray:6 5}
+svg .t1{fill:var(--accent)} svg .t2{fill:var(--bad)} svg .t3{fill:var(--good)} svg .t4{fill:var(--warn)}
+svg .dot1{fill:var(--accent)} svg .dot2{fill:var(--bad)} svg .dot3{fill:var(--good)} svg .dot4{fill:var(--warn)}
+/* sliders */
+.sl{margin:10px 0}
+.sl label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem}
+.sl output{font:600 .9rem var(--mono);color:var(--accent)}
+.sl input{width:100%;accent-color:var(--accent);margin:6px 0}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.readout div{border-top:3px solid var(--accent);background:var(--surface);padding:8px 10px;border-radius:0 0 8px 8px;border:1px solid var(--line);border-top:3px solid var(--accent)}
+.readout small{display:block;font:700 .66rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.readout strong{font:700 1.25rem var(--mono);font-variant-numeric:tabular-nums}
+.verdict{padding:10px 14px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent);font-weight:600;margin:8px 0}
+/* classify / match */
+.cls .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:10px;min-height:54px;background:var(--soft)}
+.cls .buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.cls .bk{border:2px solid var(--line);border-radius:10px;padding:8px;min-height:84px;background:var(--surface)}
+.cls .bk h4{margin:0 0 6px;font:700 .82rem var(--sans);color:var(--accent)}
+.cls .bk .slot{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.cls .bk.over,.cls .pool.over{border-color:var(--accent);background:var(--accent-soft)}
+.chip{font:600 .88rem var(--sans);padding:6px 11px;border-radius:8px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);cursor:grab;user-select:none;text-align:left}
+.chip.sel{background:var(--accent);color:var(--accent-ink)}
+.chip.ok{border-color:var(--good);background:var(--good-soft)}
+.chip.no{border-color:var(--bad);background:var(--bad-soft)}
+.cls .msg,.ord .msg,.calc .msg{font-weight:700;margin:8px 0}
+.match .bk h4{font-size:.9rem;color:var(--ink)}
+/* order */
+.ord ol{list-style:none;margin:10px 0;padding:0;counter-reset:o}
+.ord li{counter-increment:o;display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);cursor:grab}
+.ord li::before{content:counter(o);font:700 .8rem var(--mono);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.ord li.ok{border-color:var(--good);background:var(--good-soft)} .ord li.no{border-color:var(--bad);background:var(--bad-soft)}
+.ord li.drag{opacity:.4}
+.ord li span{flex:1}
+.ord li button{padding:2px 8px}
+/* quiz */
+.qz .q{margin:0 0 16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.qz .q p.qt{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;font:500 .95rem var(--sans);padding:9px 12px;margin:5px 0;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)} .opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.why{display:none;margin-top:8px;font-size:.92rem;padding:8px 12px;background:var(--soft);border-radius:8px}
+.q.done .why{display:block}
+.score{font:700 1.05rem var(--sans);margin:10px 0}
+/* calc */
+.calc .q{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:12px}
+.calc input[type=number],.calc input[type=text]{width:130px;padding:7px 10px;font:600 1rem var(--mono);border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc .sol{display:none;margin-top:8px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:.93rem}
+.calc .sol.show{display:block}
+.calc .fb{font-weight:700;margin-left:8px}
+.calc .fb.ok{color:var(--good)} .calc .fb.no{color:var(--bad)}
+/* cards */
+.fc{perspective:900px;max-width:520px}
+.fc .face{min-height:170px;display:grid;place-items:center;text-align:center;padding:20px;border-radius:14px;border:2px solid var(--accent);background:var(--surface);cursor:pointer;font-size:1.1rem}
+.fc .face.back{background:var(--accent-soft)}
+.fc .face small{display:block;font:700 .66rem var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+/* exam Qs */
+details.eq{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.eq>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.eq>summary::-webkit-details-marker{display:none}
+details.eq>summary::before{content:"▸";color:var(--accent)}
+details.eq[open]>summary::before{content:"▾"}
+details.eq .body{padding:4px 18px 16px}
+.mark{font:700 .72rem var(--mono);background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:99px}
+.cmd{font:700 .72rem var(--sans);background:var(--warn-soft);color:var(--warn);padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.ans{border-left:4px solid var(--accent);padding:6px 14px;margin:10px 0;background:var(--soft);border-radius:0 8px 8px 0}
+.mk{border-bottom:2px solid currentColor;padding-bottom:1px}
+.mk[data-t]::after{content:" [" attr(data-t) "]";font:700 .64rem var(--sans);vertical-align:super;opacity:.85}
+.mk.k{color:var(--k)} .mk.a{color:var(--a)} .mk.n{color:var(--n)} .mk.e{color:var(--e)}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;margin:6px 0}
+.key span{display:inline-flex;gap:5px;align-items:center}
+.key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.key .k i{background:var(--k)} .key .a i{background:var(--a)} .key .n i{background:var(--n)} .key .e i{background:var(--e)}
+.rw{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 16px;margin-bottom:12px}
+.rw h3{margin:0 0 4px}
+.rw .use{margin-top:8px;padding:8px 12px;background:var(--accent-soft);border-radius:8px;font-size:.93rem}
+.rw .use b{color:var(--accent)}
+ul.tips{list-style:none;padding:0;margin:0}
+ul.tips li{padding:10px 14px;margin-bottom:8px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;background:var(--surface)}
+ul.tips li b{color:var(--warn)}
+@media (max-width:640px){.tablist{position:static}}
+@media print{.tablist{display:none}[role=tabpanel][hidden]{display:block}.stp-ctl{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.stp{scroll-margin-top:70px}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Edexcel A-Level Economics A · 9EC0 · Theme 1 · 1.4</div>
+  <h1>Government Intervention</h1>
+  <p class="lead">Taxes, subsidies, price controls, permits, state provision, information and regulation: how governments try to correct market failure, and why intervention may sometimes make things worse.</p>
+</header>
+
+<nav class="tablist" role="tablist" aria-label="Sections">
+  <button role="tab" data-p="learn">Learn</button>
+  <button role="tab" data-p="watch">Watch</button>
+  <button role="tab" data-p="explore">Explore</button>
+  <button role="tab" data-p="practise">Practise</button>
+  <button role="tab" data-p="real">Real world</button>
+  <button role="tab" data-p="exam">Exam questions</button>
+  <button role="tab" data-p="tips">Tips &amp; keywords</button>
+</nav>
+
+<!-- LEARN -->
+<section id="learn" role="tabpanel">
+  <div class="card big">
+    <h3>The big idea</h3>
+    <p>Intervention aims to move a market towards the <span class="kw">social optimum</span>. If it ends up reducing net social welfare, that is <span class="kw">government failure</span>. Spec 1.4.1 and 1.4.2.</p>
+  </div>
+
+  <h2>1.4.1 Indirect taxation</h2>
+  <p>A tax can <b>internalise an external cost</b>: the producer or consumer pays it, so the decision takes it into account. A <b>specific</b> tax is a fixed sum per unit; an <b>ad valorem</b> tax is a percentage of price.</p>
+  <svg id="taxStatic" viewBox="0 0 760 400" role="img" aria-label="A tax equal to the external cost moves output to the social optimum"></svg>
+  <p>A tax equal to the marginal external cost at the optimum shifts MPC up to MSC. Output falls from Q1 to Q2 and the welfare loss is removed.</p>
+  <div class="grid2">
+    <div class="card"><h3>Strengths</h3><ul><li>Uses the price mechanism; buyers and sellers still choose</li><li>Raises revenue that could fund clean alternatives</li><li>Gives a continuing incentive to cut the harm</li></ul></div>
+    <div class="card"><h3>Limits</h3><ul><li>The external cost is hard to value</li><li>Little effect on quantity if demand is inelastic</li><li>May be regressive</li><li>May encourage smuggling or relocation abroad</li></ul></div>
+  </div>
+
+  <h2>Subsidies</h2>
+  <p>A subsidy lowers cost and price to encourage goods with external benefits.</p>
+  <svg id="subStatic" viewBox="0 0 760 400" role="img" aria-label="A subsidy raises consumption to the social optimum"></svg>
+  <p>The subsidy shifts supply down from MPC to MPC − subsidy. Consumption rises from Q1 to Q2, where MSB = MSC.</p>
+  <div class="grid2">
+    <div class="card"><h3>Strengths</h3><ul><li>Makes beneficial goods more affordable</li><li>Keeps consumer choice and private supply</li><li>May help an industry gain economies of scale</li></ul></div>
+    <div class="card"><h3>Limits</h3><ul><li>Opportunity cost to taxpayers</li><li>Hard to set the right amount</li><li>Firms may become inefficient or keep part of it</li><li>Little effect if demand is inelastic</li></ul></div>
+  </div>
+
+  <h2>Maximum and minimum prices</h2>
+  <div class="grid2">
+    <div class="card"><h3>Maximum price (ceiling)</h3><p>A legal limit that price may not exceed, used to keep essentials affordable. It only has an effect if set <b>below</b> equilibrium.</p><svg id="maxStatic" viewBox="0 0 760 400" role="img" aria-label="Maximum price causing excess demand"></svg><p class="note">Excess demand may bring queues, rationing, falling quality or illegal markets.</p></div>
+    <div class="card"><h3>Minimum price (floor)</h3><p>A legal limit below which price may not fall, used to support incomes or discourage consumption. It only has an effect if set <b>above</b> equilibrium.</p><svg id="minStatic" viewBox="0 0 760 400" role="img" aria-label="Minimum price causing excess supply"></svg><p class="note">Excess supply may have to be bought, stored or destroyed, at a cost to the government.</p></div>
+  </div>
+
+  <h2>Other methods</h2>
+  <h3>Tradable pollution permits</h3>
+  <p>The government sets a <b>cap</b> on total emissions and issues permits to that level. Firms that can cut pollution cheaply do so and sell spare permits; firms that find it costly buy them. Reducing the cap raises the permit price.</p>
+  <svg id="permitStatic" viewBox="0 0 760 400" role="img" aria-label="Permit market where a lower cap raises the price"></svg>
+  <div class="tw"><table class="t">
+    <tr><th>Method</th><th>How it works</th><th>Strengths</th><th>Limits</th></tr>
+    <tr><td><b>Tradable permits</b></td><td>Cap and trade</td><td>Certain total quantity; cuts made where cheapest</td><td>Cap may be too generous; volatile price; monitoring costs</td></tr>
+    <tr><td><b>State provision of public goods</b></td><td>Funded from taxation, supplied by the state or contracted out</td><td>Overcomes free riding</td><td>Hard to know how much to provide; opportunity cost; possible inefficiency</td></tr>
+    <tr><td><b>Provision of information</b></td><td>Labels, campaigns, league tables</td><td>Narrows information gaps; keeps choice; fairly cheap</td><td>May be ignored; slow; habits persist</td></tr>
+    <tr><td><b>Regulation</b></td><td>Laws, bans, standards, enforced by regulators</td><td>Direct and clear; useful where harm is severe</td><td>Costly to enforce; blunt; may give no incentive to go beyond the standard</td></tr>
+  </table></div>
+
+  <h2>1.4.2 Government failure</h2>
+  <p><span class="kw">Government failure</span> occurs when intervention results in a <b>net welfare loss</b>: the costs created are greater than the benefits gained.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Cause</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td><b>Distortion of price signals</b></td><td>Intervention stops prices reflecting demand and supply</td><td>A minimum price keeps farmers producing unwanted output</td></tr>
+    <tr><td><b>Unintended consequences</b></td><td>Behaviour changes in ways that were not planned</td><td>A high tax leads to smuggling</td></tr>
+    <tr><td><b>Excessive administrative costs</b></td><td>Running and enforcing a policy costs more than it gains</td><td>A complex grant scheme with heavy paperwork</td></tr>
+    <tr><td><b>Information gaps</b></td><td>The government lacks the knowledge to set the right level</td><td>A pollution tax set far above the true external cost</td></tr>
+  </table></div>
+  <div class="warn"><b class="h">Failure or just a cost?</b>Every policy has costs. It is government failure only if net welfare is lower than it would have been without the intervention, or the intervention creates a welfare loss on balance.</div>
+</section>
+
+<!-- WATCH -->
+<section id="watch" role="tabpanel" hidden>
+  <p>Press Play, or click the numbered steps.</p>
+  <h2>1 · A maximum price and its side effects</h2><div id="stA"></div>
+  <h2>2 · Tightening a pollution cap</h2><div id="stB"></div>
+</section>
+
+<!-- EXPLORE -->
+<section id="explore" role="tabpanel" hidden>
+  <h2>Lab · Find the right tax</h2>
+  <p>Production causes an external cost of £24 per unit. Set the tax and watch the welfare loss. Too much intervention can be as costly as too little.</p>
+  <div class="card">
+    <div id="slTax"></div>
+    <svg id="optSvg" viewBox="0 0 760 400" role="img" aria-label="Adjustable corrective tax diagram"></svg>
+    <div class="verdict" id="optOut" aria-live="polite"></div>
+  </div>
+  <h2>Lab · Set a price control</h2>
+  <div class="card">
+    <div class="row" id="ctrlBtns" role="group" aria-label="Type of price control"></div>
+    <div id="slCtrl"></div>
+    <svg id="ctrlSvg" viewBox="0 0 760 400" role="img" aria-label="Adjustable price control diagram"></svg>
+    <div class="verdict" id="ctrlOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- PRACTISE -->
+<section id="practise" role="tabpanel" hidden>
+  <h2>1 · Which policy is this?</h2>
+  <div id="cl1" class="card"></div>
+  <h2>2 · Which cause of government failure?</h2>
+  <div id="cl2" class="card"></div>
+  <h2>3 · Match the policy to the problem</h2>
+  <div id="m1" class="card"></div>
+  <h2>4 · Build the chain: rent ceiling</h2>
+  <div id="o1" class="card"></div>
+  <h2>5 · Calculations</h2>
+  <div id="ca1"></div>
+  <h2>6 · Multiple choice</h2>
+  <div id="qz1"></div>
+</section>
+
+<!-- REAL WORLD -->
+<section id="real" role="tabpanel" hidden>
+  <p class="note">Descriptions are kept general and based on widely reported events. Check current figures before quoting numbers in an exam.</p>
+  <div class="rw"><h3>Emissions trading</h3><p>The EU began its Emissions Trading System in 2005, and the UK has run its own scheme since 2021. In the EU's first phase too many permits were issued and the price fell close to zero; later reforms tightened supply and prices rose considerably.</p><div class="use"><b>Exam use:</b> Tradable permits, the importance of the cap and government information gaps.</div></div>
+  <div class="rw"><h3>The energy price cap</h3><p>Great Britain's energy regulator, Ofgem, has capped the unit rates and standing charges on default tariffs since 2019. In 2022 wholesale costs rose so far that the government also spent heavily to hold down household bills.</p><div class="use"><b>Exam use:</b> A maximum price with a protective aim. Evaluate: supplier failures, weaker incentive to switch, cost to taxpayers.</div></div>
+  <div class="rw"><h3>Berlin's rent cap</h3><p>Berlin introduced a rent cap in 2020. Studies reported lower rents in covered flats but fewer advertised for let. Germany's constitutional court struck the law down in 2021 on the grounds that the city lacked the power to pass it.</p><div class="use"><b>Exam use:</b> Maximum price: gains for sitting tenants against shortages for newcomers.</div></div>
+  <div class="rw"><h3>Europe's butter mountains</h3><p>Under the Common Agricultural Policy, guaranteed prices encouraged farmers to produce far more than consumers bought, and large stocks of butter, grain and other food built up, notably in the 1970s and 1980s.</p><div class="use"><b>Exam use:</b> Minimum prices distort signals and create costly surpluses.</div></div>
+  <div class="rw"><h3>The push towards diesel cars</h3><p>From the early 2000s UK vehicle taxes favoured lower carbon dioxide emissions, which encouraged diesel. Diesel cars worsened local air pollution, and policy was later changed.</p><div class="use"><b>Exam use:</b> Unintended consequences from targeting one externality and missing another.</div></div>
+  <div class="rw"><h3>The smoking ban</h3><p>England banned smoking in enclosed public places and workplaces in 2007. Exposure to second-hand smoke fell. Some pubs reported lower trade.</p><div class="use"><b>Exam use:</b> Regulation to cut external costs of consumption, with effects on different agents.</div></div>
+</section>
+
+<!-- EXAM -->
+<section id="exam" role="tabpanel" hidden>
+  <h2>Exam-style questions</h2>
+  <p>Written in the style of Edexcel Paper 1. Open each question for reminders, a model answer and common mistakes. Answers are colour-coded to the mark scheme. These are practice questions, not past-paper wording.</p>
+  <div class="key"><span class="k"><i></i>Knowledge (K)</span><span class="a"><i></i>Application (A)</span><span class="n"><i></i>Analysis (N)</span><span class="e"><i></i>Evaluation (E)</span></div>
+
+  <details class="eq"><summary>Q1 <span class="cmd">Calculate</span> <span class="mark">4 marks</span> A government sets a minimum price of £8 per unit. At this price 500 units are demanded and 800 are supplied. The government buys the surplus. Calculate the cost to the government and the total revenue of producers.</summary><div class="body">
+    <div class="tip"><b class="h">Reminder</b>The surplus is supply minus demand. Producers sell everything they supply.</div>
+    <div class="ans"><span class="mk k" data-t="K">Surplus = quantity supplied − quantity demanded.</span> <span class="mk a" data-t="A">800 − 500 = 300 units.</span> <span class="mk a" data-t="A">Government cost = 300 × £8 = £2,400.</span> <span class="mk n" data-t="N">Producers sell 500 units to consumers and 300 to the government, so total revenue = 800 × £8 = £6,400.</span></div>
+  </div></details>
+
+  <details class="eq"><summary>Q2 <span class="cmd">Examine</span> <span class="mark">8 marks</span> Examine how tradable pollution permits may reduce carbon emissions from steel producers. <small>(KAA 6 + evaluation 2)</small></summary><div class="body">
+    <div class="ans"><p><span class="mk k" data-t="K">A permit scheme caps total emissions and lets firms trade the right to pollute.</span> <span class="mk a" data-t="A">Each steel maker must hold a permit for every tonne it emits.</span> <span class="mk n" data-t="N">Emitting now has a price, so a firm able to cut emissions for less than that price has an incentive to invest in cleaner furnaces and sell spare permits.</span> <span class="mk n" data-t="N">As the cap is lowered, permits become scarcer and dearer, so more cuts become worthwhile and total emissions fall to the cap.</span></p>
+    <p><span class="mk e" data-t="E">However, if too many permits are issued the price may be too low to change behaviour.</span> <span class="mk e" data-t="E">Higher costs could also push production to countries without a scheme, so global emissions might fall by less.</span></p></div>
+  </div></details>
+
+  <details class="eq"><summary>Q3 <span class="cmd">Assess</span> <span class="mark">10 marks</span> Assess whether a minimum price per unit of alcohol is likely to reduce the harm from excessive drinking. <small>(KAA 6 + evaluation 4)</small></summary><div class="body">
+    <div class="tip"><b class="h">Reminder</b>Diagram with the floor above equilibrium. Think about which drinkers and which drinks.</div>
+    <div class="ans"><p><span class="mk k" data-t="K">A minimum price is a legal floor; it binds if above the market price.</span> <span class="mk a" data-t="A">It raises the price of cheap, strong drinks in shops while leaving most pub prices unchanged.</span> <span class="mk n" data-t="N">Quantity demanded of the cheapest products contracts, which may reduce health problems and external costs such as crime and pressure on hospitals.</span> <span class="mk n" data-t="N">The effect is targeted at products often bought by heavy drinkers.</span></p>
+    <p><span class="mk e" data-t="E">However, dependent drinkers may have price inelastic demand and cut spending on food instead.</span> <span class="mk e" data-t="E">The extra revenue goes to sellers, not the government. It is likely to reduce harm among moderately price-sensitive heavy drinkers, but its success depends on the level chosen and on support services for the most dependent.</span></p></div>
+  </div></details>
+
+  <details class="eq"><summary>Q4 <span class="cmd">Discuss</span> <span class="mark">12 marks</span> Discuss whether providing information is a better way than regulation to reduce consumption of unhealthy food. <small>(KAA 8 + evaluation 4)</small></summary><div class="body">
+    <div class="ans"><p><span class="mk k" data-t="K">Consumers may over-consume unhealthy food because of information gaps.</span> <span class="mk a" data-t="A">Clear front-of-pack labels show sugar, salt and fat at a glance.</span> <span class="mk n" data-t="N">Better informed shoppers can judge private costs more accurately, so demand may shift left, while those who still prefer the product keep their choice.</span> <span class="mk n" data-t="N">Regulation, such as limits on ingredients or advertising to children, changes what is sold or seen directly, so it may work even when people do not read labels.</span></p>
+    <p><span class="mk n" data-t="N">Firms may reformulate to meet a legal limit, cutting harm across a whole market, but inspection and enforcement add costs.</span> <span class="mk e" data-t="E">Information may be weak where habit is strong or computation is difficult.</span> <span class="mk e" data-t="E">Regulation could reduce choice or be set at the wrong level. Neither is better in every case: information is a low-cost first step, while regulation is likely to be more effective where the audience is children or the harm is large. Used together they may achieve more.</span></p></div>
+  </div></details>
+
+  <details class="eq"><summary>Q5 <span class="cmd">Discuss</span> <span class="mark">15 marks</span> A city government is considering a maximum rent on private flats. Discuss whether this is likely to lead to government failure. <small>(KAA 9 + evaluation 6)</small></summary><div class="body">
+    <div class="tip"><b class="h">Reminder</b>Define government failure, use the diagram, name causes, then weigh gains against losses.</div>
+    <div class="ans"><p><span class="mk k" data-t="K">Government failure is intervention that results in a net welfare loss.</span> <span class="mk n" data-t="N">A rent ceiling below equilibrium causes quantity demanded to extend and quantity supplied to contract, creating excess demand.</span> <span class="mk a" data-t="A">Landlords may sell flats or switch to short holiday lets.</span> <span class="mk n" data-t="N">The price signal that would encourage new supply is distorted, and newcomers may face queues, informal payments or poorly maintained homes.</span> <span class="mk n" data-t="N">Policing the limit adds administrative costs.</span></p>
+    <p><span class="mk e" data-t="E">However, sitting tenants gain lower rents and greater security, and may be able to stay near work and school.</span> <span class="mk e" data-t="E">If supply is very inelastic in the short run, the fall in quantity could be small at first. It grows as supply becomes more elastic over time.</span> <span class="mk e" data-t="E">The outcome depends on how far below equilibrium the cap is set and whether new building is encouraged. A tight, long-lasting cap is likely to cause government failure; a modest temporary one alongside more construction may not.</span></p></div>
+  </div></details>
+
+  <details class="eq"><summary>Q6 <span class="cmd">Evaluate</span> <span class="mark">25 marks</span> Evaluate the view that indirect taxes are the best way to correct external costs. <small>(KAA 16 + evaluation 9)</small></summary><div class="body">
+    <div class="tip"><b class="h">Plan, then write</b>Compare taxes with at least two alternatives on certainty, cost, fairness and information needed.</div>
+    <div class="ans"><h3 style="margin-top:0">Plan</h3>
+    <ol>
+      <li><span class="mk k" data-t="K">External costs, welfare loss, indirect tax.</span></li>
+      <li><span class="mk n" data-t="N">Tax internalises the cost: diagram, incentive, revenue.</span></li>
+      <li><span class="mk n" data-t="N">Alternatives: permits (certain quantity), regulation (direct), information.</span></li>
+      <li><span class="mk e" data-t="E">Limits: valuing the cost, inelastic demand, regressive effects, government failure.</span></li>
+      <li><span class="mk e" data-t="E">Judgement: depends on how measurable and how dangerous the harm is.</span></li>
+    </ol>
+    <h3>Sample analysis paragraph</h3>
+    <p><span class="mk k" data-t="K">An indirect tax raises the private cost of producing a good.</span> <span class="mk a" data-t="A">A tax on each litre of petrol makes drivers pay towards the pollution they cause.</span> <span class="mk n" data-t="N">If the tax equals the marginal external cost, supply shifts from MPC up to MSC, price rises and output falls to the social optimum, removing the welfare loss. Because the charge applies to every litre, drivers and manufacturers keep an incentive to economise and to develop efficient engines, and the revenue could pay for public transport.</span></p>
+    <h3>Sample evaluation paragraph</h3>
+    <p><span class="mk e" data-t="E">However, demand for petrol may be price inelastic where people have no other way to travel, so quantity could fall little while rural and low-income households pay much more. The government also has to estimate the external cost; setting the tax too high would create a new welfare loss.</span></p>
+    <h3>Sample conclusion</h3>
+    <p><span class="mk e" data-t="E">Taxes are likely to be a strong choice where the harm can be roughly valued and there is time for behaviour to adjust. They are not always best: a ban may be safer for a highly dangerous substance, and permits are preferable when the total quantity of emissions matters most. A mix, chosen according to the information the government actually has, is likely to correct external costs most effectively.</span></p></div>
+    <div class="warn"><b class="h">Common mistake</b>Evaluating the tax alone. "Best" needs alternatives.</div>
+  </div></details>
+</section>
+
+<!-- TIPS -->
+<section id="tips" role="tabpanel" hidden>
+  <h2>Top tips</h2>
+  <ul class="tips">
+    <li><b>Start with the failure.</b> Say which market failure the policy targets.</li>
+    <li><b>Draw price controls on the correct side:</b> maximum below equilibrium, minimum above.</li>
+    <li><b>Label the shortage or surplus</b> between Qd and Qs at the controlled price.</li>
+    <li><b>Evaluate each policy</b> with elasticity, cost, enforcement, fairness and information.</li>
+    <li><b>Government failure</b> needs a net welfare loss: name the cause and show who loses.</li>
+    <li><b>Compare policies</b> and say when each is likely to work best.</li>
+  </ul>
+  <h2>Command words</h2>
+  <div class="tw"><table class="t">
+    <tr><th>Command word</th><th>What it asks for</th></tr>
+    <tr><td>Calculate</td><td>Formula, working and answer with units.</td></tr>
+    <tr><td>Explain</td><td>A reason with a developed chain, usually in context.</td></tr>
+    <tr><td>Examine</td><td>Developed analysis in context, with brief evaluation.</td></tr>
+    <tr><td>Assess / Discuss</td><td>Analysis on both sides, then a supported judgement.</td></tr>
+    <tr><td>Evaluate</td><td>Weigh arguments, consider what it depends on, and reach a judgement.</td></tr>
+  </table></div>
+  <h2>Keyword flashcards</h2>
+  <div id="fc1"></div>
+</section>
+</div>
+
+<script>
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmtN = (n, d = 2) => (Math.round(n * 10 ** d) / 10 ** d).toString();
+
+/* ---------- tabs ---------- */
+function initTabs() {
+  const list = $(".tablist"), tabs = $$("[role=tab]", list), panels = tabs.map((t) => $("#" + t.dataset.p));
+  const show = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    if (focus) tabs[i].focus();
+    try { history.replaceState(null, "", "#" + tabs[i].dataset.p); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { show(i); window.scrollTo(0, 0); });
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show((i + 1) % tabs.length, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show((i + tabs.length - 1) % tabs.length, true); }
+    });
+  });
+  const start = tabs.findIndex((t) => "#" + t.dataset.p === location.hash);
+  show(start < 0 ? 0 : start);
+}
+
+/* ---------- svg string helpers ---------- */
+const at = (o) => Object.entries(o || {}).map(([k, v]) => ` ${k}="${v}"`).join("");
+const SV = {
+  line: (x1, y1, x2, y2, c = "ax", o) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"${at(o)}/>`,
+  text: (x, y, t, c = "lbl", o) => `<text x="${x}" y="${y}" class="${c}"${at(o)}>${t}</text>`,
+  circle: (x, y, r, c = "dot1", o) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"${at(o)}/>`,
+  rect: (x, y, w, h, c = "f1", o) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" class="${c}"${at(o)}/>`,
+  path: (d, c = "c1", o) => `<path d="${d}" class="${c}"${at(o)}/>`,
+  poly: (pts, c = "f1", o) => `<polygon points="${pts.map((p) => p.join(",")).join(" ")}" class="${c}"${at(o)}/>`,
+  arrowHead: (x, y, dir, c = "dot1") => { const s = 7; const p = { r: [[x, y], [x - s * 1.6, y - s], [x - s * 1.6, y + s]], l: [[x, y], [x + s * 1.6, y - s], [x + s * 1.6, y + s]], u: [[x, y], [x - s, y + s * 1.6], [x + s, y + s * 1.6]], d: [[x, y], [x - s, y - s * 1.6], [x + s, y - s * 1.6]] }[dir]; return `<polygon points="${p.map((q) => q.join(",")).join(" ")}" class="${c}"/>`; },
+};
+const ptsPath = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+
+/* ---------- animated stepper ---------- */
+function stepper(el, cfg) {
+  const W = cfg.w || 760, H = cfg.h || 400, steps = cfg.steps;
+  el.innerHTML = `<div class="stp"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cfg.label || "Animated diagram")}"></svg>
+    <div class="stp-cap" aria-live="polite"></div>
+    <div class="stp-ctl"><button class="b" data-a="back">◀ Back</button><button class="b pri" data-a="play">▶ Play</button><button class="b" data-a="next">Next ▶</button><button class="b" data-a="restart" aria-label="Restart">↻</button><span class="stp-dots"></span></div></div>`;
+  const svg = $("svg", el), cap = $(".stp-cap", el), dots = $(".stp-dots", el), playBtn = $("[data-a=play]", el);
+  let cur = 0, drawn = { ...cfg.base, ...steps[0].s }, raf = 0, timer = 0, playing = false;
+  steps.forEach((_, i) => { const d = document.createElement("button"); d.textContent = i + 1; d.setAttribute("aria-label", "Step " + (i + 1)); d.onclick = () => { stop(); go(i); }; dots.appendChild(d); });
+  const interp = (a, b, t) => { const o = {}; for (const k in b) o[k] = typeof b[k] === "number" && typeof a[k] === "number" ? a[k] + (b[k] - a[k]) * t : t > 0.5 ? b[k] : a[k] !== undefined ? a[k] : b[k]; return o; };
+  const paint = (s) => { drawn = s; svg.innerHTML = cfg.draw(s); };
+  function go(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    cap.innerHTML = steps[cur].cap;
+    $$("button", dots).forEach((d, k) => { d.classList.toggle("on", k === cur); d.classList.toggle("done", k < cur); });
+    const from = drawn, to = { ...cfg.base, ...steps[cur].s }, t0 = performance.now(), dur = reduced ? 0 : cfg.tween || 900;
+    cancelAnimationFrame(raf);
+    const tick = (now) => { const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; paint(interp(from, to, e)); if (t < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; clearTimeout(timer); playBtn.textContent = "▶ Play"; }
+  function advance() { if (!playing) return; if (cur >= steps.length - 1) return stop(); go(cur + 1); timer = setTimeout(advance, cfg.dwell || 4800); }
+  playBtn.onclick = () => { if (playing) return stop(); if (cur >= steps.length - 1) go(0); playing = true; playBtn.textContent = "❚❚ Pause"; timer = setTimeout(advance, cfg.dwell ? Math.min(cfg.dwell, 3000) : 2500); };
+  $("[data-a=back]", el).onclick = () => { stop(); go(cur - 1); };
+  $("[data-a=next]", el).onclick = () => { stop(); go(cur + 1); };
+  $("[data-a=restart]", el).onclick = () => { stop(); go(0); };
+  paint(drawn); go(0);
+}
+
+/* ---------- slider ---------- */
+function slider(el, o) {
+  const id = o.id;
+  el.innerHTML = `<div class="sl"><label for="${id}">${o.label}<output id="${id}o"></output></label><input type="range" id="${id}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${o.value}"></div>`;
+  const i = $("#" + id, el), out = $("#" + id + "o", el);
+  const upd = () => { out.textContent = (o.fmt || ((v) => v))(+i.value); o.onInput && o.onInput(+i.value); };
+  i.addEventListener("input", upd); upd();
+  return { get: () => +i.value, set: (v) => { i.value = v; upd(); } };
+}
+
+/* ---------- classify (also powers match) ---------- */
+function classify(el, o) {
+  const items = o.items.map((x, i) => ({ ...x, id: i })), cap = o.cap || 99;
+  el.classList.add("cls"); if (o.match) el.classList.add("match");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<div class="pool" data-b="pool" aria-label="Items to place"></div>
+    <div class="buckets">${o.buckets.map((b, i) => `<div class="bk" data-b="${i}"><h4>${b.label}</h4><div class="slot"></div></div>`).join("")}</div>
+    <div class="row"><button class="b pri" data-a="check">Check</button><button class="b" data-a="reset">Reset</button></div><div class="msg" aria-live="polite"></div>`;
+  const pool = $(".pool", el), msg = $(".msg", el);
+  let sel = null;
+  const chip = (it) => { const c = document.createElement("button"); c.className = "chip"; c.type = "button"; c.draggable = true; c.textContent = it.text; c.dataset.id = it.id;
+    c.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", it.id); sel = c; });
+    c.addEventListener("click", (e) => { e.stopPropagation(); if (sel === c) { c.classList.remove("sel"); sel = null; } else { sel && sel.classList.remove("sel"); sel = c; c.classList.add("sel"); } });
+    return c; };
+  const place = (c, zone) => {
+    const slot = zone === pool ? pool : $(".slot", zone);
+    if (zone !== pool && slot.children.length >= cap) { const old = slot.firstElementChild; pool.appendChild(old); }
+    slot.appendChild(c); c.classList.remove("sel", "ok", "no"); sel = null; msg.textContent = "";
+  };
+  const fill = () => { pool.innerHTML = ""; $$(".slot", el).forEach((s) => (s.innerHTML = "")); (o.noShuffle ? items : shuffle(items)).forEach((it) => pool.appendChild(chip(it))); msg.textContent = ""; };
+  [pool, ...$$(".bk", el)].forEach((z) => {
+    z.addEventListener("dragover", (e) => { e.preventDefault(); z.classList.add("over"); });
+    z.addEventListener("dragleave", () => z.classList.remove("over"));
+    z.addEventListener("drop", (e) => { e.preventDefault(); z.classList.remove("over"); const c = $(`[data-id="${e.dataTransfer.getData("text/plain")}"]`, el); c && place(c, z); });
+    z.addEventListener("click", () => { if (sel) place(sel, z); });
+  });
+  $("[data-a=check]", el).onclick = () => {
+    let ok = 0;
+    $$(".bk", el).forEach((b) => $$(".chip", b).forEach((c) => { const good = items[+c.dataset.id].b === +b.dataset.b; c.classList.toggle("ok", good); c.classList.toggle("no", !good); if (good) ok++; }));
+    const left = $$(".chip", pool).length;
+    msg.textContent = left ? `${left} still to place. ${ok} correct so far.` : ok === items.length ? "All correct. " + (o.done || "") : `${ok} of ${items.length} correct. Red ones are in the wrong place; move them and check again.`;
+  };
+  $("[data-a=reset]", el).onclick = fill;
+  fill();
+}
+function match(el, o) {
+  classify(el, { match: true, cap: 1, prompt: o.prompt, buckets: o.pairs.map((p) => ({ label: p[0] })), items: o.pairs.map((p, i) => ({ text: p[1], b: i })), done: o.done });
+}
+
+/* ---------- ordering ---------- */
+function order(el, o) {
+  el.classList.add("ord");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<ol></ol><div class="row"><button class="b pri" data-a="check">Check order</button><button class="b" data-a="reset">Shuffle again</button></div><div class="msg" aria-live="polite"></div>`;
+  const ol = $("ol", el), msg = $(".msg", el);
+  let dragEl = null;
+  const make = (t, id) => { const li = document.createElement("li"); li.draggable = true; li.dataset.id = id; li.innerHTML = `<span>${t}</span><button class="b" type="button" aria-label="Move up">↑</button><button class="b" type="button" aria-label="Move down">↓</button>`;
+    li.addEventListener("dragstart", () => { dragEl = li; li.classList.add("drag"); });
+    li.addEventListener("dragend", () => { li.classList.remove("drag"); dragEl = null; });
+    li.addEventListener("dragover", (e) => { e.preventDefault(); if (!dragEl || dragEl === li) return; const r = li.getBoundingClientRect(); ol.insertBefore(dragEl, e.clientY < r.top + r.height / 2 ? li : li.nextSibling); });
+    $$("button", li)[0].onclick = () => { li.previousElementSibling && ol.insertBefore(li, li.previousElementSibling); };
+    $$("button", li)[1].onclick = () => { li.nextElementSibling && ol.insertBefore(li.nextElementSibling, li); };
+    return li; };
+  const fill = () => { ol.innerHTML = ""; let s; do { s = shuffle(o.items.map((t, i) => [t, i])); } while (o.items.length > 1 && s.every((x, i) => x[1] === i)); s.forEach(([t, i]) => ol.appendChild(make(t, i))); msg.textContent = ""; };
+  $("[data-a=check]", el).onclick = () => { let ok = 0; $$("li", ol).forEach((li, i) => { const g = +li.dataset.id === i; li.classList.toggle("ok", g); li.classList.toggle("no", !g); if (g) ok++; }); msg.textContent = ok === o.items.length ? "Correct order. " + (o.done || "") : `${ok} of ${o.items.length} in the right place.`; };
+  $("[data-a=reset]", el).onclick = fill; fill();
+}
+
+/* ---------- multiple choice ---------- */
+function quiz(el, o) {
+  el.classList.add("qz");
+  let score = 0, answered = 0;
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p class="qt">${i + 1}. ${q.q}</p>${q.opts.map((t, k) => `<button class="opt" data-k="${k}">${String.fromCharCode(65 + k)}. ${t}</button>`).join("")}<div class="why"><b>${"Answer: " + String.fromCharCode(65 + q.a)}.</b> ${q.why}</div></div>`).join("") + `<div class="score" aria-live="polite"></div><button class="b" data-a="again">Try again</button>`;
+  const sc = $(".score", el);
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i];
+    $$(".opt", box).forEach((b) => b.addEventListener("click", () => { if (box.classList.contains("done")) return; box.classList.add("done"); answered++; const k = +b.dataset.k; if (k === q.a) score++; b.classList.add(k === q.a ? "ok" : "no"); $$(".opt", box)[q.a].classList.add("ok"); sc.textContent = `Score: ${score} / ${answered} answered (of ${o.qs.length})`; })); });
+  $("[data-a=again]", el).onclick = () => { score = answered = 0; sc.textContent = ""; $$(".q", el).forEach((b) => { b.classList.remove("done"); $$(".opt", b).forEach((x) => x.classList.remove("ok", "no")); }); };
+}
+
+/* ---------- calculations ---------- */
+function calc(el, o) {
+  el.classList.add("calc");
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p>${i + 1}. ${q.q}</p>
+    <div class="row"><input type="text" inputmode="decimal" aria-label="Answer ${i + 1}" placeholder="${q.ph || "answer"}">${q.unit ? `<span>${q.unit}</span>` : ""}<button class="b pri" data-a="c">Check</button><button class="b" data-a="h">Hint</button><button class="b" data-a="s">Show working</button><span class="fb" aria-live="polite"></span></div>
+    <div class="sol" data-s="h">${q.hint || "Write the formula first, then substitute."}</div><div class="sol" data-s="s">${q.sol}</div></div>`).join("");
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i], inp = $("input", box), fb = $(".fb", box);
+    const check = () => { const v = parseFloat(inp.value.replace(/[,$%\s−]/g, (m) => (m === "−" ? "-" : ""))); const good = !isNaN(v) && Math.abs(v - q.a) <= (q.tol ?? 0.01); fb.textContent = good ? "✓ Correct" : "✗ Not quite"; fb.className = "fb " + (good ? "ok" : "no"); };
+    $("[data-a=c]", box).onclick = check; inp.addEventListener("keydown", (e) => e.key === "Enter" && check());
+    $("[data-a=h]", box).onclick = () => $("[data-s=h]", box).classList.toggle("show");
+    $("[data-a=s]", box).onclick = () => $("[data-s=s]", box).classList.toggle("show"); });
+}
+
+/* ---------- flashcards ---------- */
+function cards(el, o) {
+  let deck = o.cards.map((c) => c), i = 0, back = false, known = new Set();
+  el.classList.add("fc");
+  el.innerHTML = `<div class="face" tabindex="0" role="button" aria-label="Flip card"></div><div class="row" style="margin-top:10px"><button class="b" data-a="p">◀</button><button class="b" data-a="f">Flip</button><button class="b" data-a="n">▶</button><button class="b" data-a="s">Shuffle</button><button class="b pri" data-a="k">I know this</button><span class="note" data-c></span></div>`;
+  const face = $(".face", el), cnt = $("[data-c]", el);
+  const paint = () => { const c = deck[i]; face.className = "face" + (back ? " back" : ""); face.innerHTML = `<div><small>${back ? "Definition" : "Term"}</small>${back ? c[1] : "<b>" + c[0] + "</b>"}</div>`; cnt.textContent = `${i + 1} / ${deck.length} · known ${known.size}`; };
+  const flip = () => { back = !back; paint(); };
+  face.onclick = flip; face.onkeydown = (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), flip());
+  $("[data-a=f]", el).onclick = flip;
+  $("[data-a=n]", el).onclick = () => { i = (i + 1) % deck.length; back = false; paint(); };
+  $("[data-a=p]", el).onclick = () => { i = (i + deck.length - 1) % deck.length; back = false; paint(); };
+  $("[data-a=s]", el).onclick = () => { deck = shuffle(deck); i = 0; back = false; paint(); };
+  $("[data-a=k]", el).onclick = () => { known.add(deck[i][0]); i = (i + 1) % deck.length; back = false; paint(); };
+  paint();
+}
+
+window.Lib = { initTabs, SV, ptsPath, stepper, slider, classify, match, order, quiz, calc, cards, fmtN, esc };
+
+/* Generic axes-and-curves helper for micro diagrams. Plot({xmax,ymax,xl,yl}) returns mapping and drawing functions that build SVG strings. */
+function Plot(o) {
+  const W = o.W || 760, H = o.H || 400, l = o.l || 66, r = o.r || 36, t = o.t || 26, b = o.b || 50;
+  const X = (x) => l + (x / o.xmax) * (W - l - r), Y = (y) => H - b - (y / o.ymax) * (H - t - b);
+  const P = { W, H, X, Y };
+  P.axes = () => SV.line(X(0), Y(o.ymax), X(0), Y(0)) + SV.line(X(0), Y(0), X(o.xmax), Y(0))
+    + SV.text(X(0) + 8, t - 6, o.yl || "Price / costs (£)", "sm") + SV.text(X(o.xmax), Y(0) + 34, o.xl || "Quantity", "sm", { "text-anchor": "end" });
+  P.curve = (f, cls = "c1", x0 = 0, x1 = o.xmax, extra) => {
+    const pts = [];
+    for (let i = 0; i <= 80; i++) { const x = x0 + (x1 - x0) * i / 80, y = f(x); if (isFinite(y) && y >= -0.001 && y <= o.ymax) pts.push([X(x), Y(y)]); }
+    return pts.length > 1 ? SV.path(ptsPath(pts), cls, extra) : "";
+  };
+  P.seg = (xa, ya, xb, yb, cls = "c1", extra) => SV.line(X(xa), Y(ya), X(xb), Y(yb), cls, extra);
+  P.label = (x, y, txt, cls = "lbl bd t1", anchor = "start") => SV.text(X(x) + 4, Y(y) + 4, txt, cls, { "text-anchor": anchor });
+  P.guide = (x, y, extra) => SV.line(X(0), Y(y), X(x), Y(y), "gr", extra) + SV.line(X(x), Y(y), X(x), Y(0), "gr", extra);
+  P.dot = (x, y, cls = "dot1", r = 6, extra) => SV.circle(X(x), Y(y), r, cls, extra);
+  P.tx = (x, txt, cls = "sm") => SV.text(X(x), Y(0) + 18, txt, cls, { "text-anchor": "middle" });
+  P.ty = (y, txt, cls = "sm") => SV.text(X(0) - 8, Y(y) + 4, txt, cls, { "text-anchor": "end" });
+  P.rect = (xa, ya, xb, yb, cls = "f1", extra) => SV.rect(X(xa), Y(yb), X(xb) - X(xa), Y(ya) - Y(yb), cls, extra);
+  return P;
+}
+
+const PG = Plot({ xmax: 110, ymax: 125, xl: "Quantity", yl: "Price / costs and benefits (£)" });
+const MPB = (q) => 90 - 0.8 * q, MPC = (q) => 10 + 0.8 * q;
+const mark = (q, p, qn, pn, cls = "dot1") => PG.guide(q, p) + PG.dot(q, p, cls) + PG.tx(q, qn) + PG.ty(p, pn);
+const tag = (x, y, txt, cls, anchor = "start") => PG.label(x, y, txt, cls, anchor);
+const tri = (pts, cls) => SV.poly(pts.map(([q, p]) => [PG.X(q), PG.Y(p)]), cls);
+
+/* ---------- corrective tax: external cost 24, tax t ---------- */
+const EXT = 24, QOPT = (80 - EXT) / 1.6;
+function taxPic(t) {
+  const q = (80 - t) / 1.6, p = MPB(q);
+  let o = PG.axes();
+  if (Math.abs(q - QOPT) > 0.3) o += tri([[QOPT, MPB(QOPT)], [q, MPC(q) + EXT], [q, p]], "f2");
+  o += PG.curve(MPB, "c1") + PG.curve(MPC, "c3") + PG.curve((x) => MPC(x) + EXT, "c2")
+    + tag(96, MPB(96) + 8, "MPB = MSB", "lbl bd t1") + tag(96, MPC(96) - 8, "MPC", "lbl bd t3") + tag(84, MPC(84) + EXT + 6, "MSC", "lbl bd t2", "end");
+  if (t > 0) o += PG.curve((x) => MPC(x) + t, "c4 dash") + tag(60, MPC(60) + t - 9, "MPC + tax", "lbl bd t4");
+  o += mark(q, p, t ? "Q2" : "Q1", t ? "P2" : "P1", "dot4");
+  if (t >= 10) o += mark(50, MPB(50), "Q1", "P1");
+  return o;
+}
+$("#taxStatic").innerHTML = taxPic(EXT);
+
+/* ---------- subsidy for an external benefit ---------- */
+$("#subStatic").innerHTML = PG.axes() + PG.curve(MPB, "c1") + PG.curve((x) => MPB(x) + EXT, "c4") + PG.curve(MPC, "c3") + PG.curve((x) => MPC(x) - EXT, "c3 dash")
+  + tag(96, MPB(96) - 8, "MPB", "lbl bd t1", "end") + tag(12, MPB(12) + EXT + 6, "MSB", "lbl bd t4") + tag(96, MPC(96) + 8, "MPC = MSC", "lbl bd t3", "end") + tag(45, MPC(45) - EXT - 9, "MPC − subsidy", "lbl bd t3")
+  + mark(50, 50, "Q1", "P1") + mark(65, MPB(65), "Q2", "P2", "dot4");
+
+/* ---------- price controls ---------- */
+function ctrlPic(type, price, op = 1) {
+  const qd = Math.max(0, (90 - price) / 0.8), qs = Math.max(0, (price - 10) / 0.8);
+  const binds = type === "max" ? price < 50 : price > 50;
+  let o = PG.axes() + PG.curve(MPB, "c1") + PG.curve(MPC, "c3") + tag(100, MPB(100) + 8, "D", "lbl bd t1") + tag(100, MPC(100) - 8, "S", "lbl bd t3") + mark(50, 50, "Qe", binds && Math.abs(price - 50) < 7 ? "" : "Pe");
+  if (op <= 0) return o;
+  let g = PG.seg(0, price, 108, price, "c4") + tag(108, price + 6, type === "max" ? "maximum price" : "minimum price", "lbl bd t4", "end") + PG.ty(price, "£" + price);
+  if (binds) {
+    g += PG.dot(qd, price, "dot2", 5) + PG.dot(qs, price, "dot2", 5) + PG.seg(Math.min(qd, qs), price, Math.max(qd, qs), price, "c2")
+      + PG.guide(qd, price) + PG.guide(qs, price) + (Math.abs(price - 50) < 6 ? "" : PG.tx(qd, "Qd") + PG.tx(qs, "Qs"))
+      + SV.text(PG.X(50), PG.Y(price) + (type === "max" ? 20 : -10), qd > qs ? "excess demand" : "excess supply", "lbl bd t2", { "text-anchor": "middle" });
+  }
+  return o + `<g opacity="${op}">` + g + "</g>";
+}
+$("#maxStatic").innerHTML = ctrlPic("max", 34);
+$("#minStatic").innerHTML = ctrlPic("min", 66);
+
+/* ---------- permits: vertical supply at the cap ---------- */
+const PP = Plot({ xmax: 110, ymax: 110, xl: "Quantity of permits (emissions)", yl: "Permit price (£)" });
+function permitPic(cap, op = 1) {
+  const price = (c) => 100 - c;
+  let o = PP.axes() + PP.curve((x) => 100 - x, "c1") + PP.label(92, 14, "Demand") + PP.seg(70, 0, 70, 100, "c3") + PP.label(70, 102, "S1 (cap)", "lbl bd t3")
+    + PP.guide(70, 30) + PP.dot(70, 30) + PP.ty(30, "P1") + PP.tx(70, "Cap 1");
+  if (cap < 69) o += `<g opacity="${op}">` + PP.seg(cap, 0, cap, 100, "c4") + PP.label(cap, 102, "S2", "lbl bd t4") + PP.guide(cap, price(cap)) + PP.dot(cap, price(cap), "dot4") + PP.ty(Math.round(price(cap)), "P2") + PP.tx(cap, "Cap 2") + "</g>";
+  return o;
+}
+$("#permitStatic").innerHTML = permitPic(45);
+
+/* ---------- watch ---------- */
+Lib.stepper($("#stA"), { w: 760, h: 400, label: "Effects of a maximum price", base: { p: 50, on: 0 }, draw: (s) => ctrlPic("max", Math.round(s.p), s.on), steps: [
+  { cap: "The market clears at £50.", s: {} },
+  { cap: "A maximum price of £70 is <b>above</b> equilibrium, so it has <b>no effect</b>: the market price stays at £50.", s: { p: 70, on: 1 } },
+  { cap: "A ceiling of £34 <b>binds</b>. Demand extends to 70 and supply contracts to 30: <b>excess demand</b> of 40.", s: { p: 34, on: 1 } },
+  { cap: "A tighter ceiling of £26 widens the shortage. Queues, rationing or illegal markets may follow.", s: { p: 26, on: 1 } },
+] });
+Lib.stepper($("#stB"), { w: 760, h: 400, label: "Reducing the pollution cap", base: { c: 70, on: 0 }, draw: (s) => permitPic(s.c, s.on), steps: [
+  { cap: "The government issues permits up to the cap. Supply is fixed (vertical) and the demand from polluting firms sets the price P1.", s: {} },
+  { cap: "The cap is cut. Supply of permits shifts left.", s: { c: 57, on: 1 } },
+  { cap: "With fewer permits the price rises to P2. Cleaning up becomes cheaper than buying permits for more firms.", s: { c: 45, on: 1 } },
+  { cap: "A tighter cap again: total emissions fall with it, and the incentive to invest in cleaner technology grows.", s: { c: 30, on: 1 } },
+] });
+
+/* ---------- explore: corrective tax ---------- */
+function optLab(t) {
+  const q = (80 - t) / 1.6, loss = 0.8 * (q - QOPT) ** 2;
+  $("#optSvg").innerHTML = taxPic(t);
+  $("#optOut").innerHTML = `Tax £${t}: output <b>${Lib.fmtN(q, 1)}</b>, revenue £${Math.round(t * q)}, welfare loss <b>£${Math.round(loss)}</b>. `
+    + (t === EXT ? "The tax matches the external cost: the market is at the social optimum."
+      : t < EXT ? "Output is still too high." : t < 2 * EXT ? "Output is now too low, though welfare is better than with no tax." : t === 2 * EXT ? "The loss is as large as with no tax." : "Government failure: welfare is worse than with no tax at all.");
+}
+Lib.slider($("#slTax"), { id: "ctax", label: "Tax per unit ", min: 0, max: 60, step: 2, value: 8, fmt: (v) => "£" + v, onInput: optLab });
+
+/* ---------- explore: price control ---------- */
+const CT = { type: "max", p: 34 };
+function ctrlLab() {
+  const qd = (90 - CT.p) / 0.8, qs = (CT.p - 10) / 0.8, binds = CT.type === "max" ? CT.p < 50 : CT.p > 50, gapQ = Math.abs(qd - qs);
+  $("#ctrlSvg").innerHTML = ctrlPic(CT.type, CT.p);
+  $("#ctrlOut").innerHTML = !binds ? `The ${CT.type === "max" ? "maximum" : "minimum"} price is not binding: the market stays at £50 and 50 units.`
+    : CT.type === "max" ? `Shortage of <b>${Lib.fmtN(gapQ, 1)}</b> units. Only <b>${Lib.fmtN(qs, 1)}</b> are traded.`
+      : `Surplus of <b>${Lib.fmtN(gapQ, 1)}</b> units. Consumers buy ${Lib.fmtN(qd, 1)}. Buying the surplus would cost the government <b>£${Math.round(gapQ * CT.p).toLocaleString("en-GB")}</b>.`;
+  $$("#ctrlBtns button").forEach((b) => b.classList.toggle("pri", b.dataset.k === CT.type));
+}
+const ctrlSl = Lib.slider($("#slCtrl"), { id: "cprice", label: "Controlled price ", min: 20, max: 80, step: 2, value: 34, fmt: (v) => "£" + v, onInput: (v) => { CT.p = v; ctrlLab(); } });
+[["max", "Maximum price"], ["min", "Minimum price"]].forEach(([k, t]) => {
+  const b = document.createElement("button"); b.className = "b"; b.type = "button"; b.dataset.k = k; b.textContent = t;
+  b.onclick = () => { CT.type = k; ctrlSl.set(k === "max" ? 34 : 66); }; $("#ctrlBtns").appendChild(b);
+});
+ctrlLab();
+
+/* ---------- practise ---------- */
+Lib.classify($("#cl1"), { prompt: "Sort each action.", buckets: [{ label: "Tax or subsidy" }, { label: "Price control" }, { label: "Permits" }, { label: "State provision" }, { label: "Information" }, { label: "Regulation" }], items: [
+  { text: "A duty on each litre of fuel", b: 0 }, { text: "A payment to makers of heat pumps", b: 0 },
+  { text: "A legal ceiling on rents", b: 1 }, { text: "A floor price per unit of alcohol", b: 1 },
+  { text: "A cap on emissions that firms can trade within", b: 2 },
+  { text: "Tax-funded flood defences", b: 3 }, { text: "Tax-funded street lighting", b: 3 },
+  { text: "Calorie labels on menus", b: 4 }, { text: "A public health advertising campaign", b: 4 },
+  { text: "A ban on smoking indoors at work", b: 5 }, { text: "A legal limit on factory discharges", b: 5 },
+] });
+Lib.classify($("#cl2"), { prompt: "What is the main cause?", buckets: [{ label: "Distorted price signals" }, { label: "Unintended consequences" }, { label: "Administrative costs" }, { label: "Information gaps" }], items: [
+  { text: "A guaranteed price leaves farmers growing food nobody buys", b: 0 }, { text: "A rent cap hides the signal to build more homes", b: 0 },
+  { text: "A bag charge leads shoppers to buy more heavy-duty bin liners", b: 1 }, { text: "A high duty encourages smuggling", b: 1 },
+  { text: "Running a grant scheme costs more than the grants achieve", b: 2 }, { text: "Hundreds of inspectors are needed to police a minor rule", b: 2 },
+  { text: "A tax is set far too high because the damage was overestimated", b: 3 }, { text: "Too many permits are issued because firms' emissions were misjudged", b: 3 },
+] });
+Lib.match($("#m1"), { prompt: "Match each problem to the policy that targets it most directly.", pairs: [
+  ["Pollution above the social optimum", "A tax equal to the external cost"],
+  ["A vaccine is under-consumed", "A subsidy to lower its price"],
+  ["A public good is missing", "Tax-funded state provision"],
+  ["Buyers do not know energy running costs", "Compulsory efficiency labels"],
+  ["A highly toxic chemical is being released", "An outright legal ban"],
+] });
+Lib.order($("#o1"), { prompt: "Order the chain of reasoning.", items: [
+  "The government sets a maximum rent below equilibrium",
+  "Quantity demanded extends and quantity supplied contracts",
+  "Excess demand for rented homes appears",
+  "Landlords withdraw property and cut maintenance",
+  "Newcomers face queues or informal payments",
+  "Net welfare may fall: government failure",
+], done: "Remember to weigh this against the gain to sitting tenants." });
+Lib.calc($("#ca1"), { qs: [
+  { q: "A £3 specific tax reduces sales to 4,000 units. Calculate tax revenue.", a: 12000, unit: "£", sol: "£3 × 4,000 = <b>£12,000</b>" },
+  { q: "A £5 subsidy raises sales from 900 to 1,200 units. Calculate the total cost of the subsidy.", a: 6000, unit: "£", hint: "Use the new quantity.", sol: "£5 × 1,200 = <b>£6,000</b>" },
+  { q: "Qd = 200 − 4P and Qs = 6P. A maximum price of £15 is set. Calculate the excess demand.", a: 50, unit: "units", sol: "Qd = 200 − 60 = 140. Qs = 90. Excess demand = <b>50</b>" },
+  { q: "In the same market a minimum price of £25 is set. Calculate the excess supply.", a: 50, unit: "units", sol: "Qd = 200 − 100 = 100. Qs = 150. Excess supply = <b>50</b>" },
+  { q: "The government buys that surplus at the minimum price. Calculate the cost.", a: 1250, unit: "£", sol: "50 × £25 = <b>£1,250</b>" },
+] });
+Lib.quiz($("#qz1"), { qs: [
+  { q: "To remove the welfare loss from an external cost, a tax should equal:", opts: ["The price", "The marginal external cost at the optimum", "Total private cost", "Zero"], a: 1, why: "This internalises the externality." },
+  { q: "An effective maximum price is set:", opts: ["Above equilibrium", "Below equilibrium", "At equilibrium", "At zero only"], a: 1, why: "Otherwise it does not bind." },
+  { q: "A binding minimum price is likely to cause:", opts: ["Excess demand", "Excess supply", "Lower prices", "A missing market"], a: 1, why: "Quantity supplied exceeds demanded." },
+  { q: "Under tradable permits, reducing the cap is likely to:", opts: ["Cut the permit price", "Raise the permit price", "Raise total emissions", "End trade"], a: 1, why: "Permits become scarcer." },
+  { q: "Which is most suited to a public good?", opts: ["A maximum price", "State provision", "Permits", "An ad valorem tax"], a: 1, why: "It overcomes free riding." },
+  { q: "Government failure is:", opts: ["Any government spending", "Intervention that results in a net welfare loss", "A market with no firms", "Losing an election"], a: 1, why: "Costs outweigh benefits." },
+  { q: "A policy that causes smuggling shows:", opts: ["Unintended consequences", "Symmetric information", "Consumer surplus", "A public good"], a: 0, why: "Behaviour changed in an unplanned way." },
+  { q: "A tax on a good with very inelastic demand mainly:", opts: ["Cuts quantity sharply", "Raises revenue with a small fall in quantity", "Lowers price", "Raises supply"], a: 1, why: "Buyers respond little." },
+  { q: "Provision of information mainly targets:", opts: ["Information gaps", "Non-rivalry", "Economies of scale", "Excess supply"], a: 0, why: "It helps people decide with better knowledge." },
+] });
+Lib.cards($("#fc1"), { cards: [
+  ["Indirect tax", "A tax on spending that raises producers' costs."],
+  ["Specific tax", "A fixed amount per unit."],
+  ["Ad valorem tax", "A percentage of price."],
+  ["Internalise an externality", "Make decision makers take external costs or benefits into account."],
+  ["Subsidy", "A government payment that lowers costs and encourages output."],
+  ["Maximum price", "A legal ceiling that binds when set below equilibrium."],
+  ["Minimum price", "A legal floor that binds when set above equilibrium."],
+  ["Tradable pollution permits", "Rights to emit, limited by a cap, that firms can buy and sell."],
+  ["Cap", "The limit on total emissions under a permit scheme."],
+  ["State provision", "Goods or services funded by the government."],
+  ["Regulation", "Legal rules that control behaviour, with penalties."],
+  ["Government failure", "Intervention that results in a net welfare loss."],
+  ["Distorted price signals", "Prices no longer reflect demand and supply."],
+  ["Unintended consequences", "Unplanned effects of a policy."],
+  ["Administrative costs", "The costs of running and enforcing a policy."],
+] });
+
+Lib.initTabs();
+</script>
+</body></html>

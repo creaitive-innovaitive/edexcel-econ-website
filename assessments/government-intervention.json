@@ -1,0 +1,186 @@
+{
+ "slug": "government-intervention",
+ "title": "Government Intervention: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "A specific tax is:",
+   "opts": [
+    "A percentage of price",
+    "A fixed amount per unit",
+    "A tax on profit",
+    "A payment to firms"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Indirect taxes",
+   "ok": "Correct: It does not vary with price.",
+   "fb": "It does not vary with price. Review the Learn tab.",
+   "model": "A fixed amount per unit"
+  },
+  {
+   "id": "q2",
+   "type": "num",
+   "q": "A £2 tax leaves sales at 1,500 units. What is the revenue in pounds?",
+   "ans": 3000,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "Indirect taxes",
+   "hint": "Enter a number.",
+   "ok": "Correct: 2 times 1,500.",
+   "fb": "2 times 1,500. Check the worked examples.",
+   "model": "3000"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "q": "A subsidy for a good with external benefits aims to:",
+   "opts": [
+    "Lower consumption",
+    "Raise consumption towards the social optimum",
+    "Raise price",
+    "Create excess demand"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Subsidies",
+   "ok": "Correct: The good is under-consumed.",
+   "fb": "The good is under-consumed. Review the Learn tab.",
+   "model": "Raise consumption towards the social optimum"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "q": "A maximum price below equilibrium is likely to cause:",
+   "opts": [
+    "Excess supply",
+    "Excess demand",
+    "No change",
+    "Higher quantity supplied"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Price controls",
+   "ok": "Correct: Demand extends and supply contracts.",
+   "fb": "Demand extends and supply contracts. Review the Learn tab.",
+   "model": "Excess demand"
+  },
+  {
+   "id": "q5",
+   "type": "num",
+   "q": "At a minimum price, 300 units are demanded and 450 supplied. How large is the excess supply?",
+   "ans": 150,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "Price controls",
+   "hint": "Enter a number.",
+   "ok": "Correct: 450 minus 300.",
+   "fb": "450 minus 300. Check the worked examples.",
+   "model": "150"
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "q": "In a permit scheme, firms that can cut pollution cheaply are likely to:",
+   "opts": [
+    "Buy permits",
+    "Sell spare permits",
+    "Ignore the scheme",
+    "Raise the cap"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Permits",
+   "ok": "Correct: They gain by cutting and selling.",
+   "fb": "They gain by cutting and selling. Review the Learn tab.",
+   "model": "Sell spare permits"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "Which method most directly overcomes the free rider problem?",
+   "opts": [
+    "Labels",
+    "Tax-funded state provision",
+    "A minimum price",
+    "Permits"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "State provision",
+   "ok": "Correct: Payment is made through taxation.",
+   "fb": "Payment is made through taxation. Review the Learn tab.",
+   "model": "Tax-funded state provision"
+  },
+  {
+   "id": "q8",
+   "type": "mcq",
+   "q": "Calorie labelling is an example of:",
+   "opts": [
+    "Regulation of price",
+    "Provision of information",
+    "A subsidy",
+    "A permit"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Information",
+   "ok": "Correct: It narrows an information gap.",
+   "fb": "It narrows an information gap. Review the Learn tab.",
+   "model": "Provision of information"
+  },
+  {
+   "id": "q9",
+   "type": "mcq",
+   "q": "Government failure occurs when intervention:",
+   "opts": [
+    "Raises revenue",
+    "Results in a net welfare loss",
+    "Changes any price",
+    "Reduces pollution"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Government failure",
+   "ok": "Correct: Costs exceed benefits.",
+   "fb": "Costs exceed benefits. Review the Learn tab.",
+   "model": "Results in a net welfare loss"
+  },
+  {
+   "id": "q10",
+   "type": "mcq",
+   "q": "A tax causing illegal imports is an example of:",
+   "opts": [
+    "Unintended consequences",
+    "Non-rivalry",
+    "Elastic supply",
+    "Consumer surplus"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Government failure",
+   "ok": "Correct: The effect was not planned.",
+   "fb": "The effect was not planned. Review the Learn tab.",
+   "model": "Unintended consequences"
+  },
+  {
+   "id": "q11",
+   "type": "mcq",
+   "q": "A pollution tax set too high because damage was overestimated shows:",
+   "opts": [
+    "An information gap",
+    "A public good",
+    "Free riding",
+    "Specialisation"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Government failure",
+   "ok": "Correct: The government lacked accurate knowledge.",
+   "fb": "The government lacked accurate knowledge. Review the Learn tab.",
+   "model": "An information gap"
+  }
+ ]
+}

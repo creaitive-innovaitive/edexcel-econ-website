@@ -92,6 +92,9 @@ ARTIFACTS = [
     {"src": "market-failure", "role": "review", "at": "1.3", "title": "Market Failure", "kind": "Interactive",
      "desc": "Spec 1.3: externality diagrams with welfare loss and gain, public goods and the free rider problem, and information gaps.",
      "places": [(A, "1-3")]},
+    {"src": "government-intervention", "role": "review", "at": "1.4", "title": "Government Intervention", "kind": "Interactive",
+     "desc": "Spec 1.4: taxes, subsidies, price controls, tradable permits, state provision, information and regulation, plus government failure.",
+     "places": [(A, "1-4")]},
 
     {"src": "business-objectives", "role": "review", "at": "3.2", "title": "Business Objectives", "kind": "Interactive",
      "desc": "Spec 3.2: profit, revenue and sales maximisation on one diagram, satisficing, and why managers and owners may want different things.",
