@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en"><head><script>try{var t=localStorage.getItem("site.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script>document.documentElement.classList.add("gated")</script><style>html.gated{visibility:hidden!important}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Failure</title>
+<style>:root{
+  --bg:#f5f3ee; --surface:#fff; --ink:#17212b; --muted:#566573; --line:#d9d4c7; --soft:#eef2f5;
+  --accent:#2b5d7c; --accent-ink:#fff; --accent-soft:#e0ecf3;
+  --good:#1d7a4c; --good-soft:#dff2e7; --bad:#b3372f; --bad-soft:#f9e2df; --warn:#a85d00; --warn-soft:#fbead2;
+  --k:#1f5fa8; --a:#1d7a4c; --n:#7a3fa0; --e:#b25a00;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 90px}
+h1,h2,h3{font-family:var(--serif);line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:-.015em}
+h2{font-size:1.45rem;margin:26px 0 10px}
+h3{font-size:1.12rem;margin:18px 0 6px}
+p{margin:0 0 .8em}
+.eyebrow{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:68ch;margin-top:8px}
+header.top{padding:6px 0 14px}
+.tablist{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;padding-top:8px}
+.tablist button{font:600 .9rem var(--sans);padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tablist button:hover{color:var(--ink)}
+.tablist button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tablist button:focus-visible,.b:focus-visible,summary:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[role=tabpanel][hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.card.big{background:var(--accent-soft);border-color:var(--accent)}
+.card h3:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid2>.card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+.grid3>.card{margin:0}
+.formula{font:600 1.05rem var(--mono);background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;overflow-x:auto}
+.kw{font-weight:700;color:var(--accent)}
+table.t{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+table.t th,table.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.tw{overflow-x:auto}
+.b{font:700 .9rem var(--sans);padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.b:hover{background:var(--soft)}
+.b.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.b:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:.88rem;color:var(--muted)}
+.pill{display:inline-block;font:700 .72rem var(--sans);padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);vertical-align:middle}
+.tip{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.tip b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.warn{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+/* stepper */
+.stp{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0 14px}
+.stp svg{display:block;width:100%;height:auto;background:var(--surface)}
+.stp-cap{padding:12px 16px;background:var(--ink);color:var(--bg);font-size:1.02rem;min-height:3.6em}
+.stp-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px}
+.stp-dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.stp-dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font:700 .72rem var(--sans);cursor:pointer;padding:0}
+.stp-dots button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stp-dots button.done{border-color:var(--accent);color:var(--accent)}
+/* svg theme classes */
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .ax{stroke:var(--ink);stroke-width:2;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;fill:none}
+svg .lbl{font-size:13px}
+svg .sm{font-size:11.5px;fill:var(--muted)}
+svg .bd{font-weight:700}
+svg .c1{stroke:var(--accent);stroke-width:3.5;fill:none}
+svg .c2{stroke:var(--bad);stroke-width:3.5;fill:none}
+svg .c3{stroke:var(--good);stroke-width:3.5;fill:none}
+svg .c4{stroke:var(--warn);stroke-width:3.5;fill:none}
+svg .f1{fill:var(--accent);opacity:.18} svg .f2{fill:var(--bad);opacity:.18} svg .f3{fill:var(--good);opacity:.2} svg .f4{fill:var(--warn);opacity:.22}
+svg .dash{stroke-dasharray:6 5}
+svg .t1{fill:var(--accent)} svg .t2{fill:var(--bad)} svg .t3{fill:var(--good)} svg .t4{fill:var(--warn)}
+svg .dot1{fill:var(--accent)} svg .dot2{fill:var(--bad)} svg .dot3{fill:var(--good)} svg .dot4{fill:var(--warn)}
+/* sliders */
+.sl{margin:10px 0}
+.sl label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem}
+.sl output{font:600 .9rem var(--mono);color:var(--accent)}
+.sl input{width:100%;accent-color:var(--accent);margin:6px 0}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.readout div{border-top:3px solid var(--accent);background:var(--surface);padding:8px 10px;border-radius:0 0 8px 8px;border:1px solid var(--line);border-top:3px solid var(--accent)}
+.readout small{display:block;font:700 .66rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.readout strong{font:700 1.25rem var(--mono);font-variant-numeric:tabular-nums}
+.verdict{padding:10px 14px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent);font-weight:600;margin:8px 0}
+/* classify / match */
+.cls .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:10px;min-height:54px;background:var(--soft)}
+.cls .buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.cls .bk{border:2px solid var(--line);border-radius:10px;padding:8px;min-height:84px;background:var(--surface)}
+.cls .bk h4{margin:0 0 6px;font:700 .82rem var(--sans);color:var(--accent)}
+.cls .bk .slot{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.cls .bk.over,.cls .pool.over{border-color:var(--accent);background:var(--accent-soft)}
+.chip{font:600 .88rem var(--sans);padding:6px 11px;border-radius:8px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);cursor:grab;user-select:none;text-align:left}
+.chip.sel{background:var(--accent);color:var(--accent-ink)}
+.chip.ok{border-color:var(--good);background:var(--good-soft)}
+.chip.no{border-color:var(--bad);background:var(--bad-soft)}
+.cls .msg,.ord .msg,.calc .msg{font-weight:700;margin:8px 0}
+.match .bk h4{font-size:.9rem;color:var(--ink)}
+/* order */
+.ord ol{list-style:none;margin:10px 0;padding:0;counter-reset:o}
+.ord li{counter-increment:o;display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);cursor:grab}
+.ord li::before{content:counter(o);font:700 .8rem var(--mono);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.ord li.ok{border-color:var(--good);background:var(--good-soft)} .ord li.no{border-color:var(--bad);background:var(--bad-soft)}
+.ord li.drag{opacity:.4}
+.ord li span{flex:1}
+.ord li button{padding:2px 8px}
+/* quiz */
+.qz .q{margin:0 0 16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.qz .q p.qt{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;font:500 .95rem var(--sans);padding:9px 12px;margin:5px 0;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)} .opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.why{display:none;margin-top:8px;font-size:.92rem;padding:8px 12px;background:var(--soft);border-radius:8px}
+.q.done .why{display:block}
+.score{font:700 1.05rem var(--sans);margin:10px 0}
+/* calc */
+.calc .q{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:12px}
+.calc input[type=number],.calc input[type=text]{width:130px;padding:7px 10px;font:600 1rem var(--mono);border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc .sol{display:none;margin-top:8px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:.93rem}
+.calc .sol.show{display:block}
+.calc .fb{font-weight:700;margin-left:8px}
+.calc .fb.ok{color:var(--good)} .calc .fb.no{color:var(--bad)}
+/* cards */
+.fc{perspective:900px;max-width:520px}
+.fc .face{min-height:170px;display:grid;place-items:center;text-align:center;padding:20px;border-radius:14px;border:2px solid var(--accent);background:var(--surface);cursor:pointer;font-size:1.1rem}
+.fc .face.back{background:var(--accent-soft)}
+.fc .face small{display:block;font:700 .66rem var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+/* exam Qs */
+details.eq{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.eq>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.eq>summary::-webkit-details-marker{display:none}
+details.eq>summary::before{content:"▸";color:var(--accent)}
+details.eq[open]>summary::before{content:"▾"}
+details.eq .body{padding:4px 18px 16px}
+.mark{font:700 .72rem var(--mono);background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:99px}
+.cmd{font:700 .72rem var(--sans);background:var(--warn-soft);color:var(--warn);padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.ans{border-left:4px solid var(--accent);padding:6px 14px;margin:10px 0;background:var(--soft);border-radius:0 8px 8px 0}
+.mk{border-bottom:2px solid currentColor;padding-bottom:1px}
+.mk[data-t]::after{content:" [" attr(data-t) "]";font:700 .64rem var(--sans);vertical-align:super;opacity:.85}
+.mk.k{color:var(--k)} .mk.a{color:var(--a)} .mk.n{color:var(--n)} .mk.e{color:var(--e)}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;margin:6px 0}
+.key span{display:inline-flex;gap:5px;align-items:center}
+.key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.key .k i{background:var(--k)} .key .a i{background:var(--a)} .key .n i{background:var(--n)} .key .e i{background:var(--e)}
+.rw{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 16px;margin-bottom:12px}
+.rw h3{margin:0 0 4px}
+.rw .use{margin-top:8px;padding:8px 12px;background:var(--accent-soft);border-radius:8px;font-size:.93rem}
+.rw .use b{color:var(--accent)}
+ul.tips{list-style:none;padding:0;margin:0}
+ul.tips li{padding:10px 14px;margin-bottom:8px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;background:var(--surface)}
+ul.tips li b{color:var(--warn)}
+@media (max-width:640px){.tablist{position:static}}
+@media print{.tablist{display:none}[role=tabpanel][hidden]{display:block}.stp-ctl{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.stp{scroll-margin-top:70px}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Edexcel A-Level Economics A · 9EC0 · Theme 1 · 1.3</div>
+  <h1>Market Failure</h1>
+  <p class="lead">When free markets may allocate resources badly: costs and benefits that spill over to third parties, goods the market may not provide, and buyers or sellers who know too little.</p>
+</header>
+
+<nav class="tablist" role="tablist" aria-label="Sections">
+  <button role="tab" data-p="learn">Learn</button>
+  <button role="tab" data-p="watch">Watch</button>
+  <button role="tab" data-p="explore">Explore</button>
+  <button role="tab" data-p="practise">Practise</button>
+  <button role="tab" data-p="real">Real world</button>
+  <button role="tab" data-p="exam">Exam questions</button>
+  <button role="tab" data-p="tips">Tips &amp; keywords</button>
+</nav>
+
+<!-- LEARN -->
+<section id="learn" role="tabpanel">
+  <div class="card big">
+    <h3>The big idea</h3>
+    <p><span class="kw">Market failure</span> occurs when the price mechanism leads to an inefficient allocation of resources, so that net social welfare is not maximised. Spec 1.3.1 to 1.3.4.</p>
+  </div>
+
+  <h2>1.3.1 Types of market failure</h2>
+  <div class="grid3">
+    <div class="card"><h3>Externalities</h3><p>Costs or benefits to third parties are ignored, so the market may produce too much or too little.</p></div>
+    <div class="card"><h3>Under-provision of public goods</h3><p>Firms may be unable to charge users, so the good may not be supplied.</p></div>
+    <div class="card"><h3>Information gaps</h3><p>Decisions made with poor or unequal information may misallocate resources.</p></div>
+  </div>
+
+  <h2>1.3.2 Externalities</h2>
+  <p>An <span class="kw">externality</span> is a cost or benefit of production or consumption that falls on a <b>third party</b> not involved in the transaction, and is not reflected in the market price.</p>
+  <div class="grid2">
+    <div class="card"><h3>Costs</h3><p><b>Private cost:</b> paid by the producer or consumer (materials, wages, fuel, price).<br><b>External cost:</b> borne by third parties (pollution, congestion, noise).</p><div class="verdict">Social cost = private cost + external cost</div></div>
+    <div class="card"><h3>Benefits</h3><p><b>Private benefit:</b> gained by the consumer or producer (satisfaction, revenue).<br><b>External benefit:</b> gained by third parties (less disease from vaccination, a more skilled workforce).</p><div class="verdict">Social benefit = private benefit + external benefit</div></div>
+  </div>
+  <p><b>Marginal</b> analysis looks at the cost or benefit of one more unit: MPC, MEC and MSC; MPB, MEB and MSB. A free market tends to settle where <b>MPB = MPC</b>. The <b>social optimum</b> is where <b>MSB = MSC</b>.</p>
+
+  <h3>External costs of production</h3>
+  <svg id="negStatic" viewBox="0 0 760 400" role="img" aria-label="External costs of production with welfare loss triangle"></svg>
+  <ul>
+    <li>MSC lies above MPC; the vertical gap is the marginal external cost.</li>
+    <li>The market produces <b>Q1</b> at <b>P1</b>. The social optimum is <b>Q2</b> at <b>P2</b>.</li>
+    <li>Between Q2 and Q1, MSC exceeds MSB. The shaded triangle is the <b>welfare loss</b>: the good is <b>over-produced</b> and under-priced.</li>
+  </ul>
+
+  <h3>External benefits of consumption</h3>
+  <svg id="posStatic" viewBox="0 0 760 400" role="img" aria-label="External benefits of consumption with welfare gain triangle"></svg>
+  <ul>
+    <li>MSB lies above MPB; the vertical gap is the marginal external benefit.</li>
+    <li>The market consumes <b>Q1</b>. The social optimum is the higher quantity <b>Q2</b>.</li>
+    <li>Between Q1 and Q2, MSB exceeds MSC. The shaded triangle is the <b>welfare gain</b> available by moving to Q2, which the market misses: the good is <b>under-consumed</b>.</li>
+  </ul>
+
+  <h3>Impact on economic agents</h3>
+  <div class="tw"><table class="t">
+    <tr><th>Market</th><th>Third-party effect</th><th>Possible intervention</th><th>Who may be affected by it</th></tr>
+    <tr><td>Road transport</td><td>Congestion, air pollution, accidents</td><td>Road charging, fuel duty, public transport support</td><td>Drivers pay more; residents breathe cleaner air; delivery firms face higher costs</td></tr>
+    <tr><td>Energy from fossil fuels</td><td>Carbon emissions</td><td>Carbon taxes, tradable permits, regulation</td><td>Firms' costs and consumers' bills may rise; government may raise revenue</td></tr>
+    <tr><td>Vaccination</td><td>Others less likely to catch disease</td><td>Free or subsidised provision, information</td><td>Taxpayers fund it; employers lose fewer working days</td></tr>
+    <tr><td>Education</td><td>Higher productivity, wider social gains</td><td>State provision, grants, compulsory schooling</td><td>Students gain; government spending has an opportunity cost</td></tr>
+  </table></div>
+  <p class="note">The methods of intervention are covered in detail in 1.4.</p>
+
+  <h2>1.3.3 Public goods</h2>
+  <div class="tw"><table class="t">
+    <tr><th></th><th>Private good</th><th>Public good</th></tr>
+    <tr><td><b>Rivalry</b></td><td>Rival: one person's use leaves less for others</td><td>Non-rival: one person's use does not reduce what is left</td></tr>
+    <tr><td><b>Excludability</b></td><td>Excludable: non-payers can be stopped</td><td>Non-excludable: non-payers cannot be stopped</td></tr>
+    <tr><td><b>Examples</b></td><td>A sandwich, a car</td><td>Street lighting, national defence, flood barriers</td></tr>
+  </table></div>
+  <h3>The free rider problem</h3>
+  <p>Because non-payers cannot be excluded, each person has an incentive to let others pay and enjoy the good for nothing. If many do this, a private firm may be unable to earn enough revenue to cover costs, so the good may be under-provided or not provided at all: a <b>missing market</b>.</p>
+  <div class="tip"><b class="h">Not every government-provided good is a public good</b>State schooling and hospital beds are rival and can be excluded. Some goods, such as an uncrowded road, are <b>quasi-public</b>: they have some public good features, which may change with congestion or technology such as tolls.</div>
+
+  <h2>1.3.4 Information gaps</h2>
+  <div class="grid2">
+    <div class="card"><h3>Symmetric information</h3><p>Buyers and sellers have the same relevant information, so they can judge the value of a transaction.</p></div>
+    <div class="card"><h3>Asymmetric information</h3><p>One side knows more than the other, such as a used car seller, a doctor, or a borrower applying for a loan.</p></div>
+  </div>
+  <div class="tw"><table class="t">
+    <tr><th>Market</th><th>Information gap</th><th>Possible misallocation</th></tr>
+    <tr><td>Used cars</td><td>Seller knows the faults</td><td>Buyers offer less; owners of good cars may withdraw</td></tr>
+    <tr><td>Health care</td><td>Doctor knows more than patient</td><td>Patients may receive treatment they do not need</td></tr>
+    <tr><td>Insurance</td><td>Buyer knows their own risk</td><td>High-risk people are keener to buy; premiums may rise and low-risk people leave</td></tr>
+    <tr><td>Pensions</td><td>People underestimate future needs</td><td>Too little saving</td></tr>
+    <tr><td>Tobacco and unhealthy food</td><td>Consumers underrate long-term harm</td><td>Over-consumption</td></tr>
+  </table></div>
+  <div class="warn"><b class="h">Information gap or externality?</b>An information gap affects the consumer's own judgement of private benefit or cost. An externality affects third parties. One good can involve both.</div>
+</section>
+
+<!-- WATCH -->
+<section id="watch" role="tabpanel" hidden>
+  <p>Press Play, or click the numbered steps.</p>
+  <h2>1 · Building the external cost diagram</h2><div id="stA"></div>
+  <h2>2 · Building the external benefit diagram</h2><div id="stB"></div>
+</section>
+
+<!-- EXPLORE -->
+<section id="explore" role="tabpanel" hidden>
+  <h2>Lab · Size the externality</h2>
+  <p>Slide left for an external cost of production, right for an external benefit of consumption.</p>
+  <div class="card">
+    <div id="slEx"></div>
+    <svg id="exSvg" viewBox="0 0 760 400" role="img" aria-label="Adjustable externality diagram"></svg>
+    <div class="verdict" id="exOut" aria-live="polite"></div>
+  </div>
+
+  <h2>Lab · The free rider problem</h2>
+  <p>Street lighting costs £1,200 a year. Each of 100 households values it at £20. Choose how many other households pay a £15 charge.</p>
+  <div class="card">
+    <div id="slRide"></div>
+    <div class="grid2"><div class="card"><h3>If you pay</h3><div id="ridePay"></div></div><div class="card"><h3>If you free ride</h3><div id="rideFree"></div></div></div>
+    <div class="verdict" id="rideOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- PRACTISE -->
+<section id="practise" role="tabpanel" hidden>
+  <h2>1 · Which externality?</h2>
+  <div id="cl1" class="card"></div>
+  <h2>2 · Public or private good?</h2>
+  <div id="cl2" class="card"></div>
+  <h2>3 · Match the term</h2>
+  <div id="m1" class="card"></div>
+  <h2>4 · Build the free rider chain</h2>
+  <div id="o1" class="card"></div>
+  <h2>5 · Calculations</h2>
+  <div id="ca1"></div>
+  <h2>6 · Multiple choice</h2>
+  <div id="qz1"></div>
+</section>
+
+<!-- REAL WORLD -->
+<section id="real" role="tabpanel" hidden>
+  <p class="note">Descriptions are kept general and based on widely reported events. Check current figures before quoting numbers in an exam.</p>
+  <div class="rw"><h3>London's Ultra Low Emission Zone</h3><p>Drivers of vehicles that do not meet emissions standards pay a daily charge. The zone was expanded to cover all London boroughs in 2023, and the change was politically controversial.</p><div class="use"><b>Exam use:</b> External costs of consumption and air quality. Evaluate: effect on low-income drivers and small firms.</div></div>
+  <div class="rw"><h3>Sewage in rivers and seas</h3><p>Water companies in England have faced strong criticism for frequent sewage discharges, which harm wildlife, swimmers and local businesses. Regulators have investigated and issued penalties.</p><div class="use"><b>Exam use:</b> External costs of production, and asymmetric information between firms and regulators.</div></div>
+  <div class="rw"><h3>Vaccination programmes</h3><p>Governments often provide vaccines free. Beyond protecting the person vaccinated, high take-up can reduce the spread of disease to others.</p><div class="use"><b>Exam use:</b> External benefits of consumption and under-consumption if people weigh only their own benefit.</div></div>
+  <div class="rw"><h3>The Thames Barrier</h3><p>The barrier protects large parts of London from tidal flooding. Protecting one more property does not reduce the protection for others, and it is impractical to exclude those who have not paid.</p><div class="use"><b>Exam use:</b> A close example of a public good, financed by the state because of free riding.</div></div>
+  <div class="rw"><h3>Akerlof's "market for lemons"</h3><p>In 1970 George Akerlof showed how buyers who cannot tell good used cars from bad ones may offer only an average price, driving good cars out of the market.</p><div class="use"><b>Exam use:</b> Asymmetric information. Responses include warranties, vehicle history checks and consumer law.</div></div>
+  <div class="rw"><h3>Mis-sold payment protection insurance</h3><p>UK banks sold many customers loan insurance that they did not need or could not claim on. Compensation ran to tens of billions of pounds.</p><div class="use"><b>Exam use:</b> Sellers knew more than buyers, causing over-consumption. Government failure or success of later regulation can form evaluation.</div></div>
+</section>
+
+<!-- EXAM -->
+<section id="exam" role="tabpanel" hidden>
+  <h2>Exam-style questions</h2>
+  <p>Written in the style of Edexcel Paper 1. Open each question for reminders, a model answer and common mistakes. Answers are colour-coded to the mark scheme. These are practice questions, not past-paper wording.</p>
+  <div class="key"><span class="k"><i></i>Knowledge (K)</span><span class="a"><i></i>Application (A)</span><span class="n"><i></i>Analysis (N)</span><span class="e"><i></i>Evaluation (E)</span></div>
+
+  <details class="eq"><summary>Q1 <span class="cmd">Calculate</span> <span class="mark">2 marks</span> At the market output of 500 units, marginal social cost is £48 and marginal social benefit is £30. The social optimum is 380 units, and both curves are straight lines. Calculate the welfare loss.</summary><div class="body">
+    <div class="tip"><b class="h">Reminder</b>Triangle: ½ × change in output × gap at the market output.</div>
+    <div class="ans"><span class="mk k" data-t="K">Welfare loss = ½ × (500 − 380) × (£48 − £30)</span> <span class="mk a" data-t="A">= ½ × 120 × £18 = £1,080.</span></div>
+  </div></details>
+
+  <details class="eq"><summary>Q2 <span class="cmd">Explain</span> <span class="mark">4 marks</span> Explain why a private firm may not provide street lighting.</summary><div class="body">
+    <div class="tip"><b class="h">Reminder</b>Use non-excludability and the free rider problem. Non-rivalry helps too.</div>
+    <div class="ans"><span class="mk k" data-t="K">Street lighting is a public good: non-excludable and non-rival.</span> <span class="mk a" data-t="A">A firm cannot stop a passer-by who has not paid from using the light.</span> <span class="mk n" data-t="N">Households therefore have an incentive to free ride and leave others to pay.</span> <span class="mk n" data-t="N">The firm may collect too little revenue to cover its costs, so it is unlikely to supply the lighting.</span></div>
+    <div class="warn"><b class="h">Common mistake</b>Saying it is a public good because the government provides it. Define it by rivalry and excludability.</div>
+  </div></details>
+
+  <details class="eq"><summary>Q3 <span class="cmd">Examine</span> <span class="mark">8 marks</span> Examine how asymmetric information may lead to a misallocation of resources in the market for car repairs. <small>(KAA 6 + evaluation 2)</small></summary><div class="body">
+    <div class="ans"><p><span class="mk k" data-t="K">Asymmetric information means one party knows more than the other.</span> <span class="mk a" data-t="A">A mechanic usually knows far more about a fault than the driver.</span> <span class="mk n" data-t="N">The garage may therefore be able to recommend work that is not needed, and the driver, unable to judge, may agree.</span> <span class="mk n" data-t="N">More labour and parts are then used than a fully informed consumer would buy, so resources are over-allocated to repairs. Distrust may also lead some drivers to put off necessary work.</span></p>
+    <p><span class="mk e" data-t="E">However, online reviews and a garage's wish for repeat custom may narrow the gap.</span> <span class="mk e" data-t="E">The size of the problem is likely to depend on how easily a second opinion can be obtained and how costly it is.</span></p></div>
+  </div></details>
+
+  <details class="eq"><summary>Q4 <span class="cmd">Assess</span> <span class="mark">10 marks</span> Assess whether the production of cement is likely to cause a significant welfare loss. Use a diagram. <small>(KAA 6 + evaluation 4)</small></summary><div class="body">
+    <div class="tip"><b class="h">Reminder</b>Draw MPC, MSC and MPB = MSB; label Q1, Q2 and shade the triangle.</div>
+    <div class="ans"><p><span class="mk k" data-t="K">An external cost is a cost to third parties not reflected in price.</span> <span class="mk a" data-t="A">Cement production releases large amounts of carbon dioxide and dust.</span> <span class="mk n" data-t="N">As firms consider only private costs, MSC lies above MPC and the market produces Q1 where MPB equals MPC, above the social optimum Q2.</span> <span class="mk n" data-t="N">For each unit between Q2 and Q1 social cost exceeds social benefit, giving the welfare loss triangle.</span></p>
+    <p><span class="mk e" data-t="E">However, the external cost is hard to value, as damage from emissions is spread widely and far into the future.</span> <span class="mk e" data-t="E">Cement also supports housing and infrastructure that may bring external benefits. The loss is likely to be significant where production is large and uncontrolled, but its size depends on how clean the technology is and on regulation already in place.</span></p></div>
+  </div></details>
+
+  <details class="eq"><summary>Q5 <span class="cmd">Discuss</span> <span class="mark">12 marks</span> Discuss whether university education is likely to be under-consumed in a free market. <small>(KAA 8 + evaluation 4)</small></summary><div class="body">
+    <div class="ans"><p><span class="mk k" data-t="K">External benefits are gains to third parties from consumption.</span> <span class="mk a" data-t="A">Graduates may raise the productivity of colleagues, pay more tax and carry out research that others use.</span> <span class="mk n" data-t="N">Students are likely to weigh only private benefits such as higher earnings, so demand reflects MPB, which lies below MSB.</span> <span class="mk n" data-t="N">The market then provides Q1, below the social optimum Q2, and the welfare gain between them is missed.</span> <span class="mk n" data-t="N">Information gaps may add to this if school leavers underestimate lifetime returns, particularly where no one in the family has studied.</span></p>
+    <p><span class="mk e" data-t="E">However, external benefits are difficult to measure and may be small for some courses.</span> <span class="mk e" data-t="E">If students overestimate the earnings premium, some courses could even be over-consumed. Under-consumption seems likely for subjects with wide spillovers and for low-income students who cannot borrow, but it is much less certain across every course and country.</span></p></div>
+  </div></details>
+
+  <details class="eq"><summary>Q6 <span class="cmd">Evaluate</span> <span class="mark">25 marks</span> Evaluate the view that external costs are the most serious cause of market failure. <small>(KAA 16 + evaluation 9)</small></summary><div class="body">
+    <div class="tip"><b class="h">Plan, then write</b>Compare all three types. Decide on criteria for "serious": scale, how long it lasts, how hard it is to correct.</div>
+    <div class="ans"><h3 style="margin-top:0">Plan</h3>
+    <ol>
+      <li><span class="mk k" data-t="K">Define market failure; external costs, public goods, information gaps.</span></li>
+      <li><span class="mk n" data-t="N">External costs: diagram, carbon emissions, over-production, irreversible damage.</span></li>
+      <li><span class="mk n" data-t="N">Public goods: free riding and missing markets such as flood defence.</span></li>
+      <li><span class="mk n" data-t="N">Information gaps: health, finance and pensions.</span></li>
+      <li><span class="mk e" data-t="E">Judgement by scale, reversibility, ease of measurement and correction.</span></li>
+    </ol>
+    <h3>Sample analysis paragraph</h3>
+    <p><span class="mk k" data-t="K">External costs arise when production or consumption harms third parties who are not compensated.</span> <span class="mk a" data-t="A">A coal-fired power station pays for fuel and labour but may not pay for the climate damage from its emissions.</span> <span class="mk n" data-t="N">Its marginal private cost is therefore below marginal social cost, so supply is greater and price lower than at the social optimum. Output between the optimum and the market level costs society more than it is worth, creating a welfare loss. Because the damage builds up over time and crosses borders, the loss could grow and fall heavily on people who had no say in the decision.</span></p>
+    <h3>Sample evaluation paragraph</h3>
+    <p><span class="mk e" data-t="E">However, a missing market may be more severe for a particular good. Private firms might provide no flood defence at all, whereas a polluting market still delivers something people value. Public goods may also be easier to correct, since the state can fund them directly, while pricing pollution requires estimates that are highly uncertain.</span></p>
+    <h3>Sample conclusion</h3>
+    <p><span class="mk e" data-t="E">External costs are likely to be the most serious failure at a global scale, mainly because of climate change, where the harm may be irreversible and needs international agreement to correct. That ranking depends on the market and the country: where basic public goods are missing, their absence could reduce welfare far more.</span></p></div>
+    <div class="warn"><b class="h">Common mistake</b>Writing only about pollution. "Most serious" needs a comparison with other causes.</div>
+  </div></details>
+</section>
+
+<!-- TIPS -->
+<section id="tips" role="tabpanel" hidden>
+  <h2>Top tips</h2>
+  <ul class="tips">
+    <li><b>Say who the third party is.</b> No third party, no externality.</li>
+    <li><b>Label curves as marginal:</b> MPC, MSC, MPB, MSB. Y axis "costs and benefits".</li>
+    <li><b>The welfare triangle points towards the social optimum.</b> Its wide side sits at the market quantity.</li>
+    <li><b>External cost of production:</b> two cost curves. External benefit of consumption: two benefit curves.</li>
+    <li><b>Public good:</b> define with non-rivalry and non-excludability, then explain free riding.</li>
+    <li><b>Information gaps:</b> state who knows more, then the effect on quantity bought or sold.</li>
+    <li><b>Evaluate:</b> difficulty of measuring externalities, size of the effect, whether technology changes excludability.</li>
+  </ul>
+  <h2>Command words</h2>
+  <div class="tw"><table class="t">
+    <tr><th>Command word</th><th>What it asks for</th></tr>
+    <tr><td>Calculate</td><td>Formula, working and answer with units.</td></tr>
+    <tr><td>Explain</td><td>A reason with a developed chain, usually in context.</td></tr>
+    <tr><td>Examine</td><td>Developed analysis in context, with brief evaluation.</td></tr>
+    <tr><td>Assess / Discuss</td><td>Analysis on both sides, then a supported judgement.</td></tr>
+    <tr><td>Evaluate</td><td>Weigh arguments, consider what it depends on, and reach a judgement.</td></tr>
+  </table></div>
+  <h2>Keyword flashcards</h2>
+  <div id="fc1"></div>
+</section>
+</div>
+
+<script>
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmtN = (n, d = 2) => (Math.round(n * 10 ** d) / 10 ** d).toString();
+
+/* ---------- tabs ---------- */
+function initTabs() {
+  const list = $(".tablist"), tabs = $$("[role=tab]", list), panels = tabs.map((t) => $("#" + t.dataset.p));
+  const show = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    if (focus) tabs[i].focus();
+    try { history.replaceState(null, "", "#" + tabs[i].dataset.p); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { show(i); window.scrollTo(0, 0); });
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show((i + 1) % tabs.length, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show((i + tabs.length - 1) % tabs.length, true); }
+    });
+  });
+  const start = tabs.findIndex((t) => "#" + t.dataset.p === location.hash);
+  show(start < 0 ? 0 : start);
+}
+
+/* ---------- svg string helpers ---------- */
+const at = (o) => Object.entries(o || {}).map(([k, v]) => ` ${k}="${v}"`).join("");
+const SV = {
+  line: (x1, y1, x2, y2, c = "ax", o) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"${at(o)}/>`,
+  text: (x, y, t, c = "lbl", o) => `<text x="${x}" y="${y}" class="${c}"${at(o)}>${t}</text>`,
+  circle: (x, y, r, c = "dot1", o) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"${at(o)}/>`,
+  rect: (x, y, w, h, c = "f1", o) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" class="${c}"${at(o)}/>`,
+  path: (d, c = "c1", o) => `<path d="${d}" class="${c}"${at(o)}/>`,
+  poly: (pts, c = "f1", o) => `<polygon points="${pts.map((p) => p.join(",")).join(" ")}" class="${c}"${at(o)}/>`,
+  arrowHead: (x, y, dir, c = "dot1") => { const s = 7; const p = { r: [[x, y], [x - s * 1.6, y - s], [x - s * 1.6, y + s]], l: [[x, y], [x + s * 1.6, y - s], [x + s * 1.6, y + s]], u: [[x, y], [x - s, y + s * 1.6], [x + s, y + s * 1.6]], d: [[x, y], [x - s, y - s * 1.6], [x + s, y - s * 1.6]] }[dir]; return `<polygon points="${p.map((q) => q.join(",")).join(" ")}" class="${c}"/>`; },
+};
+const ptsPath = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+
+/* ---------- animated stepper ---------- */
+function stepper(el, cfg) {
+  const W = cfg.w || 760, H = cfg.h || 400, steps = cfg.steps;
+  el.innerHTML = `<div class="stp"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cfg.label || "Animated diagram")}"></svg>
+    <div class="stp-cap" aria-live="polite"></div>
+    <div class="stp-ctl"><button class="b" data-a="back">◀ Back</button><button class="b pri" data-a="play">▶ Play</button><button class="b" data-a="next">Next ▶</button><button class="b" data-a="restart" aria-label="Restart">↻</button><span class="stp-dots"></span></div></div>`;
+  const svg = $("svg", el), cap = $(".stp-cap", el), dots = $(".stp-dots", el), playBtn = $("[data-a=play]", el);
+  let cur = 0, drawn = { ...cfg.base, ...steps[0].s }, raf = 0, timer = 0, playing = false;
+  steps.forEach((_, i) => { const d = document.createElement("button"); d.textContent = i + 1; d.setAttribute("aria-label", "Step " + (i + 1)); d.onclick = () => { stop(); go(i); }; dots.appendChild(d); });
+  const interp = (a, b, t) => { const o = {}; for (const k in b) o[k] = typeof b[k] === "number" && typeof a[k] === "number" ? a[k] + (b[k] - a[k]) * t : t > 0.5 ? b[k] : a[k] !== undefined ? a[k] : b[k]; return o; };
+  const paint = (s) => { drawn = s; svg.innerHTML = cfg.draw(s); };
+  function go(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    cap.innerHTML = steps[cur].cap;
+    $$("button", dots).forEach((d, k) => { d.classList.toggle("on", k === cur); d.classList.toggle("done", k < cur); });
+    const from = drawn, to = { ...cfg.base, ...steps[cur].s }, t0 = performance.now(), dur = reduced ? 0 : cfg.tween || 900;
+    cancelAnimationFrame(raf);
+    const tick = (now) => { const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; paint(interp(from, to, e)); if (t < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; clearTimeout(timer); playBtn.textContent = "▶ Play"; }
+  function advance() { if (!playing) return; if (cur >= steps.length - 1) return stop(); go(cur + 1); timer = setTimeout(advance, cfg.dwell || 4800); }
+  playBtn.onclick = () => { if (playing) return stop(); if (cur >= steps.length - 1) go(0); playing = true; playBtn.textContent = "❚❚ Pause"; timer = setTimeout(advance, cfg.dwell ? Math.min(cfg.dwell, 3000) : 2500); };
+  $("[data-a=back]", el).onclick = () => { stop(); go(cur - 1); };
+  $("[data-a=next]", el).onclick = () => { stop(); go(cur + 1); };
+  $("[data-a=restart]", el).onclick = () => { stop(); go(0); };
+  paint(drawn); go(0);
+}
+
+/* ---------- slider ---------- */
+function slider(el, o) {
+  const id = o.id;
+  el.innerHTML = `<div class="sl"><label for="${id}">${o.label}<output id="${id}o"></output></label><input type="range" id="${id}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${o.value}"></div>`;
+  const i = $("#" + id, el), out = $("#" + id + "o", el);
+  const upd = () => { out.textContent = (o.fmt || ((v) => v))(+i.value); o.onInput && o.onInput(+i.value); };
+  i.addEventListener("input", upd); upd();
+  return { get: () => +i.value, set: (v) => { i.value = v; upd(); } };
+}
+
+/* ---------- classify (also powers match) ---------- */
+function classify(el, o) {
+  const items = o.items.map((x, i) => ({ ...x, id: i })), cap = o.cap || 99;
+  el.classList.add("cls"); if (o.match) el.classList.add("match");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<div class="pool" data-b="pool" aria-label="Items to place"></div>
+    <div class="buckets">${o.buckets.map((b, i) => `<div class="bk" data-b="${i}"><h4>${b.label}</h4><div class="slot"></div></div>`).join("")}</div>
+    <div class="row"><button class="b pri" data-a="check">Check</button><button class="b" data-a="reset">Reset</button></div><div class="msg" aria-live="polite"></div>`;
+  const pool = $(".pool", el), msg = $(".msg", el);
+  let sel = null;
+  const chip = (it) => { const c = document.createElement("button"); c.className = "chip"; c.type = "button"; c.draggable = true; c.textContent = it.text; c.dataset.id = it.id;
+    c.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", it.id); sel = c; });
+    c.addEventListener("click", (e) => { e.stopPropagation(); if (sel === c) { c.classList.remove("sel"); sel = null; } else { sel && sel.classList.remove("sel"); sel = c; c.classList.add("sel"); } });
+    return c; };
+  const place = (c, zone) => {
+    const slot = zone === pool ? pool : $(".slot", zone);
+    if (zone !== pool && slot.children.length >= cap) { const old = slot.firstElementChild; pool.appendChild(old); }
+    slot.appendChild(c); c.classList.remove("sel", "ok", "no"); sel = null; msg.textContent = "";
+  };
+  const fill = () => { pool.innerHTML = ""; $$(".slot", el).forEach((s) => (s.innerHTML = "")); (o.noShuffle ? items : shuffle(items)).forEach((it) => pool.appendChild(chip(it))); msg.textContent = ""; };
+  [pool, ...$$(".bk", el)].forEach((z) => {
+    z.addEventListener("dragover", (e) => { e.preventDefault(); z.classList.add("over"); });
+    z.addEventListener("dragleave", () => z.classList.remove("over"));
+    z.addEventListener("drop", (e) => { e.preventDefault(); z.classList.remove("over"); const c = $(`[data-id="${e.dataTransfer.getData("text/plain")}"]`, el); c && place(c, z); });
+    z.addEventListener("click", () => { if (sel) place(sel, z); });
+  });
+  $("[data-a=check]", el).onclick = () => {
+    let ok = 0;
+    $$(".bk", el).forEach((b) => $$(".chip", b).forEach((c) => { const good = items[+c.dataset.id].b === +b.dataset.b; c.classList.toggle("ok", good); c.classList.toggle("no", !good); if (good) ok++; }));
+    const left = $$(".chip", pool).length;
+    msg.textContent = left ? `${left} still to place. ${ok} correct so far.` : ok === items.length ? "All correct. " + (o.done || "") : `${ok} of ${items.length} correct. Red ones are in the wrong place; move them and check again.`;
+  };
+  $("[data-a=reset]", el).onclick = fill;
+  fill();
+}
+function match(el, o) {
+  classify(el, { match: true, cap: 1, prompt: o.prompt, buckets: o.pairs.map((p) => ({ label: p[0] })), items: o.pairs.map((p, i) => ({ text: p[1], b: i })), done: o.done });
+}
+
+/* ---------- ordering ---------- */
+function order(el, o) {
+  el.classList.add("ord");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<ol></ol><div class="row"><button class="b pri" data-a="check">Check order</button><button class="b" data-a="reset">Shuffle again</button></div><div class="msg" aria-live="polite"></div>`;
+  const ol = $("ol", el), msg = $(".msg", el);
+  let dragEl = null;
+  const make = (t, id) => { const li = document.createElement("li"); li.draggable = true; li.dataset.id = id; li.innerHTML = `<span>${t}</span><button class="b" type="button" aria-label="Move up">↑</button><button class="b" type="button" aria-label="Move down">↓</button>`;
+    li.addEventListener("dragstart", () => { dragEl = li; li.classList.add("drag"); });
+    li.addEventListener("dragend", () => { li.classList.remove("drag"); dragEl = null; });
+    li.addEventListener("dragover", (e) => { e.preventDefault(); if (!dragEl || dragEl === li) return; const r = li.getBoundingClientRect(); ol.insertBefore(dragEl, e.clientY < r.top + r.height / 2 ? li : li.nextSibling); });
+    $$("button", li)[0].onclick = () => { li.previousElementSibling && ol.insertBefore(li, li.previousElementSibling); };
+    $$("button", li)[1].onclick = () => { li.nextElementSibling && ol.insertBefore(li.nextElementSibling, li); };
+    return li; };
+  const fill = () => { ol.innerHTML = ""; let s; do { s = shuffle(o.items.map((t, i) => [t, i])); } while (o.items.length > 1 && s.every((x, i) => x[1] === i)); s.forEach(([t, i]) => ol.appendChild(make(t, i))); msg.textContent = ""; };
+  $("[data-a=check]", el).onclick = () => { let ok = 0; $$("li", ol).forEach((li, i) => { const g = +li.dataset.id === i; li.classList.toggle("ok", g); li.classList.toggle("no", !g); if (g) ok++; }); msg.textContent = ok === o.items.length ? "Correct order. " + (o.done || "") : `${ok} of ${o.items.length} in the right place.`; };
+  $("[data-a=reset]", el).onclick = fill; fill();
+}
+
+/* ---------- multiple choice ---------- */
+function quiz(el, o) {
+  el.classList.add("qz");
+  let score = 0, answered = 0;
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p class="qt">${i + 1}. ${q.q}</p>${q.opts.map((t, k) => `<button class="opt" data-k="${k}">${String.fromCharCode(65 + k)}. ${t}</button>`).join("")}<div class="why"><b>${"Answer: " + String.fromCharCode(65 + q.a)}.</b> ${q.why}</div></div>`).join("") + `<div class="score" aria-live="polite"></div><button class="b" data-a="again">Try again</button>`;
+  const sc = $(".score", el);
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i];
+    $$(".opt", box).forEach((b) => b.addEventListener("click", () => { if (box.classList.contains("done")) return; box.classList.add("done"); answered++; const k = +b.dataset.k; if (k === q.a) score++; b.classList.add(k === q.a ? "ok" : "no"); $$(".opt", box)[q.a].classList.add("ok"); sc.textContent = `Score: ${score} / ${answered} answered (of ${o.qs.length})`; })); });
+  $("[data-a=again]", el).onclick = () => { score = answered = 0; sc.textContent = ""; $$(".q", el).forEach((b) => { b.classList.remove("done"); $$(".opt", b).forEach((x) => x.classList.remove("ok", "no")); }); };
+}
+
+/* ---------- calculations ---------- */
+function calc(el, o) {
+  el.classList.add("calc");
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p>${i + 1}. ${q.q}</p>
+    <div class="row"><input type="text" inputmode="decimal" aria-label="Answer ${i + 1}" placeholder="${q.ph || "answer"}">${q.unit ? `<span>${q.unit}</span>` : ""}<button class="b pri" data-a="c">Check</button><button class="b" data-a="h">Hint</button><button class="b" data-a="s">Show working</button><span class="fb" aria-live="polite"></span></div>
+    <div class="sol" data-s="h">${q.hint || "Write the formula first, then substitute."}</div><div class="sol" data-s="s">${q.sol}</div></div>`).join("");
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i], inp = $("input", box), fb = $(".fb", box);
+    const check = () => { const v = parseFloat(inp.value.replace(/[,$%\s−]/g, (m) => (m === "−" ? "-" : ""))); const good = !isNaN(v) && Math.abs(v - q.a) <= (q.tol ?? 0.01); fb.textContent = good ? "✓ Correct" : "✗ Not quite"; fb.className = "fb " + (good ? "ok" : "no"); };
+    $("[data-a=c]", box).onclick = check; inp.addEventListener("keydown", (e) => e.key === "Enter" && check());
+    $("[data-a=h]", box).onclick = () => $("[data-s=h]", box).classList.toggle("show");
+    $("[data-a=s]", box).onclick = () => $("[data-s=s]", box).classList.toggle("show"); });
+}
+
+/* ---------- flashcards ---------- */
+function cards(el, o) {
+  let deck = o.cards.map((c) => c), i = 0, back = false, known = new Set();
+  el.classList.add("fc");
+  el.innerHTML = `<div class="face" tabindex="0" role="button" aria-label="Flip card"></div><div class="row" style="margin-top:10px"><button class="b" data-a="p">◀</button><button class="b" data-a="f">Flip</button><button class="b" data-a="n">▶</button><button class="b" data-a="s">Shuffle</button><button class="b pri" data-a="k">I know this</button><span class="note" data-c></span></div>`;
+  const face = $(".face", el), cnt = $("[data-c]", el);
+  const paint = () => { const c = deck[i]; face.className = "face" + (back ? " back" : ""); face.innerHTML = `<div><small>${back ? "Definition" : "Term"}</small>${back ? c[1] : "<b>" + c[0] + "</b>"}</div>`; cnt.textContent = `${i + 1} / ${deck.length} · known ${known.size}`; };
+  const flip = () => { back = !back; paint(); };
+  face.onclick = flip; face.onkeydown = (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), flip());
+  $("[data-a=f]", el).onclick = flip;
+  $("[data-a=n]", el).onclick = () => { i = (i + 1) % deck.length; back = false; paint(); };
+  $("[data-a=p]", el).onclick = () => { i = (i + deck.length - 1) % deck.length; back = false; paint(); };
+  $("[data-a=s]", el).onclick = () => { deck = shuffle(deck); i = 0; back = false; paint(); };
+  $("[data-a=k]", el).onclick = () => { known.add(deck[i][0]); i = (i + 1) % deck.length; back = false; paint(); };
+  paint();
+}
+
+window.Lib = { initTabs, SV, ptsPath, stepper, slider, classify, match, order, quiz, calc, cards, fmtN, esc };
+
+/* Generic axes-and-curves helper for micro diagrams. Plot({xmax,ymax,xl,yl}) returns mapping and drawing functions that build SVG strings. */
+function Plot(o) {
+  const W = o.W || 760, H = o.H || 400, l = o.l || 66, r = o.r || 36, t = o.t || 26, b = o.b || 50;
+  const X = (x) => l + (x / o.xmax) * (W - l - r), Y = (y) => H - b - (y / o.ymax) * (H - t - b);
+  const P = { W, H, X, Y };
+  P.axes = () => SV.line(X(0), Y(o.ymax), X(0), Y(0)) + SV.line(X(0), Y(0), X(o.xmax), Y(0))
+    + SV.text(X(0) + 8, t - 6, o.yl || "Price / costs (£)", "sm") + SV.text(X(o.xmax), Y(0) + 34, o.xl || "Quantity", "sm", { "text-anchor": "end" });
+  P.curve = (f, cls = "c1", x0 = 0, x1 = o.xmax, extra) => {
+    const pts = [];
+    for (let i = 0; i <= 80; i++) { const x = x0 + (x1 - x0) * i / 80, y = f(x); if (isFinite(y) && y >= -0.001 && y <= o.ymax) pts.push([X(x), Y(y)]); }
+    return pts.length > 1 ? SV.path(ptsPath(pts), cls, extra) : "";
+  };
+  P.seg = (xa, ya, xb, yb, cls = "c1", extra) => SV.line(X(xa), Y(ya), X(xb), Y(yb), cls, extra);
+  P.label = (x, y, txt, cls = "lbl bd t1", anchor = "start") => SV.text(X(x) + 4, Y(y) + 4, txt, cls, { "text-anchor": anchor });
+  P.guide = (x, y, extra) => SV.line(X(0), Y(y), X(x), Y(y), "gr", extra) + SV.line(X(x), Y(y), X(x), Y(0), "gr", extra);
+  P.dot = (x, y, cls = "dot1", r = 6, extra) => SV.circle(X(x), Y(y), r, cls, extra);
+  P.tx = (x, txt, cls = "sm") => SV.text(X(x), Y(0) + 18, txt, cls, { "text-anchor": "middle" });
+  P.ty = (y, txt, cls = "sm") => SV.text(X(0) - 8, Y(y) + 4, txt, cls, { "text-anchor": "end" });
+  P.rect = (xa, ya, xb, yb, cls = "f1", extra) => SV.rect(X(xa), Y(yb), X(xb) - X(xa), Y(ya) - Y(yb), cls, extra);
+  return P;
+}
+
+const PX = Plot({ xmax: 110, ymax: 125, xl: "Quantity", yl: "Costs and benefits (£)" });
+const MPB = (q) => 90 - 0.8 * q, MPC = (q) => 10 + 0.8 * q;
+const mark = (q, p, qn, pn) => PX.guide(q, p) + PX.dot(q, p) + PX.tx(q, qn) + PX.ty(p, pn);
+const tri = (pts, cls) => SV.poly(pts.map(([q, p]) => [PX.X(q), PX.Y(p)]), cls);
+const fade = (op, inner) => `<g opacity="${op}">${inner}</g>`;
+const name = (q, p, txt, cls) => PX.label(q, p, txt, cls);
+
+/* External cost of production: MSC sits `e` above MPC. */
+function negDraw(e, s = { social: 1, opt: 1, loss: 1 }) {
+  const q = (80 - e) / 1.6, p = MPB(q), on = e > 0.5;
+  let o = PX.axes();
+  if (on) o += fade(s.loss, tri([[q, p], [50, 50 + e], [50, 50]], "f2"));
+  o += PX.curve(MPB, "c1") + PX.curve(MPC, "c3") + name(96, MPB(96) + 8, "MPB = MSB", "lbl bd t1") + name(96, MPC(96) - 8, "MPC", "lbl bd t3") + mark(50, 50, "Q1", on && e < 12 ? "" : "P1");
+  if (on) o += fade(s.social, PX.curve((x) => MPC(x) + e, "c2") + PX.label(84, MPC(84) + e + 6, "MSC", "lbl bd t2", "end")) + fade(s.opt, mark(q, p, "Q2", "P2"));
+  return o;
+}
+/* External benefit of consumption: MSB sits `b` above MPB. */
+function posDraw(b, s = { social: 1, opt: 1, gain: 1 }) {
+  const q = (80 + b) / 1.6, p = MPC(q), on = b > 0.5;
+  let o = PX.axes();
+  if (on) o += fade(s.gain, tri([[50, 50], [50, 50 + b], [q, p]], "f3"));
+  o += PX.curve(MPB, "c1") + PX.curve(MPC, "c3") + PX.label(86, MPB(86) - 8, "MPB", "lbl bd t1", "end") + name(96, MPC(96) - 8, "MPC = MSC", "lbl bd t3") + mark(50, 50, "Q1", on && b < 12 ? "" : "P1");
+  if (on) o += fade(s.social, PX.curve((x) => MPB(x) + b, "c4") + name(96, MPB(96) + b + 6, "MSB", "lbl bd t4")) + fade(s.opt, mark(q, p, "Q2", "P2"));
+  return o;
+}
+$("#negStatic").innerHTML = negDraw(24);
+$("#posStatic").innerHTML = posDraw(24);
+
+/* ---------- watch ---------- */
+Lib.stepper($("#stA"), { w: 760, h: 400, label: "External costs of production", base: { social: 0, opt: 0, loss: 0 }, draw: (s) => negDraw(24, s), steps: [
+  { cap: "The market sets output where <b>MPB = MPC</b>: quantity Q1 at price P1. Firms count only their own costs.", s: {} },
+  { cap: "Production also imposes <b>external costs</b>. Adding them gives <b>MSC</b>, above MPC.", s: { social: 1 } },
+  { cap: "The <b>social optimum</b> is where <b>MSB = MSC</b>: a lower quantity Q2 and a higher price P2.", s: { social: 1, opt: 1 } },
+  { cap: "From Q2 to Q1 each unit costs society more than its benefit. The triangle is the <b>welfare loss</b> from over-production.", s: { social: 1, opt: 1, loss: 1 } },
+] });
+Lib.stepper($("#stB"), { w: 760, h: 400, label: "External benefits of consumption", base: { social: 0, opt: 0, gain: 0 }, draw: (s) => posDraw(24, s), steps: [
+  { cap: "Consumers buy where <b>MPB = MPC</b>: quantity Q1. They count only their own benefit.", s: {} },
+  { cap: "Consumption also helps third parties. Adding the external benefit gives <b>MSB</b>, above MPB.", s: { social: 1 } },
+  { cap: "The <b>social optimum</b> is where <b>MSB = MSC</b>: the higher quantity Q2.", s: { social: 1, opt: 1 } },
+  { cap: "From Q1 to Q2 each unit is worth more to society than it costs. The triangle is the <b>welfare gain</b> the market misses.", s: { social: 1, opt: 1, gain: 1 } },
+] });
+
+/* ---------- explore: externality size ---------- */
+function exLab(v) {
+  const size = Math.abs(v), q = (80 + v) / 1.6, area = 0.5 * Math.abs(q - 50) * size;
+  $("#exSvg").innerHTML = v > 0 ? posDraw(v) : negDraw(size);
+  $("#exOut").innerHTML = !v ? "No externality: the market output of 50 is also the social optimum."
+    : `Market output 50, social optimum <b>${Lib.fmtN(q, 1)}</b>. The market ${v < 0 ? "over-produces" : "under-consumes"} by ${Lib.fmtN(Math.abs(q - 50), 1)} units. `
+    + `${v < 0 ? "Welfare loss" : "Potential welfare gain"}: ½ × ${Lib.fmtN(Math.abs(q - 50), 1)} × £${size} = <b>£${Lib.fmtN(area, 0)}</b>.`;
+}
+Lib.slider($("#slEx"), { id: "exv", label: "External effect per unit ", min: -32, max: 32, step: 4, value: -24, fmt: (v) => (v < 0 ? "cost £" + -v : v > 0 ? "benefit £" + v : "none"), onInput: exLab });
+
+/* ---------- explore: free rider ---------- */
+function ride(n) {
+  const COST = 1200, FEE = 15, VALUE = 20;
+  const withYou = (n + 1) * FEE >= COST, without = n * FEE >= COST;
+  const show = (lit, paid) => `<p>Lights ${lit ? "<b>are provided</b>" : "<b>are not provided</b>"}.<br>Your net gain: <b>£${(lit ? VALUE : 0) - paid}</b></p>`;
+  /* charges are refunded if the scheme cannot be funded */
+  $("#ridePay").innerHTML = show(withYou, withYou ? FEE : 0);
+  $("#rideFree").innerHTML = show(without, 0);
+  $("#rideOut").innerHTML = without ? "Enough others pay, so you gain more by <b>free riding</b>."
+    : withYou ? "Your payment is the one that makes the difference, so paying is worthwhile. With 100 households this is unlikely to be obvious in advance."
+      : "Too few pay and the lights are missing, although the 100 households together value them at £2,000, more than the £1,200 cost.";
+}
+Lib.slider($("#slRide"), { id: "riders", label: "Other households paying ", min: 0, max: 99, value: 50, onInput: ride });
+
+/* ---------- practise ---------- */
+Lib.classify($("#cl1"), { prompt: "Sort each third-party effect.", buckets: [{ label: "External cost of production" }, { label: "External cost of consumption" }, { label: "External benefit of production" }, { label: "External benefit of consumption" }], items: [
+  { text: "A factory pollutes a river used by anglers", b: 0 }, { text: "Night-time quarry blasting disturbs villagers", b: 0 },
+  { text: "Passive smoking in a family home", b: 1 }, { text: "Car commuters add to congestion", b: 1 },
+  { text: "A firm's training leaves workers who later help other employers", b: 2 }, { text: "A beekeeper's bees pollinate a neighbour's orchard", b: 2 },
+  { text: "Vaccination protects other people", b: 3 }, { text: "A restored house front improves the street for neighbours", b: 3 },
+] });
+Lib.classify($("#cl2"), { prompt: "Think about rivalry and excludability.", buckets: [{ label: "Public good" }, { label: "Private good" }, { label: "Quasi-public good" }], items: [
+  { text: "National defence", b: 0 }, { text: "Street lighting", b: 0 }, { text: "A tidal flood barrier", b: 0 },
+  { text: "A cinema ticket for a numbered seat", b: 1 }, { text: "A chocolate bar", b: 1 }, { text: "A haircut", b: 1 },
+  { text: "A free road that becomes congested at peak times", b: 2 }, { text: "A free public beach that gets crowded", b: 2 },
+] });
+Lib.match($("#m1"), { prompt: "Match each term to its meaning.", pairs: [
+  ["Third party", "Someone affected who is not part of the transaction"],
+  ["Social cost", "Private cost plus external cost"],
+  ["Non-rival", "One person's use does not reduce another's"],
+  ["Non-excludable", "Non-payers cannot be stopped from using it"],
+  ["Free rider", "Someone who benefits without paying"],
+  ["Asymmetric information", "One side of a deal knows more than the other"],
+] });
+Lib.order($("#o1"), { prompt: "Order the chain of reasoning.", items: [
+  "A good is non-excludable",
+  "People can benefit from it without paying",
+  "Individuals have an incentive to let others pay",
+  "A private firm cannot collect enough revenue",
+  "The good is under-provided or not provided by the market",
+], done: "That is the free rider problem." });
+Lib.calc($("#ca1"), { qs: [
+  { q: "Marginal private cost is £14 and marginal external cost is £6. What is marginal social cost?", a: 20, unit: "£", sol: "£14 + £6 = <b>£20</b>" },
+  { q: "Marginal social benefit is £35 and marginal private benefit is £27. What is the marginal external benefit?", a: 8, unit: "£", sol: "£35 − £27 = <b>£8</b>" },
+  { q: "Market output is 800 and the social optimum is 600. At 800 units MSC exceeds MSB by £10. Both are straight lines. Calculate the welfare loss.", a: 1000, unit: "£", hint: "½ × base × height.", sol: "½ × 200 × £10 = <b>£1,000</b>" },
+  { q: "MPB = 100 − Q, MPC = 20 + Q, and there is a constant external cost of £20 per unit. What is the socially optimal output?", a: 30, unit: "units", hint: "MSC = MPC + external cost.", sol: "100 − Q = 40 + Q, so 2Q = 60 and Q = <b>30</b>" },
+  { q: "In the same market, what is the free market output?", a: 40, unit: "units", sol: "100 − Q = 20 + Q, so Q = <b>40</b>" },
+] });
+Lib.quiz($("#qz1"), { qs: [
+  { q: "Market failure means:", opts: ["A firm goes bankrupt", "Resources are allocated inefficiently by the market", "Prices rise", "A government overspends"], a: 1, why: "Net social welfare is not maximised." },
+  { q: "An externality affects:", opts: ["Only the buyer", "Only the seller", "A third party", "Only the government"], a: 2, why: "It spills over beyond the transaction." },
+  { q: "With external costs of production, a free market tends to:", opts: ["Under-produce and over-price", "Over-produce and under-price", "Produce the optimum", "Produce nothing"], a: 1, why: "Firms ignore part of the cost." },
+  { q: "The social optimum is where:", opts: ["MPB = MPC", "MSB = MSC", "MSC = 0", "MPB = MSC only at zero output"], a: 1, why: "All costs and benefits are counted." },
+  { q: "Goods with external benefits tend to be:", opts: ["Over-consumed", "Under-consumed", "Non-rival", "Free"], a: 1, why: "Consumers ignore gains to others." },
+  { q: "Which pair defines a public good?", opts: ["Rival and excludable", "Non-rival and non-excludable", "Free and government run", "Scarce and rival"], a: 1, why: "These are the two features." },
+  { q: "The free rider problem arises because of:", opts: ["Rivalry", "Non-excludability", "High prices", "Symmetric information"], a: 1, why: "Non-payers cannot be kept out." },
+  { q: "A used car seller knowing about a hidden fault is:", opts: ["Symmetric information", "Asymmetric information", "A public good", "An external benefit"], a: 1, why: "One side knows more." },
+  { q: "An information gap about the harm from smoking is likely to cause:", opts: ["Under-consumption", "Over-consumption", "A missing market", "Perfect competition"], a: 1, why: "Private harm is underrated." },
+] });
+Lib.cards($("#fc1"), { cards: [
+  ["Market failure", "An inefficient allocation of resources by the price mechanism."],
+  ["Externality", "A cost or benefit to a third party not reflected in the market price."],
+  ["Private cost", "A cost paid by the producer or consumer making the decision."],
+  ["External cost", "A cost borne by third parties."],
+  ["Social cost", "Private cost plus external cost."],
+  ["Private benefit", "A benefit to the producer or consumer making the decision."],
+  ["External benefit", "A benefit to third parties."],
+  ["Social benefit", "Private benefit plus external benefit."],
+  ["Social optimum", "The output where marginal social benefit equals marginal social cost."],
+  ["Welfare loss", "Net social welfare lost by producing at the wrong output."],
+  ["Public good", "A good that is non-rival and non-excludable."],
+  ["Private good", "A good that is rival and excludable."],
+  ["Quasi-public good", "A good with some, but not all or not always, public good features."],
+  ["Free rider problem", "People benefit without paying, so the market may under-provide."],
+  ["Missing market", "No market supplies a good that society values."],
+  ["Symmetric information", "Both sides have the same relevant information."],
+  ["Asymmetric information", "One side has more or better information."],
+] });
+
+Lib.initTabs();
+</script>
+<style id=site-pill>.site-pill{position:fixed;right:12px;bottom:12px;opacity:.8;z-index:2147483000;display:flex;gap:2px;font:600 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:rgba(20,24,28,.88);border-radius:999px;padding:4px;box-shadow:0 2px 10px rgba(0,0,0,.25)}.site-pill a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap}.site-pill a:hover,.site-pill button:hover{background:rgba(255,255,255,.18)}.site-pill button{font:inherit;color:#fff;background:transparent;border:0;border-left:1px solid rgba(255,255,255,.25);border-radius:0 999px 999px 0;padding:8px 12px;cursor:pointer}.site-pill button.is-done{color:#7be0a0}@media print{.site-pill{display:none}}.site-pill .pill-more{display:none}@media(max-width:700px){body{padding-bottom:64px}.site-pill{right:8px;bottom:8px;opacity:.6;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 16px)}.site-pill>*:not(.pill-more){display:none}.site-pill.open{opacity:.95}.site-pill.open>*:not(.pill-more):not([hidden]){display:inline-block}.site-pill .pill-more{display:block;border:0;border-radius:999px;width:36px;height:36px;padding:0;text-align:center;font-size:18px}.site-pill.open .pill-more{border-left:0}}</style><div class="site-pill"><button type="button" class="pill-more" aria-label="Menu" onclick="this.parentNode.classList.toggle(&#39;open&#39;)">☰</button><a href="../../a-econ/theme-1/1-3/">← Chapter 1.3</a><a href="../../">Home</a><button type="button" title="Light / dark" onclick="var r=document.documentElement,d=(r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('site.theme',d)}catch(e){}">◐</button><button data-done-slug="market-failure" hidden></button><button data-role-toggle="market-failure" hidden></button><button data-role-delete="market-failure" hidden></button><button data-role-restore="market-failure" hidden></button></div><script src="../../assets/config.js?v=1795788883"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../../assets/app.js?v=1795788883"></script><script src="../../assets/gate.js?v=1795788883" data-courses="a-econ"></script><script>document.addEventListener('click',function(e){var t=e.target.closest('[role=tab],.tab,.tabbar button,.tabs button,.section-tabs button,[data-tab],[data-panel-tab]');if(!t)return;var n=t,s=false;while(n&&n!==document.body){var p=getComputedStyle(n).position;if(p==='sticky'||p==='fixed'){s=true;break}n=n.parentElement}if(s)setTimeout(function(){window.scrollTo(0,0)},30)});</script><script>document.addEventListener('click',function(e){var p=document.querySelector('.site-pill.open');if(p&&!p.contains(e.target))p.classList.remove('open')});addEventListener('scroll',function(){var p=document.querySelector('.site-pill.open');if(p)p.classList.remove('open')},{passive:true});</script></body></html>

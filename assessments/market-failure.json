@@ -1,0 +1,186 @@
+{
+ "slug": "market-failure",
+ "title": "Market Failure: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "Market failure occurs when:",
+   "opts": [
+    "Resources are allocated inefficiently by the market",
+    "A single firm closes",
+    "Demand rises",
+    "Taxes are imposed"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Market failure",
+   "ok": "Correct: Net social welfare is not maximised.",
+   "fb": "Net social welfare is not maximised. Review the Learn tab.",
+   "model": "Resources are allocated inefficiently by the market"
+  },
+  {
+   "id": "q2",
+   "type": "num",
+   "q": "Private cost is £25 and external cost is £10 per unit. What is social cost per unit in pounds?",
+   "ans": 35,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "Externalities",
+   "hint": "Enter a number.",
+   "ok": "Correct: Private plus external cost.",
+   "fb": "Private plus external cost. Check the worked examples.",
+   "model": "35"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "q": "An external benefit is gained by:",
+   "opts": [
+    "The buyer only",
+    "Third parties",
+    "The producer only",
+    "Shareholders only"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Externalities",
+   "ok": "Correct: It spills over to others.",
+   "fb": "It spills over to others. Review the Learn tab.",
+   "model": "Third parties"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "q": "With external costs of production, MSC lies:",
+   "opts": [
+    "Below MPC",
+    "Above MPC",
+    "On the demand curve",
+    "Along the quantity axis"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Diagrams",
+   "ok": "Correct: External cost is added to private cost.",
+   "fb": "External cost is added to private cost. Review the Learn tab.",
+   "model": "Above MPC"
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "q": "The free market output with external benefits of consumption is:",
+   "opts": [
+    "Above the social optimum",
+    "Below the social optimum",
+    "Equal to the optimum",
+    "Zero"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Diagrams",
+   "ok": "Correct: The good is under-consumed.",
+   "fb": "The good is under-consumed. Review the Learn tab.",
+   "model": "Below the social optimum"
+  },
+  {
+   "id": "q6",
+   "type": "num",
+   "q": "Output exceeds the optimum by 100 units and MSC exceeds MSB by £6 at the market output. With straight lines, what is the welfare loss in pounds?",
+   "ans": 300,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "Welfare",
+   "hint": "Enter a number.",
+   "ok": "Correct: Half of 100 times 6.",
+   "fb": "Half of 100 times 6. Check the worked examples.",
+   "model": "300"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "Non-rival means:",
+   "opts": [
+    "Non-payers cannot be excluded",
+    "One person's use does not reduce another's",
+    "The good is free",
+    "There is one seller"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Public goods",
+   "ok": "Correct: Consumption does not use it up.",
+   "fb": "Consumption does not use it up. Review the Learn tab.",
+   "model": "One person's use does not reduce another's"
+  },
+  {
+   "id": "q8",
+   "type": "mcq",
+   "q": "Which is closest to a pure public good?",
+   "opts": [
+    "A hospital bed",
+    "National defence",
+    "A bus seat",
+    "A textbook"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Public goods",
+   "ok": "Correct: It is non-rival and non-excludable.",
+   "fb": "It is non-rival and non-excludable. Review the Learn tab.",
+   "model": "National defence"
+  },
+  {
+   "id": "q9",
+   "type": "mcq",
+   "q": "The free rider problem may lead to:",
+   "opts": [
+    "Over-provision",
+    "A missing market",
+    "Higher consumer surplus for payers only",
+    "Symmetric information"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Public goods",
+   "ok": "Correct: Firms cannot collect revenue.",
+   "fb": "Firms cannot collect revenue. Review the Learn tab.",
+   "model": "A missing market"
+  },
+  {
+   "id": "q10",
+   "type": "mcq",
+   "q": "Asymmetric information means:",
+   "opts": [
+    "Both sides know the same",
+    "One side knows more than the other",
+    "Prices are fixed",
+    "There are external costs"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Information gaps",
+   "ok": "Correct: Knowledge is unequal.",
+   "fb": "Knowledge is unequal. Review the Learn tab.",
+   "model": "One side knows more than the other"
+  },
+  {
+   "id": "q11",
+   "type": "mcq",
+   "q": "If people underrate the future benefit of pensions, they are likely to:",
+   "opts": [
+    "Save too little",
+    "Save too much",
+    "Face no choice",
+    "Create a public good"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Information gaps",
+   "ok": "Correct: Imperfect information misallocates resources.",
+   "fb": "Imperfect information misallocates resources. Review the Learn tab.",
+   "model": "Save too little"
+  }
+ ]
+}

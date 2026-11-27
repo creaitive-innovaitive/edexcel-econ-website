@@ -89,6 +89,9 @@ ARTIFACTS = [
     {"src": "surplus-taxes-behaviour", "role": "review", "at": "1.2.8", "title": "Surplus, Taxes, Subsidies and Consumer Behaviour", "kind": "Interactive",
      "desc": "Spec 1.2.8 to 1.2.10: consumer and producer surplus, tax and subsidy incidence with a live lab, and why consumers may not behave rationally.",
      "places": [(A, "1-2")]},
+    {"src": "market-failure", "role": "review", "at": "1.3", "title": "Market Failure", "kind": "Interactive",
+     "desc": "Spec 1.3: externality diagrams with welfare loss and gain, public goods and the free rider problem, and information gaps.",
+     "places": [(A, "1-3")]},
 
     {"src": "business-objectives", "role": "review", "at": "3.2", "title": "Business Objectives", "kind": "Interactive",
      "desc": "Spec 3.2: profit, revenue and sales maximisation on one diagram, satisficing, and why managers and owners may want different things.",
