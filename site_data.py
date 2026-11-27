@@ -77,6 +77,10 @@ INVESTING = {"nav": "Investing", "title": "Investing", "accent": "green", "blurb
 # Profile page); anything else is a supplementary resource. 'at': spec reference, e.g. "1.2.3".
 A = "a-econ"
 ARTIFACTS = [
+    {"src": "nature-of-economics", "role": "review", "at": "1.1", "title": "Nature of Economics", "kind": "Interactive",
+     "desc": "Spec 1.1: models and ceteris paribus, positive and normative statements, scarcity and opportunity cost, PPF labs, specialisation, money and economic systems.",
+     "places": [(A, "1-1")]},
+
     {"src": "business-objectives", "role": "review", "at": "3.2", "title": "Business Objectives", "kind": "Interactive",
      "desc": "Spec 3.2: profit, revenue and sales maximisation on one diagram, satisficing, and why managers and owners may want different things.",
      "places": [(A, "3-2")]},

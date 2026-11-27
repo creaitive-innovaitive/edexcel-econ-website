@@ -1,0 +1,203 @@
+{
+ "slug": "nature-of-economics",
+ "title": "Nature of Economics: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "Ceteris paribus means:",
+   "opts": [
+    "All other things held equal",
+    "Wants are unlimited",
+    "Prices always clear markets",
+    "Resources are fixed"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Models",
+   "ok": "Correct: It isolates the effect of one variable.",
+   "fb": "It isolates the effect of one variable. Review the Learn tab.",
+   "model": "All other things held equal"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "q": "Which is a positive statement?",
+   "opts": [
+    "The government should cut fuel duty",
+    "A cut in fuel duty is likely to increase fuel purchases",
+    "Fuel taxes are unfair",
+    "Drivers deserve lower costs"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Positive and normative",
+   "ok": "Correct: It can be tested against evidence.",
+   "fb": "It can be tested against evidence. Review the Learn tab.",
+   "model": "A cut in fuel duty is likely to increase fuel purchases"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "q": "Which resource is renewable?",
+   "opts": [
+    "Coal",
+    "Natural gas",
+    "Solar energy",
+    "Copper ore"
+   ],
+   "ans": "2",
+   "marks": 1,
+   "topic": "The economic problem",
+   "ok": "Correct: It is replenished naturally.",
+   "fb": "It is replenished naturally. Review the Learn tab.",
+   "model": "Solar energy"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "q": "A council builds a car park instead of a playground, its next best option. The opportunity cost is:",
+   "opts": [
+    "The money spent on the car park",
+    "The playground",
+    "Every other project",
+    "The car park fees"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Opportunity cost",
+   "ok": "Correct: It is the next best alternative forgone.",
+   "fb": "It is the next best alternative forgone. Review the Learn tab.",
+   "model": "The playground"
+  },
+  {
+   "id": "q5",
+   "type": "num",
+   "q": "An economy moves along its PPF from 10 consumer and 80 capital goods to 30 consumer and 50 capital goods. What is the opportunity cost, in capital goods, of one extra consumer good?",
+   "ans": 1.5,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "PPF",
+   "hint": "Enter a number.",
+   "ok": "Correct: 30 capital goods given up divided by 20 consumer goods gained is 1.5.",
+   "fb": "30 capital goods given up divided by 20 consumer goods gained is 1.5. Check the worked examples.",
+   "model": "1.5"
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "q": "Which is most likely to shift a PPF outwards?",
+   "opts": [
+    "A fall in unemployment",
+    "A switch from capital to consumer goods",
+    "Improved education and training",
+    "A rise in the price level"
+   ],
+   "ans": "2",
+   "marks": 1,
+   "topic": "PPF",
+   "ok": "Correct: Better quality labour raises productive potential.",
+   "fb": "Better quality labour raises productive potential. Review the Learn tab.",
+   "model": "Improved education and training"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "A point outside the PPF is:",
+   "opts": [
+    "Inefficient",
+    "Currently unobtainable",
+    "Allocatively efficient",
+    "A sign of unemployment"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "PPF",
+   "ok": "Correct: Current resources and technology cannot produce it.",
+   "fb": "Current resources and technology cannot produce it. Review the Learn tab.",
+   "model": "Currently unobtainable"
+  },
+  {
+   "id": "q8",
+   "type": "mcq",
+   "q": "Which is a capital good?",
+   "opts": [
+    "A chocolate bar",
+    "A haircut",
+    "A factory robot",
+    "A holiday"
+   ],
+   "ans": "2",
+   "marks": 1,
+   "topic": "Capital and consumer goods",
+   "ok": "Correct: It is used to produce other goods.",
+   "fb": "It is used to produce other goods. Review the Learn tab.",
+   "model": "A factory robot"
+  },
+  {
+   "id": "q9",
+   "type": "num",
+   "q": "Output rises from 200 to 250 units with the same number of workers. What is the percentage rise in productivity?",
+   "ans": 25,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "Specialisation",
+   "hint": "Enter a number.",
+   "ok": "Correct: 50 divided by 200, times 100, is 25%.",
+   "fb": "50 divided by 200, times 100, is 25%. Check the worked examples.",
+   "model": "25"
+  },
+  {
+   "id": "q10",
+   "type": "mcq",
+   "q": "Which is a disadvantage of a country specialising in one export?",
+   "opts": [
+    "Greater economies of scale",
+    "Exposure to a fall in its world price",
+    "Higher total output",
+    "Export earnings"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Specialisation",
+   "ok": "Correct: Income depends heavily on one market.",
+   "fb": "Income depends heavily on one market. Review the Learn tab.",
+   "model": "Exposure to a fall in its world price"
+  },
+  {
+   "id": "q11",
+   "type": "mcq",
+   "q": "Agreeing today to repay a loan next year uses money as:",
+   "opts": [
+    "A store of value",
+    "A medium of exchange",
+    "A method of deferred payment",
+    "A factor of production"
+   ],
+   "ans": "2",
+   "marks": 1,
+   "topic": "Money",
+   "ok": "Correct: The debt is settled later.",
+   "fb": "The debt is settled later. Review the Learn tab.",
+   "model": "A method of deferred payment"
+  },
+  {
+   "id": "q12",
+   "type": "mcq",
+   "q": "Which economist argued for common ownership of the means of production?",
+   "opts": [
+    "Adam Smith",
+    "Friedrich Hayek",
+    "Karl Marx",
+    "None of these"
+   ],
+   "ans": "2",
+   "marks": 1,
+   "topic": "Economic systems",
+   "ok": "Correct: This was Marx's argument.",
+   "fb": "This was Marx's argument. Review the Learn tab.",
+   "model": "Karl Marx"
+  }
+ ]
+}

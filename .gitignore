@@ -3,3 +3,4 @@ __pycache__/
 
 # Pearson papers, textbooks and organisers: local reference only, copyrighted and large
 Resources/
+.claude/

@@ -40,6 +40,8 @@ header.top{padding:6px 0 14px}
 .card h3:first-child{margin-top:0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .grid2>.card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+.grid3>.card{margin:0}
 .formula{font:600 1.05rem var(--mono);background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;overflow-x:auto}
 .kw{font-weight:700;color:var(--accent)}
 table.t{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
