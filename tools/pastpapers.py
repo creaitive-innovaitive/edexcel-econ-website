@@ -1,11 +1,12 @@
-"""Builds the Theme 3 past-paper finder artifacts from pastpapers_data.py: python3 tools/pastpapers.py"""
+"""Builds the Theme 1 and Theme 3 past-paper finder artifacts from pastpapers_data.py: python3 tools/pastpapers.py"""
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from pastpapers_data import R
 
 ROOT = pathlib.Path(__file__).parent.parent
 CSS = (ROOT / "tools/artifact-kit/lib.css").read_text()
-CH = {"3-1": ("3.1", "Business growth"), "3-2": ("3.2", "Business objectives"), "3-3": ("3.3", "Revenue, costs and profits"),
+CH = {"1-1": ("1.1", "Nature of economics"), "1-2": ("1.2", "How markets work"), "1-3": ("1.3", "Market failure"), "1-4": ("1.4", "Government intervention"),
+      "3-1": ("3.1", "Business growth"), "3-2": ("3.2", "Business objectives"), "3-3": ("3.3", "Revenue, costs and profits"),
       "3-4": ("3.4", "Market structures"), "3-5": ("3.5", "Labour market"), "3-6": ("3.6", "Government intervention")}
 SESS_ORDER = {"June 2017": 2017, "June 2018": 2018, "June 2019": 2019, "Oct 2020": 2020, "Nov 2021": 2021, "June 2022": 2022, "June 2023": 2023, "June 2024": 2024, "June 2025": 2025}
 
@@ -21,6 +22,11 @@ EXTRA = """
 .q details{font-size:.92rem}.q summary{cursor:pointer;color:var(--accent);font-weight:600}
 .chtag{font:700 .7rem var(--sans);color:var(--muted)}
 """
+
+THEME_NOTE = {
+    "1": "Paper 1 is Themes 1 and 3; Paper 3 mixes all four themes. Paper 3 essays are listed only where the microeconomic side clearly draws on Theme 1.",
+    "3": "Paper 1 is Themes 1 and 3; Paper 3 mixes all four themes, so the Theme 3 parts of Paper 3 are the 5 to 12 mark data-response questions and some of the 25-mark essays.",
+}
 
 def page(title, lead, rows, show_chapter):
     data = [dict(s=a[0], p=a[1], ref=a[2], m=a[3], c=a[4], spec=a[5], ch=CH[a[6]][0], t=a[7], n=a[8], y=SESS_ORDER[a[0]]) for a in rows]
@@ -41,7 +47,7 @@ def page(title, lead, rows, show_chapter):
 <div class="card big">
   <h3>How to use this list</h3>
   <p>Each row points to a real question: session, paper and question number. Descriptions are in plain words, not the exam wording, so find the paper and mark scheme in your own copy. Tick <b>Done</b> as you go (saved in this browser only). Short questions train the method; the 12, 15 and 25 markers are where levels are won, so write a few of each under timed conditions.</p>
-  <p class="note">Paper 1 is Themes 1 and 3; Paper 3 mixes all four themes, so the Theme 3 parts of Paper 3 are the 5 to 12 mark data-response questions and some of the 25-mark essays. One-mark multiple-choice questions are left out. The 2020 Paper 3 sits in both the June and October folders.</p>
+  <p class="note">{THEME_NOTE[rows[0][6][0]]} One-mark multiple-choice questions are left out. The 2020 Paper 3 sits in both the June and October folders.</p>
 </div>
 
 <div class="tw"><table class="t">
@@ -93,6 +99,8 @@ for ch, (num, name) in CH.items():
     d = ROOT / "artifacts_src" / slug; d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(page(f"Past Paper Questions: {num} {name}", f"{len(rows)} Paper 1 and Paper 3 questions on spec {num}, 2017 to 2025, with command words, marks and where to find them.", rows, False))
     out.append((slug, ch, len(rows), num, name))
-d = ROOT / "artifacts_src" / "past-papers-theme-3"; d.mkdir(parents=True, exist_ok=True)
-(d / "index.html").write_text(page("Theme 3 Past Paper Questions: Full Index", f"All {len(R)} Theme 3 questions from Papers 1 and 3, 2017 to 2025, across spec 3.1 to 3.6. Filter by command word, marks and paper.", R, True))
+for t in sorted({ch[0] for ch in CH}):
+    rows = [a for a in R if a[6][0] == t]
+    d = ROOT / "artifacts_src" / f"past-papers-theme-{t}"; d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(page(f"Theme {t} Past Paper Questions: Full Index", f"All {len(rows)} Theme {t} questions from Papers 1 and 3, 2017 to 2025, across spec {t}.1 to {t}.{sum(k[0] == t for k in CH)}. Filter by command word, marks and paper.", rows, True))
 print(json.dumps(out))
