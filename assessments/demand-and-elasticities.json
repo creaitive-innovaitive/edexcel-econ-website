@@ -1,0 +1,199 @@
+{
+ "slug": "demand-and-elasticities",
+ "title": "Demand and Elasticities: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "Which causes a movement along a demand curve?",
+   "opts": [
+    "A change in income",
+    "A change in the good's own price",
+    "A change in tastes",
+    "A change in population"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Demand",
+   "ok": "Correct: Only own price moves along the curve.",
+   "fb": "Only own price moves along the curve. Review the Learn tab.",
+   "model": "A change in the good's own price"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "q": "Diminishing marginal utility means that:",
+   "opts": [
+    "Total utility always falls",
+    "Each extra unit tends to add less satisfaction",
+    "Price always falls",
+    "Demand is perfectly elastic"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Utility",
+   "ok": "Correct: Extra satisfaction declines.",
+   "fb": "Extra satisfaction declines. Review the Learn tab.",
+   "model": "Each extra unit tends to add less satisfaction"
+  },
+  {
+   "id": "q3",
+   "type": "num",
+   "q": "Price rises from £5 to £6 and quantity demanded falls from 200 to 180. Calculate PED (include the sign).",
+   "ans": -0.5,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "PED",
+   "hint": "Enter a number.",
+   "ok": "Correct: -10% divided by 20% is -0.5.",
+   "fb": "-10% divided by 20% is -0.5. Check the worked examples.",
+   "model": "-0.5"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "q": "PED of -2.5 means demand is:",
+   "opts": [
+    "Relatively inelastic",
+    "Relatively elastic",
+    "Unitary",
+    "Perfectly inelastic"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "PED",
+   "ok": "Correct: Quantity responds proportionately more than price.",
+   "fb": "Quantity responds proportionately more than price. Review the Learn tab.",
+   "model": "Relatively elastic"
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "q": "With price inelastic demand, a price rise is likely to:",
+   "opts": [
+    "Raise total revenue",
+    "Cut total revenue",
+    "Leave revenue unchanged",
+    "Raise quantity"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "PED and revenue",
+   "ok": "Correct: Quantity falls proportionately less.",
+   "fb": "Quantity falls proportionately less. Review the Learn tab.",
+   "model": "Raise total revenue"
+  },
+  {
+   "id": "q6",
+   "type": "num",
+   "q": "Incomes rise by 4% and demand for a good rises by 10%. Calculate YED.",
+   "ans": 2.5,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "YED",
+   "hint": "Enter a number.",
+   "ok": "Correct: 10 divided by 4 is 2.5.",
+   "fb": "10 divided by 4 is 2.5. Check the worked examples.",
+   "model": "2.5"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "A good with YED of -0.8 is:",
+   "opts": [
+    "A luxury",
+    "A necessity",
+    "Inferior",
+    "A complement"
+   ],
+   "ans": "2",
+   "marks": 1,
+   "topic": "YED",
+   "ok": "Correct: Demand falls as income rises.",
+   "fb": "Demand falls as income rises. Review the Learn tab.",
+   "model": "Inferior"
+  },
+  {
+   "id": "q8",
+   "type": "num",
+   "q": "The price of B rises by 10% and demand for A falls by 5%. Calculate XED (include the sign).",
+   "ans": -0.5,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "XED",
+   "hint": "Enter a number.",
+   "ok": "Correct: -5 divided by 10 is -0.5.",
+   "fb": "-5 divided by 10 is -0.5. Check the worked examples.",
+   "model": "-0.5"
+  },
+  {
+   "id": "q9",
+   "type": "mcq",
+   "q": "A positive XED shows the goods are:",
+   "opts": [
+    "Complements",
+    "Substitutes",
+    "Unrelated",
+    "Inferior"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "XED",
+   "ok": "Correct: A rise in one price raises demand for the other.",
+   "fb": "A rise in one price raises demand for the other. Review the Learn tab.",
+   "model": "Substitutes"
+  },
+  {
+   "id": "q10",
+   "type": "mcq",
+   "q": "Which is likely to make demand more price inelastic?",
+   "opts": [
+    "Many close substitutes",
+    "A long time period",
+    "Habit or addiction",
+    "A large share of income"
+   ],
+   "ans": "2",
+   "marks": 1,
+   "topic": "PED",
+   "ok": "Correct: Habit limits the response.",
+   "fb": "Habit limits the response. Review the Learn tab.",
+   "model": "Habit or addiction"
+  },
+  {
+   "id": "q11",
+   "type": "mcq",
+   "q": "Rational firms are assumed to aim to maximise:",
+   "opts": [
+    "Utility",
+    "Profit",
+    "Output only",
+    "Costs"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Rational decisions",
+   "ok": "Correct: This is the standard assumption.",
+   "fb": "This is the standard assumption. Review the Learn tab.",
+   "model": "Profit"
+  },
+  {
+   "id": "q12",
+   "type": "mcq",
+   "q": "A fall in the price of a complement is likely to:",
+   "opts": [
+    "Shift demand left",
+    "Shift demand right",
+    "Cause a contraction",
+    "Have no effect"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Demand",
+   "ok": "Correct: The pair becomes cheaper to consume.",
+   "fb": "The pair becomes cheaper to consume. Review the Learn tab.",
+   "model": "Shift demand right"
+  }
+ ]
+}

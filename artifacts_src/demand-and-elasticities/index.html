@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demand and Elasticities</title>
+<style>:root{
+  --bg:#f5f3ee; --surface:#fff; --ink:#17212b; --muted:#566573; --line:#d9d4c7; --soft:#eef2f5;
+  --accent:#2b5d7c; --accent-ink:#fff; --accent-soft:#e0ecf3;
+  --good:#1d7a4c; --good-soft:#dff2e7; --bad:#b3372f; --bad-soft:#f9e2df; --warn:#a85d00; --warn-soft:#fbead2;
+  --k:#1f5fa8; --a:#1d7a4c; --n:#7a3fa0; --e:#b25a00;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 90px}
+h1,h2,h3{font-family:var(--serif);line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:-.015em}
+h2{font-size:1.45rem;margin:26px 0 10px}
+h3{font-size:1.12rem;margin:18px 0 6px}
+p{margin:0 0 .8em}
+.eyebrow{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:68ch;margin-top:8px}
+header.top{padding:6px 0 14px}
+.tablist{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;padding-top:8px}
+.tablist button{font:600 .9rem var(--sans);padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tablist button:hover{color:var(--ink)}
+.tablist button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tablist button:focus-visible,.b:focus-visible,summary:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[role=tabpanel][hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.card.big{background:var(--accent-soft);border-color:var(--accent)}
+.card h3:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid2>.card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+.grid3>.card{margin:0}
+.formula{font:600 1.05rem var(--mono);background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;overflow-x:auto}
+.kw{font-weight:700;color:var(--accent)}
+table.t{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+table.t th,table.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.tw{overflow-x:auto}
+.b{font:700 .9rem var(--sans);padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.b:hover{background:var(--soft)}
+.b.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.b:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:.88rem;color:var(--muted)}
+.pill{display:inline-block;font:700 .72rem var(--sans);padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);vertical-align:middle}
+.tip{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.tip b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.warn{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+/* stepper */
+.stp{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0 14px}
+.stp svg{display:block;width:100%;height:auto;background:var(--surface)}
+.stp-cap{padding:12px 16px;background:var(--ink);color:var(--bg);font-size:1.02rem;min-height:3.6em}
+.stp-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px}
+.stp-dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.stp-dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font:700 .72rem var(--sans);cursor:pointer;padding:0}
+.stp-dots button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stp-dots button.done{border-color:var(--accent);color:var(--accent)}
+/* svg theme classes */
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .ax{stroke:var(--ink);stroke-width:2;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;fill:none}
+svg .lbl{font-size:13px}
+svg .sm{font-size:11.5px;fill:var(--muted)}
+svg .bd{font-weight:700}
+svg .c1{stroke:var(--accent);stroke-width:3.5;fill:none}
+svg .c2{stroke:var(--bad);stroke-width:3.5;fill:none}
+svg .c3{stroke:var(--good);stroke-width:3.5;fill:none}
+svg .c4{stroke:var(--warn);stroke-width:3.5;fill:none}
+svg .f1{fill:var(--accent);opacity:.18} svg .f2{fill:var(--bad);opacity:.18} svg .f3{fill:var(--good);opacity:.2} svg .f4{fill:var(--warn);opacity:.22}
+svg .dash{stroke-dasharray:6 5}
+svg .t1{fill:var(--accent)} svg .t2{fill:var(--bad)} svg .t3{fill:var(--good)} svg .t4{fill:var(--warn)}
+svg .dot1{fill:var(--accent)} svg .dot2{fill:var(--bad)} svg .dot3{fill:var(--good)} svg .dot4{fill:var(--warn)}
+/* sliders */
+.sl{margin:10px 0}
+.sl label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem}
+.sl output{font:600 .9rem var(--mono);color:var(--accent)}
+.sl input{width:100%;accent-color:var(--accent);margin:6px 0}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.readout div{border-top:3px solid var(--accent);background:var(--surface);padding:8px 10px;border-radius:0 0 8px 8px;border:1px solid var(--line);border-top:3px solid var(--accent)}
+.readout small{display:block;font:700 .66rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.readout strong{font:700 1.25rem var(--mono);font-variant-numeric:tabular-nums}
+.verdict{padding:10px 14px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent);font-weight:600;margin:8px 0}
+/* classify / match */
+.cls .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:10px;min-height:54px;background:var(--soft)}
+.cls .buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.cls .bk{border:2px solid var(--line);border-radius:10px;padding:8px;min-height:84px;background:var(--surface)}
+.cls .bk h4{margin:0 0 6px;font:700 .82rem var(--sans);color:var(--accent)}
+.cls .bk .slot{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.cls .bk.over,.cls .pool.over{border-color:var(--accent);background:var(--accent-soft)}
+.chip{font:600 .88rem var(--sans);padding:6px 11px;border-radius:8px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);cursor:grab;user-select:none;text-align:left}
+.chip.sel{background:var(--accent);color:var(--accent-ink)}
+.chip.ok{border-color:var(--good);background:var(--good-soft)}
+.chip.no{border-color:var(--bad);background:var(--bad-soft)}
+.cls .msg,.ord .msg,.calc .msg{font-weight:700;margin:8px 0}
+.match .bk h4{font-size:.9rem;color:var(--ink)}
+/* order */
+.ord ol{list-style:none;margin:10px 0;padding:0;counter-reset:o}
+.ord li{counter-increment:o;display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);cursor:grab}
+.ord li::before{content:counter(o);font:700 .8rem var(--mono);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.ord li.ok{border-color:var(--good);background:var(--good-soft)} .ord li.no{border-color:var(--bad);background:var(--bad-soft)}
+.ord li.drag{opacity:.4}
+.ord li span{flex:1}
+.ord li button{padding:2px 8px}
+/* quiz */
+.qz .q{margin:0 0 16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.qz .q p.qt{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;font:500 .95rem var(--sans);padding:9px 12px;margin:5px 0;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)} .opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.why{display:none;margin-top:8px;font-size:.92rem;padding:8px 12px;background:var(--soft);border-radius:8px}
+.q.done .why{display:block}
+.score{font:700 1.05rem var(--sans);margin:10px 0}
+/* calc */
+.calc .q{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:12px}
+.calc input[type=number],.calc input[type=text]{width:130px;padding:7px 10px;font:600 1rem var(--mono);border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc .sol{display:none;margin-top:8px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:.93rem}
+.calc .sol.show{display:block}
+.calc .fb{font-weight:700;margin-left:8px}
+.calc .fb.ok{color:var(--good)} .calc .fb.no{color:var(--bad)}
+/* cards */
+.fc{perspective:900px;max-width:520px}
+.fc .face{min-height:170px;display:grid;place-items:center;text-align:center;padding:20px;border-radius:14px;border:2px solid var(--accent);background:var(--surface);cursor:pointer;font-size:1.1rem}
+.fc .face.back{background:var(--accent-soft)}
+.fc .face small{display:block;font:700 .66rem var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+/* exam Qs */
+details.eq{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.eq>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.eq>summary::-webkit-details-marker{display:none}
+details.eq>summary::before{content:"▸";color:var(--accent)}
+details.eq[open]>summary::before{content:"▾"}
+details.eq .body{padding:4px 18px 16px}
+.mark{font:700 .72rem var(--mono);background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:99px}
+.cmd{font:700 .72rem var(--sans);background:var(--warn-soft);color:var(--warn);padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.ans{border-left:4px solid var(--accent);padding:6px 14px;margin:10px 0;background:var(--soft);border-radius:0 8px 8px 0}
+.mk{border-bottom:2px solid currentColor;padding-bottom:1px}
+.mk[data-t]::after{content:" [" attr(data-t) "]";font:700 .64rem var(--sans);vertical-align:super;opacity:.85}
+.mk.k{color:var(--k)} .mk.a{color:var(--a)} .mk.n{color:var(--n)} .mk.e{color:var(--e)}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;margin:6px 0}
+.key span{display:inline-flex;gap:5px;align-items:center}
+.key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.key .k i{background:var(--k)} .key .a i{background:var(--a)} .key .n i{background:var(--n)} .key .e i{background:var(--e)}
+.rw{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 16px;margin-bottom:12px}
+.rw h3{margin:0 0 4px}
+.rw .use{margin-top:8px;padding:8px 12px;background:var(--accent-soft);border-radius:8px;font-size:.93rem}
+.rw .use b{color:var(--accent)}
+ul.tips{list-style:none;padding:0;margin:0}
+ul.tips li{padding:10px 14px;margin-bottom:8px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;background:var(--surface)}
+ul.tips li b{color:var(--warn)}
+@media (max-width:640px){.tablist{position:static}}
+@media print{.tablist{display:none}[role=tabpanel][hidden]{display:block}.stp-ctl{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.stp{scroll-margin-top:70px}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Edexcel A-Level Economics A · 9EC0 · Theme 1 · 1.2.1 to 1.2.3</div>
+  <h1>Demand and Elasticities</h1>
+  <p class="lead">What rational decision making assumes, why demand curves slope down, what shifts them, and how price, income and cross elasticities help firms and governments.</p>
+</header>
+
+<nav class="tablist" role="tablist" aria-label="Sections">
+  <button role="tab" data-p="learn">Learn</button>
+  <button role="tab" data-p="watch">Watch</button>
+  <button role="tab" data-p="explore">Explore</button>
+  <button role="tab" data-p="practise">Practise</button>
+  <button role="tab" data-p="real">Real world</button>
+  <button role="tab" data-p="exam">Exam questions</button>
+  <button role="tab" data-p="tips">Tips &amp; keywords</button>
+</nav>
+
+<!-- LEARN -->
+<section id="learn" role="tabpanel">
+  <div class="card big">
+    <h3>The big idea</h3>
+    <p><span class="kw">Demand</span> is the quantity consumers are willing and able to buy at each price in a given period. <span class="kw">Elasticity</span> measures how strongly demand responds when price, income or another good's price changes. Spec 1.2.1 to 1.2.3.</p>
+  </div>
+
+  <h2>1.2.1 Rational decision making</h2>
+  <div class="grid2">
+    <div class="card"><h3>Consumers</h3><p>Assumed to aim to <b>maximise utility</b> (satisfaction) from a limited income, comparing the extra benefit of a purchase with its price.</p></div>
+    <div class="card"><h3>Firms</h3><p>Assumed to aim to <b>maximise profit</b>: the difference between total revenue and total cost.</p></div>
+  </div>
+  <p class="note">These are simplifying assumptions. Section 1.2.10 looks at why behaviour may differ.</p>
+
+  <h2>1.2.2 Demand</h2>
+  <p><b>Effective demand</b> is a want backed by the ability to pay. The demand curve normally slopes downwards: as price falls, quantity demanded rises, <i>ceteris paribus</i>.</p>
+  <svg id="dStatic" viewBox="0 0 760 400" role="img" aria-label="Demand curve showing a movement along it and a shift"></svg>
+  <div class="grid2">
+    <div class="card"><h3>Movement along</h3><p>Caused <b>only by a change in the good's own price</b>. A fall in price gives an <b>extension</b> (A to B); a rise gives a <b>contraction</b>.</p></div>
+    <div class="card"><h3>Shift</h3><p>Caused by a change in any other condition. More is demanded at every price (D1 to D2, an <b>increase</b>) or less (a <b>decrease</b>).</p></div>
+  </div>
+  <div class="tw"><table class="t">
+    <tr><th>Condition of demand</th><th>Likely to shift demand right when...</th></tr>
+    <tr><td>Real income</td><td>income rises (normal goods) or falls (inferior goods)</td></tr>
+    <tr><td>Price of a substitute</td><td>the substitute becomes dearer</td></tr>
+    <tr><td>Price of a complement</td><td>the complement becomes cheaper</td></tr>
+    <tr><td>Tastes, fashion and advertising</td><td>the good becomes more popular</td></tr>
+    <tr><td>Population size and structure</td><td>more people in the group that buys it</td></tr>
+    <tr><td>Credit and interest rates</td><td>borrowing becomes cheaper or easier</td></tr>
+    <tr><td>Expectations</td><td>people expect higher prices later</td></tr>
+  </table></div>
+  <h3>Diminishing marginal utility</h3>
+  <p><b>Total utility</b> is all the satisfaction from consumption. <span class="kw">Marginal utility</span> is the extra satisfaction from one more unit. It tends to fall as more is consumed, so a consumer is likely to buy another unit only at a lower price. That helps explain the downward slope.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Slices of pizza</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    <tr><td>Total utility</td><td>20</td><td>35</td><td>45</td><td>50</td><td>50</td></tr>
+    <tr><td>Marginal utility</td><td>20</td><td>15</td><td>10</td><td>5</td><td>0</td></tr>
+  </table></div>
+  <p class="note">Two other reasons for the slope: the <b>substitution effect</b> (the good is now cheaper relative to others) and the <b>income effect</b> (real purchasing power has risen).</p>
+
+  <h2>1.2.3 Price elasticity of demand (PED)</h2>
+  <div class="verdict">PED = % change in quantity demanded ÷ % change in price</div>
+  <p>% change = (new − original) ÷ original × 100. PED is normally <b>negative</b> because price and quantity move in opposite directions.</p>
+  <div class="tw"><table class="t">
+    <tr><th>PED value</th><th>Description</th><th>Curve</th></tr>
+    <tr><td>0</td><td>Perfectly inelastic: quantity does not change</td><td>Vertical</td></tr>
+    <tr><td>Between 0 and −1</td><td>Relatively inelastic: quantity changes proportionately less than price</td><td>Steep around the point</td></tr>
+    <tr><td>−1</td><td>Unitary elastic: equal percentage changes</td><td>Rectangular hyperbola</td></tr>
+    <tr><td>Less than −1 (such as −3)</td><td>Relatively elastic: quantity changes proportionately more than price</td><td>Flat around the point</td></tr>
+    <tr><td>Infinite</td><td>Perfectly elastic: any price rise loses all demand</td><td>Horizontal</td></tr>
+  </table></div>
+  <div class="warn"><b class="h">Slope is not elasticity</b>On a straight-line demand curve PED changes at every point: elastic at high prices, unitary at the midpoint, inelastic at low prices.</div>
+  <div class="grid2">
+    <div class="card"><h3>Factors affecting PED</h3><ul><li>Number and closeness of substitutes</li><li>Necessity or luxury</li><li>Share of income spent on it</li><li>Habit or addiction</li><li>Time to adjust</li><li>How widely the market is defined (food vs one brand of bread)</li></ul></div>
+    <div class="card"><h3>PED and total revenue</h3><p><b>TR = price × quantity.</b></p>
+      <div class="tw"><table class="t"><tr><th>Demand</th><th>Price rises</th><th>Price falls</th></tr><tr><td>Inelastic</td><td>TR rises</td><td>TR falls</td></tr><tr><td>Elastic</td><td>TR falls</td><td>TR rises</td></tr><tr><td>Unitary</td><td>TR unchanged</td><td>TR unchanged</td></tr></table></div></div>
+  </div>
+
+  <h2>Income elasticity of demand (YED)</h2>
+  <div class="verdict">YED = % change in quantity demanded ÷ % change in real income</div>
+  <div class="tw"><table class="t">
+    <tr><th>YED</th><th>Type of good</th><th>As income rises</th></tr>
+    <tr><td>Negative</td><td>Inferior</td><td>Demand falls (some value ranges)</td></tr>
+    <tr><td>0 to +1</td><td>Normal, income inelastic (necessity)</td><td>Demand rises less than in proportion</td></tr>
+    <tr><td>Above +1</td><td>Normal, income elastic (luxury)</td><td>Demand rises more than in proportion</td></tr>
+  </table></div>
+  <p>YED may depend on income level (a bus journey could be normal for a poor household and inferior for a richer one), tastes and how essential the good is.</p>
+
+  <h2>Cross elasticity of demand (XED)</h2>
+  <div class="verdict">XED = % change in quantity demanded of good A ÷ % change in price of good B</div>
+  <div class="tw"><table class="t">
+    <tr><th>XED</th><th>Relationship</th><th>Strength</th></tr>
+    <tr><td>Positive</td><td>Substitutes</td><td>The further from zero, the closer the substitutes</td></tr>
+    <tr><td>Negative</td><td>Complements</td><td>The further from zero, the stronger the link</td></tr>
+    <tr><td>Zero</td><td>Unrelated</td><td>No measurable link</td></tr>
+  </table></div>
+
+  <h2>Why elasticities matter</h2>
+  <div class="tw"><table class="t">
+    <tr><th></th><th>Firms</th><th>Government</th></tr>
+    <tr><td><b>Indirect taxes and subsidies</b></td><td>With inelastic demand more of a tax may be passed on to buyers</td><td>Taxing inelastic goods tends to raise more revenue but cut consumption less. Subsidies raise quantity more where demand is elastic</td></tr>
+    <tr><td><b>Changes in real income</b></td><td>Plan product range: luxuries in booms, value lines in recessions</td><td>Forecast tax revenue and which industries may shed jobs</td></tr>
+    <tr><td><b>Prices of related goods</b></td><td>Respond to rivals' price cuts; bundle or discount complements</td><td>See how a tax or subsidy may spill over into other markets</td></tr>
+  </table></div>
+  <div class="warn"><b class="h">Limits of elasticity data</b>Estimates rely on past data or surveys, may be out of date, and assume other things stay equal.</div>
+</section>
+
+<!-- WATCH -->
+<section id="watch" role="tabpanel" hidden>
+  <p>Press Play, or click the numbered steps.</p>
+  <h2>1 · Movement or shift?</h2><div id="stA"></div>
+  <h2>2 · Elasticity and revenue along one demand curve</h2><div id="stB"></div>
+</section>
+
+<!-- EXPLORE -->
+<section id="explore" role="tabpanel" hidden>
+  <h2>Lab · Change the price</h2>
+  <p>The market starts at £50 and 50 units. Set how responsive buyers are, then change the price.</p>
+  <div class="card">
+    <div class="grid2"><div id="slPed"></div><div id="slPrice"></div></div>
+    <svg id="pedSvg" viewBox="0 0 760 400" role="img" aria-label="Demand curve with total revenue before and after a price change"></svg>
+    <div class="verdict" id="pedOut" aria-live="polite"></div>
+  </div>
+  <h2>Lab · Income and related goods</h2>
+  <div class="grid2">
+    <div class="card"><div id="slYed"></div><div id="slInc"></div><div class="verdict" id="yedOut" aria-live="polite"></div></div>
+    <div class="card"><div id="slXed"></div><div id="slPb"></div><div class="verdict" id="xedOut" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<!-- PRACTISE -->
+<section id="practise" role="tabpanel" hidden>
+  <h2>1 · What happens to the demand for tea?</h2>
+  <div id="cl1" class="card"></div>
+  <h2>2 · Read the elasticity</h2>
+  <div id="cl2" class="card"></div>
+  <h2>3 · Match the term</h2>
+  <div id="m1" class="card"></div>
+  <h2>4 · Build the chain: diminishing marginal utility</h2>
+  <div id="o1" class="card"></div>
+  <h2>5 · Calculations</h2>
+  <div id="ca1"></div>
+  <h2>6 · Multiple choice</h2>
+  <div id="qz1"></div>
+</section>
+
+<!-- REAL WORLD -->
+<section id="real" role="tabpanel" hidden>
+  <p class="note">Descriptions are kept general and based on widely reported events. Check current figures before quoting numbers in an exam.</p>
+  <div class="rw"><h3>The 2022 energy price rise</h3><p>Wholesale gas prices surged and UK household energy bills rose sharply. Many households cut some use, but by much less than the rise in price, because heating and power are hard to replace in the short run.</p><div class="use"><b>Exam use:</b> Price inelastic demand: necessity, few substitutes, little time to adjust. Over time insulation and heat pumps may make demand more elastic.</div></div>
+  <div class="rw"><h3>Discount supermarkets in the cost-of-living squeeze</h3><p>As real incomes were squeezed in 2022 and 2023, many UK shoppers switched towards own-label products, and Aldi and Lidl gained market share.</p><div class="use"><b>Exam use:</b> Negative YED for some value ranges, and substitution towards cheaper alternatives (XED). Evaluate: some switching may persist when incomes recover.</div></div>
+  <div class="rw"><h3>Minimum unit pricing in Scotland</h3><p>Scotland introduced a minimum price per unit of alcohol in 2018. Evaluations reported lower alcohol sales than would otherwise have been expected, with the effect concentrated on cheap, strong drinks.</p><div class="use"><b>Exam use:</b> Demand responds to price, but dependent drinkers may have very inelastic demand. Useful for both PED and government intervention.</div></div>
+  <div class="rw"><h3>Electric cars and public charging</h3><p>Buyers of electric cars care about the cost and availability of charging. Cheaper home electricity tariffs tend to make electric cars more attractive, while expensive public charging may discourage some households.</p><div class="use"><b>Exam use:</b> Complements (negative XED) and petrol cars as substitutes (positive XED).</div></div>
+  <div class="rw"><h3>Luxury goods and recessions</h3><p>Spending on foreign holidays, designer goods and new cars tends to fall more sharply than income in a recession, while spending on basic food changes little.</p><div class="use"><b>Exam use:</b> Income elastic versus income inelastic demand, and why a firm may sell both types to spread risk.</div></div>
+</section>
+
+<!-- EXAM -->
+<section id="exam" role="tabpanel" hidden>
+  <h2>Exam-style questions</h2>
+  <p>Written in the style of Edexcel Paper 1. Open each question for reminders, a model answer and common mistakes. Answers are colour-coded to the mark scheme. These are practice questions, not past-paper wording.</p>
+  <div class="key"><span class="k"><i></i>Knowledge (K)</span><span class="a"><i></i>Application (A)</span><span class="n"><i></i>Analysis (N)</span><span class="e"><i></i>Evaluation (E)</span></div>
+
+  <details class="eq"><summary>Q1 <span class="cmd">Calculate</span> <span class="mark">4 marks</span> A cinema raises its ticket price from £8 to £10 and weekly sales fall from 2,000 to 1,800. Calculate the price elasticity of demand and the change in total revenue.</summary><div class="body">
+    <div class="tip"><b class="h">Reminder</b>Show both percentage changes. Keep the minus sign.</div>
+    <div class="ans"><p><span class="mk k" data-t="K">PED = % change in quantity demanded ÷ % change in price.</span> <span class="mk a" data-t="A">% change in quantity = −200 ÷ 2,000 × 100 = −10%. % change in price = 2 ÷ 8 × 100 = 25%.</span> <span class="mk a" data-t="A">PED = −10 ÷ 25 = −0.4.</span> <span class="mk n" data-t="N">Total revenue changes from £16,000 to £18,000, a rise of £2,000, as expected with inelastic demand.</span></p></div>
+  </div></details>
+
+  <details class="eq"><summary>Q2 <span class="cmd">Explain</span> <span class="mark">4 marks</span> Explain how diminishing marginal utility may influence the shape of the demand curve for cups of coffee.</summary><div class="body">
+    <div class="tip"><b class="h">Reminder</b>Define marginal utility, then link falling utility to willingness to pay.</div>
+    <div class="ans"><span class="mk k" data-t="K">Marginal utility is the extra satisfaction from consuming one more unit, and it tends to diminish.</span> <span class="mk a" data-t="A">A first cup of coffee in the morning may be very satisfying, but a third gives much less.</span> <span class="mk n" data-t="N">Because each extra cup is worth less to the consumer, the most they are willing to pay for it is likely to fall.</span> <span class="mk n" data-t="N">They will therefore buy more cups only at lower prices, giving a downward-sloping demand curve.</span></div>
+  </div></details>
+
+  <details class="eq"><summary>Q3 <span class="cmd">Examine</span> <span class="mark">8 marks</span> Examine two factors that may influence the price elasticity of demand for peak-time rail travel. <small>(KAA 6 + evaluation 2)</small></summary><div class="body">
+    <div class="tip"><b class="h">Reminder</b>Two factors, each applied to peak rail travel, then two short evaluative points.</div>
+    <div class="ans"><p><span class="mk k" data-t="K">PED measures how quantity demanded responds to a price change.</span> <span class="mk a" data-t="A">One factor is substitutes: many commuters into a large city find driving slow and parking costly.</span> <span class="mk n" data-t="N">With few close substitutes, a fare rise may lead few passengers to switch, so demand is likely to be price inelastic.</span></p>
+    <p><span class="mk a" data-t="A">A second factor is necessity: many peak travellers must arrive at work at a fixed time.</span> <span class="mk n" data-t="N">They cannot easily delay or cancel the journey, so quantity demanded may fall proportionately less than the fare rises.</span></p>
+    <p><span class="mk e" data-t="E">However, over time commuters may change jobs, move home or work from home more, making demand more elastic.</span> <span class="mk e" data-t="E">It also depends on the route: where a good bus or tram service exists, elasticity could be much higher.</span></p></div>
+  </div></details>
+
+  <details class="eq"><summary>Q4 <span class="cmd">Assess</span> <span class="mark">10 marks</span> Assess whether knowledge of income elasticity of demand is likely to be useful to a supermarket during a recession. <small>(KAA 6 + evaluation 4)</small></summary><div class="body">
+    <div class="tip"><b class="h">Reminder</b>Use both a positive and a negative YED product.</div>
+    <div class="ans"><p><span class="mk k" data-t="K">YED shows how demand responds to changes in real income.</span> <span class="mk a" data-t="A">In a recession, premium ready meals may have a YED above 1, while value own-label pasta may have a negative YED.</span> <span class="mk n" data-t="N">The supermarket could order less premium stock and give value ranges more shelf space, which may reduce waste and protect revenue.</span> <span class="mk n" data-t="N">It could also forecast cash flow and staffing from the expected change in sales.</span></p>
+    <p><span class="mk e" data-t="E">However, estimates come from past data, and shoppers may behave differently in an unusually deep recession.</span> <span class="mk e" data-t="E">Sales also depend on rivals' prices and promotions, so ceteris paribus is unlikely to hold. Overall YED is likely to be useful for the direction and rough size of changes, but it should be combined with current sales data and not treated as a precise forecast.</span></p></div>
+  </div></details>
+
+  <details class="eq"><summary>Q5 <span class="cmd">Discuss</span> <span class="mark">12 marks</span> A phone network is considering cutting the price of its monthly contracts. Discuss whether this is likely to raise its revenue. <small>(KAA 8 + evaluation 4)</small></summary><div class="body">
+    <div class="tip"><b class="h">Reminder</b>PED decides revenue. Bring in rivals (XED) for evaluation. A demand diagram with revenue rectangles helps.</div>
+    <div class="ans"><p><span class="mk k" data-t="K">Total revenue equals price multiplied by quantity.</span> <span class="mk a" data-t="A">Phone contracts from different networks are likely to be close substitutes.</span> <span class="mk n" data-t="N">If so, demand for one network is likely to be price elastic: a price cut could attract proportionately more customers from rivals, so the gain in revenue from extra contracts outweighs the revenue lost on existing ones.</span> <span class="mk n" data-t="N">Where phones are bought alongside contracts, more subscribers may also raise sales of complements such as handsets.</span></p>
+    <p><span class="mk n" data-t="N">If instead customers are tied into long contracts or loyal to their network, demand may be inelastic in the short run, so revenue could fall.</span> <span class="mk e" data-t="E">Rivals may match the cut because XED between networks is high, leaving market shares unchanged and revenue lower for all.</span> <span class="mk e" data-t="E">The outcome depends on rivals' reaction and the time period. A rise in revenue is more likely if the offer is hard to copy, such as better coverage at a lower price. Higher revenue would still not guarantee higher profit if serving extra users raises costs.</span></p></div>
+  </div></details>
+</section>
+
+<!-- TIPS -->
+<section id="tips" role="tabpanel" hidden>
+  <h2>Top tips</h2>
+  <ul class="tips">
+    <li><b>Own price moves along; everything else shifts.</b> Never shift the demand curve because the good's price changed.</li>
+    <li><b>Say "quantity demanded" for movements</b> and "demand" for shifts.</li>
+    <li><b>Quantity goes on top</b> in every elasticity formula.</li>
+    <li><b>Signs matter.</b> They tell you inferior or normal (YED), substitute or complement (XED).</li>
+    <li><b>PED −0.4 means:</b> a 10% price rise leads to about a 4% fall in quantity demanded.</li>
+    <li><b>Revenue is not profit.</b> Say what happens to costs before claiming profit rises.</li>
+    <li><b>Evaluate elasticity:</b> data reliability, time period, rivals' reactions, ceteris paribus.</li>
+  </ul>
+  <h2>Command words</h2>
+  <div class="tw"><table class="t">
+    <tr><th>Command word</th><th>What it asks for</th></tr>
+    <tr><td>Calculate</td><td>Formula, working and answer with units.</td></tr>
+    <tr><td>Explain</td><td>A reason with a developed chain, usually in context.</td></tr>
+    <tr><td>Examine</td><td>Developed analysis in context, with brief evaluation.</td></tr>
+    <tr><td>Assess / Discuss</td><td>Analysis on both sides, then a supported judgement.</td></tr>
+    <tr><td>Evaluate</td><td>Weigh arguments, consider what it depends on, and reach a judgement.</td></tr>
+  </table></div>
+  <h2>Keyword flashcards</h2>
+  <div id="fc1"></div>
+</section>
+</div>
+
+<script>
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmtN = (n, d = 2) => (Math.round(n * 10 ** d) / 10 ** d).toString();
+
+/* ---------- tabs ---------- */
+function initTabs() {
+  const list = $(".tablist"), tabs = $$("[role=tab]", list), panels = tabs.map((t) => $("#" + t.dataset.p));
+  const show = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    if (focus) tabs[i].focus();
+    try { history.replaceState(null, "", "#" + tabs[i].dataset.p); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { show(i); window.scrollTo(0, 0); });
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show((i + 1) % tabs.length, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show((i + tabs.length - 1) % tabs.length, true); }
+    });
+  });
+  const start = tabs.findIndex((t) => "#" + t.dataset.p === location.hash);
+  show(start < 0 ? 0 : start);
+}
+
+/* ---------- svg string helpers ---------- */
+const at = (o) => Object.entries(o || {}).map(([k, v]) => ` ${k}="${v}"`).join("");
+const SV = {
+  line: (x1, y1, x2, y2, c = "ax", o) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"${at(o)}/>`,
+  text: (x, y, t, c = "lbl", o) => `<text x="${x}" y="${y}" class="${c}"${at(o)}>${t}</text>`,
+  circle: (x, y, r, c = "dot1", o) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"${at(o)}/>`,
+  rect: (x, y, w, h, c = "f1", o) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" class="${c}"${at(o)}/>`,
+  path: (d, c = "c1", o) => `<path d="${d}" class="${c}"${at(o)}/>`,
+  poly: (pts, c = "f1", o) => `<polygon points="${pts.map((p) => p.join(",")).join(" ")}" class="${c}"${at(o)}/>`,
+  arrowHead: (x, y, dir, c = "dot1") => { const s = 7; const p = { r: [[x, y], [x - s * 1.6, y - s], [x - s * 1.6, y + s]], l: [[x, y], [x + s * 1.6, y - s], [x + s * 1.6, y + s]], u: [[x, y], [x - s, y + s * 1.6], [x + s, y + s * 1.6]], d: [[x, y], [x - s, y - s * 1.6], [x + s, y - s * 1.6]] }[dir]; return `<polygon points="${p.map((q) => q.join(",")).join(" ")}" class="${c}"/>`; },
+};
+const ptsPath = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+
+/* ---------- animated stepper ---------- */
+function stepper(el, cfg) {
+  const W = cfg.w || 760, H = cfg.h || 400, steps = cfg.steps;
+  el.innerHTML = `<div class="stp"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cfg.label || "Animated diagram")}"></svg>
+    <div class="stp-cap" aria-live="polite"></div>
+    <div class="stp-ctl"><button class="b" data-a="back">◀ Back</button><button class="b pri" data-a="play">▶ Play</button><button class="b" data-a="next">Next ▶</button><button class="b" data-a="restart" aria-label="Restart">↻</button><span class="stp-dots"></span></div></div>`;
+  const svg = $("svg", el), cap = $(".stp-cap", el), dots = $(".stp-dots", el), playBtn = $("[data-a=play]", el);
+  let cur = 0, drawn = { ...cfg.base, ...steps[0].s }, raf = 0, timer = 0, playing = false;
+  steps.forEach((_, i) => { const d = document.createElement("button"); d.textContent = i + 1; d.setAttribute("aria-label", "Step " + (i + 1)); d.onclick = () => { stop(); go(i); }; dots.appendChild(d); });
+  const interp = (a, b, t) => { const o = {}; for (const k in b) o[k] = typeof b[k] === "number" && typeof a[k] === "number" ? a[k] + (b[k] - a[k]) * t : t > 0.5 ? b[k] : a[k] !== undefined ? a[k] : b[k]; return o; };
+  const paint = (s) => { drawn = s; svg.innerHTML = cfg.draw(s); };
+  function go(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    cap.innerHTML = steps[cur].cap;
+    $$("button", dots).forEach((d, k) => { d.classList.toggle("on", k === cur); d.classList.toggle("done", k < cur); });
+    const from = drawn, to = { ...cfg.base, ...steps[cur].s }, t0 = performance.now(), dur = reduced ? 0 : cfg.tween || 900;
+    cancelAnimationFrame(raf);
+    const tick = (now) => { const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; paint(interp(from, to, e)); if (t < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; clearTimeout(timer); playBtn.textContent = "▶ Play"; }
+  function advance() { if (!playing) return; if (cur >= steps.length - 1) return stop(); go(cur + 1); timer = setTimeout(advance, cfg.dwell || 4800); }
+  playBtn.onclick = () => { if (playing) return stop(); if (cur >= steps.length - 1) go(0); playing = true; playBtn.textContent = "❚❚ Pause"; timer = setTimeout(advance, cfg.dwell ? Math.min(cfg.dwell, 3000) : 2500); };
+  $("[data-a=back]", el).onclick = () => { stop(); go(cur - 1); };
+  $("[data-a=next]", el).onclick = () => { stop(); go(cur + 1); };
+  $("[data-a=restart]", el).onclick = () => { stop(); go(0); };
+  paint(drawn); go(0);
+}
+
+/* ---------- slider ---------- */
+function slider(el, o) {
+  const id = o.id;
+  el.innerHTML = `<div class="sl"><label for="${id}">${o.label}<output id="${id}o"></output></label><input type="range" id="${id}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${o.value}"></div>`;
+  const i = $("#" + id, el), out = $("#" + id + "o", el);
+  const upd = () => { out.textContent = (o.fmt || ((v) => v))(+i.value); o.onInput && o.onInput(+i.value); };
+  i.addEventListener("input", upd); upd();
+  return { get: () => +i.value, set: (v) => { i.value = v; upd(); } };
+}
+
+/* ---------- classify (also powers match) ---------- */
+function classify(el, o) {
+  const items = o.items.map((x, i) => ({ ...x, id: i })), cap = o.cap || 99;
+  el.classList.add("cls"); if (o.match) el.classList.add("match");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<div class="pool" data-b="pool" aria-label="Items to place"></div>
+    <div class="buckets">${o.buckets.map((b, i) => `<div class="bk" data-b="${i}"><h4>${b.label}</h4><div class="slot"></div></div>`).join("")}</div>
+    <div class="row"><button class="b pri" data-a="check">Check</button><button class="b" data-a="reset">Reset</button></div><div class="msg" aria-live="polite"></div>`;
+  const pool = $(".pool", el), msg = $(".msg", el);
+  let sel = null;
+  const chip = (it) => { const c = document.createElement("button"); c.className = "chip"; c.type = "button"; c.draggable = true; c.textContent = it.text; c.dataset.id = it.id;
+    c.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", it.id); sel = c; });
+    c.addEventListener("click", (e) => { e.stopPropagation(); if (sel === c) { c.classList.remove("sel"); sel = null; } else { sel && sel.classList.remove("sel"); sel = c; c.classList.add("sel"); } });
+    return c; };
+  const place = (c, zone) => {
+    const slot = zone === pool ? pool : $(".slot", zone);
+    if (zone !== pool && slot.children.length >= cap) { const old = slot.firstElementChild; pool.appendChild(old); }
+    slot.appendChild(c); c.classList.remove("sel", "ok", "no"); sel = null; msg.textContent = "";
+  };
+  const fill = () => { pool.innerHTML = ""; $$(".slot", el).forEach((s) => (s.innerHTML = "")); (o.noShuffle ? items : shuffle(items)).forEach((it) => pool.appendChild(chip(it))); msg.textContent = ""; };
+  [pool, ...$$(".bk", el)].forEach((z) => {
+    z.addEventListener("dragover", (e) => { e.preventDefault(); z.classList.add("over"); });
+    z.addEventListener("dragleave", () => z.classList.remove("over"));
+    z.addEventListener("drop", (e) => { e.preventDefault(); z.classList.remove("over"); const c = $(`[data-id="${e.dataTransfer.getData("text/plain")}"]`, el); c && place(c, z); });
+    z.addEventListener("click", () => { if (sel) place(sel, z); });
+  });
+  $("[data-a=check]", el).onclick = () => {
+    let ok = 0;
+    $$(".bk", el).forEach((b) => $$(".chip", b).forEach((c) => { const good = items[+c.dataset.id].b === +b.dataset.b; c.classList.toggle("ok", good); c.classList.toggle("no", !good); if (good) ok++; }));
+    const left = $$(".chip", pool).length;
+    msg.textContent = left ? `${left} still to place. ${ok} correct so far.` : ok === items.length ? "All correct. " + (o.done || "") : `${ok} of ${items.length} correct. Red ones are in the wrong place; move them and check again.`;
+  };
+  $("[data-a=reset]", el).onclick = fill;
+  fill();
+}
+function match(el, o) {
+  classify(el, { match: true, cap: 1, prompt: o.prompt, buckets: o.pairs.map((p) => ({ label: p[0] })), items: o.pairs.map((p, i) => ({ text: p[1], b: i })), done: o.done });
+}
+
+/* ---------- ordering ---------- */
+function order(el, o) {
+  el.classList.add("ord");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<ol></ol><div class="row"><button class="b pri" data-a="check">Check order</button><button class="b" data-a="reset">Shuffle again</button></div><div class="msg" aria-live="polite"></div>`;
+  const ol = $("ol", el), msg = $(".msg", el);
+  let dragEl = null;
+  const make = (t, id) => { const li = document.createElement("li"); li.draggable = true; li.dataset.id = id; li.innerHTML = `<span>${t}</span><button class="b" type="button" aria-label="Move up">↑</button><button class="b" type="button" aria-label="Move down">↓</button>`;
+    li.addEventListener("dragstart", () => { dragEl = li; li.classList.add("drag"); });
+    li.addEventListener("dragend", () => { li.classList.remove("drag"); dragEl = null; });
+    li.addEventListener("dragover", (e) => { e.preventDefault(); if (!dragEl || dragEl === li) return; const r = li.getBoundingClientRect(); ol.insertBefore(dragEl, e.clientY < r.top + r.height / 2 ? li : li.nextSibling); });
+    $$("button", li)[0].onclick = () => { li.previousElementSibling && ol.insertBefore(li, li.previousElementSibling); };
+    $$("button", li)[1].onclick = () => { li.nextElementSibling && ol.insertBefore(li.nextElementSibling, li); };
+    return li; };
+  const fill = () => { ol.innerHTML = ""; let s; do { s = shuffle(o.items.map((t, i) => [t, i])); } while (o.items.length > 1 && s.every((x, i) => x[1] === i)); s.forEach(([t, i]) => ol.appendChild(make(t, i))); msg.textContent = ""; };
+  $("[data-a=check]", el).onclick = () => { let ok = 0; $$("li", ol).forEach((li, i) => { const g = +li.dataset.id === i; li.classList.toggle("ok", g); li.classList.toggle("no", !g); if (g) ok++; }); msg.textContent = ok === o.items.length ? "Correct order. " + (o.done || "") : `${ok} of ${o.items.length} in the right place.`; };
+  $("[data-a=reset]", el).onclick = fill; fill();
+}
+
+/* ---------- multiple choice ---------- */
+function quiz(el, o) {
+  el.classList.add("qz");
+  let score = 0, answered = 0;
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p class="qt">${i + 1}. ${q.q}</p>${q.opts.map((t, k) => `<button class="opt" data-k="${k}">${String.fromCharCode(65 + k)}. ${t}</button>`).join("")}<div class="why"><b>${"Answer: " + String.fromCharCode(65 + q.a)}.</b> ${q.why}</div></div>`).join("") + `<div class="score" aria-live="polite"></div><button class="b" data-a="again">Try again</button>`;
+  const sc = $(".score", el);
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i];
+    $$(".opt", box).forEach((b) => b.addEventListener("click", () => { if (box.classList.contains("done")) return; box.classList.add("done"); answered++; const k = +b.dataset.k; if (k === q.a) score++; b.classList.add(k === q.a ? "ok" : "no"); $$(".opt", box)[q.a].classList.add("ok"); sc.textContent = `Score: ${score} / ${answered} answered (of ${o.qs.length})`; })); });
+  $("[data-a=again]", el).onclick = () => { score = answered = 0; sc.textContent = ""; $$(".q", el).forEach((b) => { b.classList.remove("done"); $$(".opt", b).forEach((x) => x.classList.remove("ok", "no")); }); };
+}
+
+/* ---------- calculations ---------- */
+function calc(el, o) {
+  el.classList.add("calc");
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p>${i + 1}. ${q.q}</p>
+    <div class="row"><input type="text" inputmode="decimal" aria-label="Answer ${i + 1}" placeholder="${q.ph || "answer"}">${q.unit ? `<span>${q.unit}</span>` : ""}<button class="b pri" data-a="c">Check</button><button class="b" data-a="h">Hint</button><button class="b" data-a="s">Show working</button><span class="fb" aria-live="polite"></span></div>
+    <div class="sol" data-s="h">${q.hint || "Write the formula first, then substitute."}</div><div class="sol" data-s="s">${q.sol}</div></div>`).join("");
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i], inp = $("input", box), fb = $(".fb", box);
+    const check = () => { const v = parseFloat(inp.value.replace(/[,$%\s−]/g, (m) => (m === "−" ? "-" : ""))); const good = !isNaN(v) && Math.abs(v - q.a) <= (q.tol ?? 0.01); fb.textContent = good ? "✓ Correct" : "✗ Not quite"; fb.className = "fb " + (good ? "ok" : "no"); };
+    $("[data-a=c]", box).onclick = check; inp.addEventListener("keydown", (e) => e.key === "Enter" && check());
+    $("[data-a=h]", box).onclick = () => $("[data-s=h]", box).classList.toggle("show");
+    $("[data-a=s]", box).onclick = () => $("[data-s=s]", box).classList.toggle("show"); });
+}
+
+/* ---------- flashcards ---------- */
+function cards(el, o) {
+  let deck = o.cards.map((c) => c), i = 0, back = false, known = new Set();
+  el.classList.add("fc");
+  el.innerHTML = `<div class="face" tabindex="0" role="button" aria-label="Flip card"></div><div class="row" style="margin-top:10px"><button class="b" data-a="p">◀</button><button class="b" data-a="f">Flip</button><button class="b" data-a="n">▶</button><button class="b" data-a="s">Shuffle</button><button class="b pri" data-a="k">I know this</button><span class="note" data-c></span></div>`;
+  const face = $(".face", el), cnt = $("[data-c]", el);
+  const paint = () => { const c = deck[i]; face.className = "face" + (back ? " back" : ""); face.innerHTML = `<div><small>${back ? "Definition" : "Term"}</small>${back ? c[1] : "<b>" + c[0] + "</b>"}</div>`; cnt.textContent = `${i + 1} / ${deck.length} · known ${known.size}`; };
+  const flip = () => { back = !back; paint(); };
+  face.onclick = flip; face.onkeydown = (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), flip());
+  $("[data-a=f]", el).onclick = flip;
+  $("[data-a=n]", el).onclick = () => { i = (i + 1) % deck.length; back = false; paint(); };
+  $("[data-a=p]", el).onclick = () => { i = (i + deck.length - 1) % deck.length; back = false; paint(); };
+  $("[data-a=s]", el).onclick = () => { deck = shuffle(deck); i = 0; back = false; paint(); };
+  $("[data-a=k]", el).onclick = () => { known.add(deck[i][0]); i = (i + 1) % deck.length; back = false; paint(); };
+  paint();
+}
+
+window.Lib = { initTabs, SV, ptsPath, stepper, slider, classify, match, order, quiz, calc, cards, fmtN, esc };
+
+/* Generic axes-and-curves helper for micro diagrams. Plot({xmax,ymax,xl,yl}) returns mapping and drawing functions that build SVG strings. */
+function Plot(o) {
+  const W = o.W || 760, H = o.H || 400, l = o.l || 66, r = o.r || 36, t = o.t || 26, b = o.b || 50;
+  const X = (x) => l + (x / o.xmax) * (W - l - r), Y = (y) => H - b - (y / o.ymax) * (H - t - b);
+  const P = { W, H, X, Y };
+  P.axes = () => SV.line(X(0), Y(o.ymax), X(0), Y(0)) + SV.line(X(0), Y(0), X(o.xmax), Y(0))
+    + SV.text(X(0) + 8, t - 6, o.yl || "Price / costs (£)", "sm") + SV.text(X(o.xmax), Y(0) + 34, o.xl || "Quantity", "sm", { "text-anchor": "end" });
+  P.curve = (f, cls = "c1", x0 = 0, x1 = o.xmax, extra) => {
+    const pts = [];
+    for (let i = 0; i <= 80; i++) { const x = x0 + (x1 - x0) * i / 80, y = f(x); if (isFinite(y) && y >= -0.001 && y <= o.ymax) pts.push([X(x), Y(y)]); }
+    return pts.length > 1 ? SV.path(ptsPath(pts), cls, extra) : "";
+  };
+  P.seg = (xa, ya, xb, yb, cls = "c1", extra) => SV.line(X(xa), Y(ya), X(xb), Y(yb), cls, extra);
+  P.label = (x, y, txt, cls = "lbl bd t1", anchor = "start") => SV.text(X(x) + 4, Y(y) + 4, txt, cls, { "text-anchor": anchor });
+  P.guide = (x, y, extra) => SV.line(X(0), Y(y), X(x), Y(y), "gr", extra) + SV.line(X(x), Y(y), X(x), Y(0), "gr", extra);
+  P.dot = (x, y, cls = "dot1", r = 6, extra) => SV.circle(X(x), Y(y), r, cls, extra);
+  P.tx = (x, txt, cls = "sm") => SV.text(X(x), Y(0) + 18, txt, cls, { "text-anchor": "middle" });
+  P.ty = (y, txt, cls = "sm") => SV.text(X(0) - 8, Y(y) + 4, txt, cls, { "text-anchor": "end" });
+  P.rect = (xa, ya, xb, yb, cls = "f1", extra) => SV.rect(X(xa), Y(yb), X(xb) - X(xa), Y(ya) - Y(yb), cls, extra);
+  return P;
+}
+
+const PD = Plot({ xmax: 120, ymax: 120, xl: "Quantity", yl: "Price (£)" });
+const dem = (a, cls = "c1", extra) => PD.curve((q) => a - q, cls, 0, 120, extra);
+const mark = (q, p, name, op = 1) => `<g opacity="${op}">` + PD.guide(q, p) + PD.dot(q, p) + SV.text(PD.X(q) + 10, PD.Y(p) - 8, name, "lbl bd") + "</g>";
+
+$("#dStatic").innerHTML = PD.axes() + dem(90) + dem(115, "c3") + mark(30, 60, "A") + mark(55, 35, "B") + PD.label(86, 6, "D1") + PD.label(108, 12, "D2", "lbl bd t3");
+
+/* ---------- watch: movement vs shift ---------- */
+function stADraw(s) {
+  const p = s.p, q = 90 - p;
+  return PD.axes() + dem(90) + PD.label(86, 6, "D1")
+    + `<g opacity="${s.up}">` + dem(115, "c3") + PD.label(108, 12, "D2", "lbl bd t3") + "</g>"
+    + `<g opacity="${s.down}">` + dem(65, "c2") + PD.label(60, 9, "D3", "lbl bd t2") + "</g>"
+    + mark(q, p, "") + PD.ty(Math.round(p), "£" + Math.round(p)) + PD.tx(q, Math.round(q))
+    + `<g opacity="${s.up}">` + mark(115 - p, p, "more at the same price") + "</g>"
+    + `<g opacity="${s.down}">` + mark(65 - p, p, "") + "</g>";
+}
+Lib.stepper($("#stA"), { w: 760, h: 400, label: "Movement along and shifts of demand", base: { p: 60, up: 0, down: 0 }, draw: stADraw, steps: [
+  { cap: "At £60 consumers demand <b>30 units</b> on demand curve D1.", s: {} },
+  { cap: "The price falls to £35. Quantity demanded rises to 55: an <b>extension</b> along the same curve.", s: { p: 35 } },
+  { cap: "The price rises to £70. Quantity demanded falls to 20: a <b>contraction</b>.", s: { p: 70 } },
+  { cap: "Now income rises (normal good). More is demanded <b>at every price</b>: demand shifts right to D2.", s: { p: 60, up: 1 } },
+  { cap: "A cheaper substitute appears. Less is demanded at every price: demand shifts left to D3.", s: { p: 60, down: 1 } },
+] });
+
+/* ---------- watch: PED along a straight line ---------- */
+function stBDraw(s) {
+  const p = s.p, q = 100 - p, e = p / q;
+  const kind = e > 1.05 ? "elastic" : e < 0.95 ? "inelastic" : "unitary";
+  return PD.axes() + PD.rect(0, 0, q, p, e > 1.05 ? "f1" : e < 0.95 ? "f4" : "f3") + dem(100) + mark(q, p, `PED ≈ −${Lib.fmtN(e)} (${kind})`)
+    + PD.ty(Math.round(p), "£" + Math.round(p)) + PD.tx(q, Math.round(q))
+    + SV.text(PD.X(62), PD.Y(108), `Total revenue = £${(Math.round(p) * Math.round(q)).toLocaleString("en-GB")}`, "lbl bd t1");
+}
+Lib.stepper($("#stB"), { w: 760, h: 400, label: "Price elasticity and total revenue", base: { p: 80 }, draw: stBDraw, steps: [
+  { cap: "High on the curve demand is <b>price elastic</b>. The shaded rectangle is total revenue.", s: { p: 80 } },
+  { cap: "Cutting price while demand is elastic <b>raises</b> total revenue.", s: { p: 65 } },
+  { cap: "At the midpoint PED is <b>−1</b> and total revenue is at its <b>maximum</b>.", s: { p: 50 } },
+  { cap: "Cut price further and demand is <b>inelastic</b>: total revenue now <b>falls</b>.", s: { p: 35 } },
+  { cap: "The slope never changed, but PED did. <b>Slope is not the same as elasticity.</b>", s: { p: 20 } },
+] });
+
+/* ---------- explore: price change lab ---------- */
+const LAB = { e: 1.5, p: 60 };
+function pedLab() {
+  const q = 50 - LAB.e * (LAB.p - 50), tr = LAB.p * q, d = tr - 2500;
+  $("#pedSvg").innerHTML = PD.axes() + PD.rect(0, 0, 50, 50, "f1") + PD.rect(0, 0, q, LAB.p, "f4")
+    + PD.curve((x) => 50 - (x - 50) / LAB.e, "c1") + mark(50, 50, "start") + mark(q, LAB.p, "new");
+  const size = LAB.e > 1 ? "elastic" : LAB.e < 1 ? "inelastic" : "unitary elastic";
+  $("#pedOut").innerHTML = `PED = <b>−${Lib.fmtN(LAB.e)}</b> (${size}) for a change from £50. Quantity: <b>${Lib.fmtN(q, 1)}</b>. Total revenue: £2,500 → <b>£${Math.round(tr).toLocaleString("en-GB")}</b>, `
+    + (Math.abs(d) < 1 ? "no change." : `${d > 0 ? "up" : "down"} £${Math.abs(Math.round(d)).toLocaleString("en-GB")}.`);
+}
+Lib.slider($("#slPed"), { id: "ped", label: "Size of PED ", min: 0.2, max: 2.5, step: 0.1, value: 1.5, fmt: (v) => "−" + v.toFixed(1), onInput: (v) => { LAB.e = v; pedLab(); } });
+Lib.slider($("#slPrice"), { id: "price", label: "New price ", min: 35, max: 65, value: 60, fmt: (v) => "£" + v, onInput: (v) => { LAB.p = v; pedLab(); } });
+
+/* ---------- explore: YED and XED ---------- */
+const Y = { e: 1.5, c: 4 }, C = { e: 0.8, c: 10 };
+const signed = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Lib.fmtN(Math.abs(v), 1);
+function yedOut() {
+  const type = Y.e < 0 ? "an inferior good" : Y.e === 0 ? "unaffected by income" : Y.e <= 1 ? "a normal good, income inelastic" : "a normal good, income elastic (luxury)";
+  $("#yedOut").innerHTML = `Demand changes by <b>${signed(Y.e * Y.c)}%</b>. This is ${type}.`;
+}
+function xedOut() {
+  const type = C.e < 0 ? "complements" : C.e === 0 ? "unrelated" : "substitutes";
+  $("#xedOut").innerHTML = `Demand for A changes by <b>${signed(C.e * C.c)}%</b>. A and B are <b>${type}</b>.`;
+}
+Lib.slider($("#slYed"), { id: "yed", label: "YED ", min: -2, max: 3, step: 0.1, value: 1.5, fmt: signed, onInput: (v) => { Y.e = v; yedOut(); } });
+Lib.slider($("#slInc"), { id: "inc", label: "Change in real income ", min: -10, max: 10, value: 4, fmt: (v) => signed(v) + "%", onInput: (v) => { Y.c = v; yedOut(); } });
+Lib.slider($("#slXed"), { id: "xed", label: "XED ", min: -2, max: 2, step: 0.1, value: 0.8, fmt: signed, onInput: (v) => { C.e = v; xedOut(); } });
+Lib.slider($("#slPb"), { id: "pb", label: "Change in price of good B ", min: -20, max: 20, value: 10, fmt: (v) => signed(v) + "%", onInput: (v) => { C.c = v; xedOut(); } });
+
+/* ---------- practise ---------- */
+Lib.classify($("#cl1"), { prompt: "What is the likely effect on the demand for tea?", buckets: [{ label: "Movement along" }, { label: "Shift right" }, { label: "Shift left" }], items: [
+  { text: "The price of tea falls", b: 0 }, { text: "Tea becomes dearer after a poor harvest", b: 0 },
+  { text: "Coffee prices rise sharply", b: 1 }, { text: "A health report praises tea drinking", b: 1 }, { text: "Milk becomes much cheaper", b: 1 },
+  { text: "A fashionable new energy drink wins over young buyers", b: 2 }, { text: "Coffee becomes cheaper", b: 2 },
+] });
+Lib.classify($("#cl2"), { prompt: "Sort each value.", buckets: [{ label: "Price inelastic" }, { label: "Price elastic" }, { label: "Inferior good" }, { label: "Luxury good" }, { label: "Complements" }, { label: "Substitutes" }], items: [
+  { text: "PED = −0.2", b: 0 }, { text: "PED = −0.7", b: 0 }, { text: "PED = −1.8", b: 1 }, { text: "PED = −4", b: 1 },
+  { text: "YED = −0.6", b: 2 }, { text: "YED = +2.3", b: 3 }, { text: "XED = −1.1", b: 4 }, { text: "XED = +0.9", b: 5 },
+] });
+Lib.match($("#m1"), { prompt: "Match each term to its meaning.", pairs: [
+  ["Effective demand", "A want backed by the ability to pay"],
+  ["Marginal utility", "Extra satisfaction from one more unit"],
+  ["Contraction", "Fall in quantity demanded caused by a price rise"],
+  ["Substitutes", "Goods that can be used instead of each other"],
+  ["Complements", "Goods consumed together"],
+  ["Inferior good", "Demand falls as income rises"],
+] });
+Lib.order($("#o1"), { prompt: "Order the chain of reasoning.", items: [
+  "A consumer buys and consumes more units of a good",
+  "Each extra unit adds less satisfaction than the one before",
+  "The consumer is willing to pay less for each extra unit",
+  "More will be bought only if the price is lower",
+  "The demand curve slopes downwards",
+], done: "A full chain from utility to the demand curve." });
+Lib.calc($("#ca1"), { qs: [
+  { q: "Price rises from £20 to £22 and quantity demanded falls from 500 to 425. Calculate PED.", a: -1.5, hint: "Find both % changes first. Keep the sign.", sol: "%ΔQ = −75 ÷ 500 = −15%. %ΔP = 2 ÷ 20 = 10%. PED = −15 ÷ 10 = <b>−1.5</b>" },
+  { q: "In the same market, what is the change in total revenue? Use a minus sign for a fall.", a: -650, unit: "£", sol: "£20 × 500 = £10,000. £22 × 425 = £9,350. Change = <b>−£650</b>" },
+  { q: "Real incomes rise by 5% and demand for restaurant meals rises by 12%. Calculate YED.", a: 2.4, sol: "12 ÷ 5 = <b>+2.4</b>" },
+  { q: "The price of good B rises by 8% and demand for good A falls by 6%. Calculate XED.", a: -0.75, sol: "−6 ÷ 8 = <b>−0.75</b> (complements)" },
+  { q: "PED is −0.4. By what percentage will quantity demanded change if price rises by 15%? Include the sign.", a: -6, unit: "%", sol: "−0.4 × 15 = <b>−6%</b>" },
+] });
+Lib.quiz($("#qz1"), { qs: [
+  { q: "Which causes a movement along the demand curve for bread?", opts: ["Higher incomes", "A change in the price of bread", "A change in tastes", "Cheaper butter"], a: 1, why: "Only the good's own price moves along the curve." },
+  { q: "Demand for a good with PED of −0.3 is:", opts: ["Perfectly elastic", "Relatively elastic", "Relatively inelastic", "Unitary"], a: 2, why: "The size is between 0 and 1." },
+  { q: "A firm facing elastic demand wants more revenue. It should consider:", opts: ["Raising price", "Cutting price", "Keeping price fixed", "Cutting output only"], a: 1, why: "A price cut raises quantity proportionately more." },
+  { q: "A negative YED shows:", opts: ["A luxury", "A necessity", "An inferior good", "A complement"], a: 2, why: "Demand falls as income rises." },
+  { q: "Two goods with XED of +2 are:", opts: ["Close substitutes", "Weak complements", "Unrelated", "Strong complements"], a: 0, why: "Positive and well above zero." },
+  { q: "Marginal utility is:", opts: ["Total satisfaction", "Extra satisfaction from one more unit", "Price divided by quantity", "Revenue from one more unit"], a: 1, why: "It is the change in total utility." },
+  { q: "Which is likely to make demand more price elastic?", opts: ["Fewer substitutes", "Strong habit", "A longer time period", "A tiny share of income"], a: 2, why: "Buyers have more time to find alternatives." },
+  { q: "Rational consumers are assumed to aim to:", opts: ["Maximise profit", "Maximise utility", "Minimise saving", "Maximise revenue"], a: 1, why: "Firms maximise profit; consumers utility." },
+  { q: "At the midpoint of a straight-line demand curve:", opts: ["PED is zero", "PED is −1 and revenue is maximised", "Demand is perfectly elastic", "Revenue is zero"], a: 1, why: "Elastic above, inelastic below." },
+] });
+Lib.cards($("#fc1"), { cards: [
+  ["Demand", "The quantity consumers are willing and able to buy at each price in a period."],
+  ["Utility", "The satisfaction gained from consumption."],
+  ["Diminishing marginal utility", "Each extra unit consumed tends to add less satisfaction."],
+  ["Extension", "A rise in quantity demanded caused by a fall in price."],
+  ["Contraction", "A fall in quantity demanded caused by a rise in price."],
+  ["Conditions of demand", "Factors other than own price that shift the demand curve."],
+  ["Income effect", "A price fall raises real purchasing power."],
+  ["Substitution effect", "A price fall makes the good cheaper relative to others."],
+  ["PED", "% change in quantity demanded ÷ % change in price."],
+  ["YED", "% change in quantity demanded ÷ % change in real income."],
+  ["XED", "% change in quantity demanded of A ÷ % change in price of B."],
+  ["Price inelastic", "Quantity responds proportionately less than price."],
+  ["Price elastic", "Quantity responds proportionately more than price."],
+  ["Unitary elastic", "Quantity and price change by the same proportion."],
+  ["Normal good", "Demand rises as income rises."],
+  ["Inferior good", "Demand falls as income rises."],
+  ["Luxury", "A normal good with YED above +1."],
+  ["Total revenue", "Price × quantity sold."],
+] });
+
+Lib.initTabs();
+</script>
+</body></html>

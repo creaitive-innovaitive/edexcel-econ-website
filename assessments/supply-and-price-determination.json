@@ -1,0 +1,186 @@
+{
+ "slug": "supply-and-price-determination",
+ "title": "Supply, Price Determination and the Price Mechanism: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "Which shifts supply to the right?",
+   "opts": [
+    "Higher wages",
+    "Improved technology",
+    "A higher indirect tax",
+    "A rise in the good's price"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Supply",
+   "ok": "Correct: Costs per unit fall.",
+   "fb": "Costs per unit fall. Review the Learn tab.",
+   "model": "Improved technology"
+  },
+  {
+   "id": "q2",
+   "type": "num",
+   "q": "Price rises from £10 to £12 and quantity supplied rises from 50 to 65. Calculate PES.",
+   "ans": 1.5,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "PES",
+   "hint": "Enter a number.",
+   "ok": "Correct: 30% divided by 20% is 1.5.",
+   "fb": "30% divided by 20% is 1.5. Check the worked examples.",
+   "model": "1.5"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "q": "PES of 0.2 means supply is:",
+   "opts": [
+    "Relatively elastic",
+    "Relatively inelastic",
+    "Unitary",
+    "Perfectly elastic"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "PES",
+   "ok": "Correct: Quantity responds proportionately less.",
+   "fb": "Quantity responds proportionately less. Review the Learn tab.",
+   "model": "Relatively inelastic"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "q": "In the long run:",
+   "opts": [
+    "At least one factor is fixed",
+    "All factors can be varied",
+    "Supply cannot change",
+    "Demand is fixed"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Time",
+   "ok": "Correct: That defines the long run.",
+   "fb": "That defines the long run. Review the Learn tab.",
+   "model": "All factors can be varied"
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "q": "Which is likely to make supply more elastic?",
+   "opts": [
+    "Large stocks",
+    "No spare capacity",
+    "A long production period",
+    "High barriers to entry"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "PES",
+   "ok": "Correct: Stocks can be released quickly.",
+   "fb": "Stocks can be released quickly. Review the Learn tab.",
+   "model": "Large stocks"
+  },
+  {
+   "id": "q6",
+   "type": "num",
+   "q": "Qd = 80 - P and Qs = 3P. What is the equilibrium price in pounds?",
+   "ans": 20,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "Equilibrium",
+   "hint": "Enter a number.",
+   "ok": "Correct: 80 - P = 3P gives P = 20.",
+   "fb": "80 - P = 3P gives P = 20. Check the worked examples.",
+   "model": "20"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "Below the equilibrium price there is:",
+   "opts": [
+    "Excess supply",
+    "Excess demand",
+    "Equilibrium",
+    "No demand"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Equilibrium",
+   "ok": "Correct: Quantity demanded exceeds quantity supplied.",
+   "fb": "Quantity demanded exceeds quantity supplied. Review the Learn tab.",
+   "model": "Excess demand"
+  },
+  {
+   "id": "q8",
+   "type": "mcq",
+   "q": "Supply decreases and demand is unchanged. What happens?",
+   "opts": [
+    "Price and quantity fall",
+    "Price rises and quantity falls",
+    "Price falls and quantity rises",
+    "Both rise"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Shifts",
+   "ok": "Correct: The equilibrium moves up the demand curve.",
+   "fb": "The equilibrium moves up the demand curve. Review the Learn tab.",
+   "model": "Price rises and quantity falls"
+  },
+  {
+   "id": "q9",
+   "type": "mcq",
+   "q": "A rising price telling firms that demand is strong is:",
+   "opts": [
+    "Rationing",
+    "Signalling",
+    "Taxation",
+    "Specialisation"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Price mechanism",
+   "ok": "Correct: Prices pass information.",
+   "fb": "Prices pass information. Review the Learn tab.",
+   "model": "Signalling"
+  },
+  {
+   "id": "q10",
+   "type": "mcq",
+   "q": "Price limiting a scarce good to those willing and able to pay is:",
+   "opts": [
+    "Rationing",
+    "Subsidy",
+    "Excess supply",
+    "Elasticity"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Price mechanism",
+   "ok": "Correct: This is the rationing function.",
+   "fb": "This is the rationing function. Review the Learn tab.",
+   "model": "Rationing"
+  },
+  {
+   "id": "q11",
+   "type": "mcq",
+   "q": "If demand rises and supply is perfectly inelastic:",
+   "opts": [
+    "Only quantity rises",
+    "Only price rises",
+    "Both fall",
+    "Nothing changes"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "PES",
+   "ok": "Correct: Quantity cannot respond.",
+   "fb": "Quantity cannot respond. Review the Learn tab.",
+   "model": "Only price rises"
+  }
+ ]
+}

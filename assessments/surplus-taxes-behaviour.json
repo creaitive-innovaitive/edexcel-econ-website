@@ -1,0 +1,161 @@
+{
+ "slug": "surplus-taxes-behaviour",
+ "title": "Surplus, Taxes, Subsidies and Consumer Behaviour: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "Producer surplus is the area:",
+   "opts": [
+    "Above supply and below price",
+    "Below demand and above price",
+    "Above demand",
+    "Below supply"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Surplus",
+   "ok": "Correct: Price received exceeds the minimum acceptable.",
+   "fb": "Price received exceeds the minimum acceptable. Review the Learn tab.",
+   "model": "Above supply and below price"
+  },
+  {
+   "id": "q2",
+   "type": "num",
+   "q": "Demand meets the price axis at £30, price is £20 and quantity is 100. What is consumer surplus in pounds?",
+   "ans": 500,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "Surplus",
+   "hint": "Enter a number.",
+   "ok": "Correct: Half of 100 times 10 is 500.",
+   "fb": "Half of 100 times 10 is 500. Check the worked examples.",
+   "model": "500"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "q": "An ad valorem tax is:",
+   "opts": [
+    "A fixed sum per unit",
+    "A percentage of price",
+    "A tax on income",
+    "A payment to firms"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Indirect taxes",
+   "ok": "Correct: It varies with price.",
+   "fb": "It varies with price. Review the Learn tab.",
+   "model": "A percentage of price"
+  },
+  {
+   "id": "q4",
+   "type": "num",
+   "q": "A £5 tax leaves quantity sold at 300. What is government revenue in pounds?",
+   "ans": 1500,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "Indirect taxes",
+   "hint": "Enter a number.",
+   "ok": "Correct: 5 times 300.",
+   "fb": "5 times 300. Check the worked examples.",
+   "model": "1500"
+  },
+  {
+   "id": "q5",
+   "type": "num",
+   "q": "A £5 tax raises the price paid from £18 to £22. How much of the tax per unit, in pounds, falls on producers?",
+   "ans": 1,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "Incidence",
+   "hint": "Enter a number.",
+   "ok": "Correct: Consumers pay 4, so producers bear 1.",
+   "fb": "Consumers pay 4, so producers bear 1. Check the worked examples.",
+   "model": "1"
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "q": "Producers bear more of a tax when:",
+   "opts": [
+    "Demand is more elastic than supply",
+    "Demand is perfectly inelastic",
+    "Supply is perfectly elastic",
+    "Demand is less elastic than supply"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Incidence",
+   "ok": "Correct: Buyers can switch away easily.",
+   "fb": "Buyers can switch away easily. Review the Learn tab.",
+   "model": "Demand is more elastic than supply"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "A subsidy is shown by:",
+   "opts": [
+    "Supply shifting right",
+    "Supply shifting left",
+    "Demand shifting left",
+    "A movement along supply only"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Subsidies",
+   "ok": "Correct: It lowers production costs.",
+   "fb": "It lowers production costs. Review the Learn tab.",
+   "model": "Supply shifting right"
+  },
+  {
+   "id": "q8",
+   "type": "num",
+   "q": "A £2 subsidy is paid on 4,000 units. What is the cost to government in pounds?",
+   "ans": 8000,
+   "tol": 0.01,
+   "marks": 1,
+   "topic": "Subsidies",
+   "hint": "Enter a number.",
+   "ok": "Correct: 2 times 4,000.",
+   "fb": "2 times 4,000. Check the worked examples.",
+   "model": "8000"
+  },
+  {
+   "id": "q9",
+   "type": "mcq",
+   "q": "Choosing a product because friends have it illustrates:",
+   "opts": [
+    "Computation weakness",
+    "Influence of others",
+    "Habit",
+    "Profit maximisation"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Behaviour",
+   "ok": "Correct: Others' behaviour drives the choice.",
+   "fb": "Others' behaviour drives the choice. Review the Learn tab.",
+   "model": "Influence of others"
+  },
+  {
+   "id": "q10",
+   "type": "mcq",
+   "q": "Struggling to compare interest rates illustrates:",
+   "opts": [
+    "Weakness at computation",
+    "Habit",
+    "Rationing",
+    "Consumer surplus"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Behaviour",
+   "ok": "Correct: The calculation is difficult.",
+   "fb": "The calculation is difficult. Review the Learn tab.",
+   "model": "Weakness at computation"
+  }
+ ]
+}
