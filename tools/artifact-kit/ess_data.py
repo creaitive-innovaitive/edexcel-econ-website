@@ -142,14 +142,14 @@ dict(
 
 {e:However, the benefit only apply to the group of consumer with elastic demand. For the market of adult, they are paying the price of OG (£105.3) which is much greater than OE, the uniform price. Therefore, they are facing a great lost of consumer surplus, much more than the consumer surplus gained by market (B). Having inelastic demand, as train service is a necessity for them to go to work.}
 
-{e:In addition, the cost of} {x3:769.5} {e:of the railcard may outweigh the true benefit young people can gain from it due to service quality and ticket restriction. UK's trains are often overcrowding and always get cancelled which reduce the marginal utility gain from it. Young people may look for substitute service like buses instead.}""",
+{e:In addition, the cost of} {x3:£69.5} {e:of the railcard may outweigh the true benefit young people can gain from it due to service quality and ticket restriction. UK's trains are often overcrowding and always get cancelled which reduce the marginal utility gain from it. Young people may look for substitute service like buses instead.}""",
  earned=[("K","Defines third-degree price discrimination through different price elasticity of demand."),
          ("A","Uses Figure 3: £105.30 for adults and the 16 to 25 fare, with low income and more elastic demand for young people."),
          ("N","Good chain: lower price for the elastic group raises consumer surplus, and extra profit may be reinvested in R&D."),
          ("E","Practical evaluation: adults lose consumer surplus, overcrowding, cancellations, ticket restrictions and buses as a substitute.")],
- missed=["The fare is written as £69.8 here and 769.5 later. The figure is £69.50 and it is a fare, not the cost of a railcard, so the numbers should be checked.",
+ missed=["The fare is written as £69.8 here and £69.5 later. Figure 3 gives £69.50, so the figure needs to be copied accurately and used consistently.",
          "The analysis ends on the firm (dynamic efficiency, LRAC) instead of on passenger outcomes such as lower future fares, better reliability or more capacity.",
-         "\"The cost of 769.5 of the railcard\" mixes up the fare and the cost of the railcard, and the quantity cannot be checked against Figure 3."],
+         "\"The cost of £69.5 of the railcard\" treats the fare as the cost of the railcard. £69.50 is the price of the journey with a Railcard, so it should be described that way."],
  omitted=["The diagram needs the two sub-markets and the total market labelled, with MC = MR shown in each sub-market, so that the examiner can follow each price.",
           "There is no overall judgement on whether benefits to young passengers outweigh the losses to adults.",
           "The evaluation compares adult losses and young gains but does not quantify or weigh them."],
