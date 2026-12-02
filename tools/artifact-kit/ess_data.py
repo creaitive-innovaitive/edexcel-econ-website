@@ -31,6 +31,8 @@ However, {x5:supermarkets having monopsony power usually aim at profit maximisat
  diagram="A monopsony diagram: price/cost on the vertical axis, quantity on the horizontal axis. Draw S = AC sloping up, MCI above it, and D = MRP sloping down. Mark the competitive point (Pc, Qc) where S meets D. Mark Qm where MCI = MRP, then read the price Pm down on the S curve. Shade the lost producer surplus and the deadweight loss.",
  improved="""{k:Monopsony power exists when one or a few large buyers dominate a market, so sellers have little choice over who to sell to.} {a:The big four supermarkets buy most of what UK food suppliers produce, and Extract A says that during the price war they have cut prices, delayed payments and charged suppliers for packaging and promotions.} {n:With few other buyers, a supplier is likely to accept these terms. The supermarket buys where the marginal cost of buying equals the value to it (MCI = MRP), which is a lower quantity than in a competitive market, and it pays only the price on the supply curve at that quantity, which is below the competitive price.} {n:If that price falls below suppliers' average cost they earn losses. The extract says almost 90% of struggling suppliers are small and medium businesses, which have little cash to absorb these losses, so some may leave the market. Suppliers are therefore likely to be worse off.}
 
+[[dg:mono1]]
+
 {n:The same lower costs could benefit consumers. If retail is competitive, supermarkets are likely to pass some of the saving on as lower shelf prices, and the extract reports the price consumers pay for food falling by 1.7%.} {a:Pressure from Aldi and Lidl, which are winning shoppers from the big four, makes this pass-through more likely.} {n:Lower prices could raise consumer surplus, and supernormal profit kept by supermarkets could fund investment in services such as self-checkouts.}
 
 {e:However, the harm to suppliers may be smaller than it first appears if they can switch buyers. Figure 2 shows just over 30% of suppliers say Tesco fails the Groceries Code, but only around 6% say this of Aldi, so a supplier could look for a better buyer. The Groceries Code Adjudicator can fine a supermarket up to 1% of annual sales, which may deter the worst behaviour, although the extract says suppliers fear losing contracts if they complain.} {e:The gain to consumers is also uncertain in the long run. If many suppliers leave, supply and variety could fall and prices could rise again. Because farm supply is price inelastic in the short run, the effect of exit may take time to appear.}
@@ -71,6 +73,8 @@ dict(
           "The diagram labels and the equilibrium comparison are loose, so the model does not carry full credit."],
  diagram="The same monopsony diagram as for the supermarket question, with the publisher's market: S = AC, MCI above S, D = MRP. Mark Pc, Qc where S meets D. Mark Q1 where MCI = MRP and read P1 off the S curve. State clearly that P1 is below AC for a publisher with high costs.",
  improved="""{k:A monopsony is a market in which one dominant buyer purchases from many sellers, which gives it the power to influence the price it pays.} {a:Amazon is the largest online book retailer, so publishers that want to reach online readers have few alternatives.} {n:Amazon is likely to buy where its marginal cost of buying equals the value of the books to it (MCI = MRP). This is a lower quantity than in a competitive market, and it pays only the price on the supply curve at that quantity, P1, which is below the competitive price.}
+
+[[dg:mono2]]
 
 {n:If P1 is below a publisher's average cost, the publisher earns less than normal profit. Amazon can also punish a publisher that refuses its terms. The stem says it may delay delivery, raise prices or steer customers to other publishers.} {n:Each of these cuts the number of that publisher's books sold, so revenue falls further below cost, and the publisher may leave the market.}
 
@@ -113,6 +117,8 @@ However, {x3:the firm may experience diseconomy of scale and lose the cost advan
 
 {n:With such high fixed costs, long-run average cost is likely to fall over the whole range of market demand, because the fixed cost is spread over more passengers and the marginal cost of carrying one more is low. A second firm building a duplicate network would double the fixed cost without adding passengers, so average cost per passenger would be higher. One firm is therefore likely to be the lowest-cost way to provide the track.} {n:The high sunk cost is also a barrier to entry, so a new firm is unlikely to challenge the existing network owner.}
 
+[[dg:nat]]
+
 {n:This argument fits the track and stations better than train services. Paragraph 3 describes private companies bidding for contracts to run trains in a region, which shows that competition between train operators can take place on the same track.}
 
 {e:However, the case is weaker if a single firm becomes X-inefficient. With state support and no rivals, it has little incentive to control costs, so actual average cost could be above the lowest possible level. The Transport Secretary's suggestion that companies bid to build new lines also shows that competition for the right to build may be possible, which challenges the view that only one firm is feasible. Diseconomies of scale could in theory push LRAC up at very large output, but this is less likely for fixed infrastructure.}
@@ -151,6 +157,8 @@ dict(
  improved="""{k:Third-degree price discrimination means charging different prices to different groups of consumers for the same product, when the groups have different price elasticity of demand and the firm can stop resale.} {a:Figure 3 shows an adult single costing £105.30 and a 16 to 25 Railcard fare costing £69.50. Young people have lower incomes, so their demand is likely to be more price elastic than that of adult commuters, whose demand is likely to be inelastic because they need to travel to work.}
 
 {n:In the diagram the firm sets MC = MR separately in each sub-market. Adults have a steep AR and MR, so the profit-maximising price (OG) is high. Young people have a flatter AR and MR, so the price (OH) is lower. A lower fare for the elastic group raises their quantity demanded, and their consumer surplus rises because they pay less than they would at a single uniform price (OE).}
+
+[[dg:pd]]
 
 {n:Young passengers who could not afford to travel at the higher price may now be able to, so more of them have access to rail. The extra profit from charging two prices, compared with one uniform price, may also be reinvested in more services, extra capacity or better reliability, which could benefit all passengers over time.}
 
@@ -197,9 +205,15 @@ Overall, {e:whether a high market share firm can benefit the consumer depends on
 
 {a:Apple builds very large numbers of phones and buys chips and screens in bulk.} {n:Bulk buying earns discounts, so cost per unit falls, and spreading fixed costs such as design and R&D over more phones lowers average cost further. This is a movement down its LRAC curve. If Apple passes some of the saving on as lower prices, consumer surplus may rise.}
 
+[[dg:lrac]]
+
 {n:Market power also allows supernormal profit, shown by the gap between price and AC at the profit-maximising output where MC = MR. If it is reinvested in R&D, better cameras and new products could be developed, which is dynamic efficiency and may shift LRAC down. This could improve consumer choice and utility.}
 
+[[dg:monopoly]]
+
 {n:With data on its customers, Apple could practise third-degree price discrimination, such as student discounts. Groups with more elastic demand pay a lower price, so their consumer surplus may rise.}
+
+[[dg:pd]]
 
 {e:However, these benefits depend on how Apple uses its position. Supernormal profit could go to dividends and executive pay rather than R&D, and Apple could keep the cost savings as profit because its luxury branding lets it hold prices high. At a price above MC the outcome is allocatively inefficient, and there is a deadweight loss. Customers with inelastic demand, who may be the main buyers, pay the higher price and lose consumer surplus.}
 
@@ -237,6 +251,8 @@ However, this market may not be fully contestable, following by Coca-Cola's £3.
  improved="""{k:A contestable market has low barriers to entry and exit and low sunk costs, so the threat of entry can hold price close to average cost even when there are few firms.} {a:The start-up cost of a coffee shop is mainly equipment and a lease, and Extract A says independent shops keep appearing as new chains arrive. Greggs is already a food-to-go chain and Extract B describes it moving into coffee by upgrading its machines and seating, which suggests firms can move into the market at low cost.}
 
 {n:If existing firms earned supernormal profit, new firms would be attracted. Entry would push price back towards AC, so incumbents may keep price low to avoid attracting entrants. Extract A reports independent profit as low as 2% of revenue, which is consistent with this.}
+
+[[dg:contest]]
 
 {n:However, Coca-Cola's takeover of Costa may make the market less contestable. A very large owner can buy beans and equipment in bulk, so its average cost per cup falls. A new entrant buys in smaller amounts, so its average cost is higher. The incumbent could set a price below the entrant's average cost and still cover its own, so a new entrant would expect losses and is less likely to enter.}
 

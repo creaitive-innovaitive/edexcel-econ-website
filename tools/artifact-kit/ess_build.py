@@ -4,12 +4,26 @@ from ess_data import ESSAYS
 d = pathlib.Path(__file__).parent
 TAGS = {"k": "K", "a": "A", "n": "N", "e": "E"}
 
+DGCAP = {"mono1": "Monopsony: the supermarket buys where MCI = MRP (Q₁) and pays P₁ from the supply curve, below the competitive price Pc. The red triangle is the deadweight loss.",
+         "mono2": "Monopsony in the book market: Amazon buys Q₁ where MCI = MRP and pays P₁ from the supply curve. P₁ is below the publisher's average cost (dashed line), so the publisher earns less than normal profit.",
+         "nat": "Natural monopoly: market demand cuts LRAC while LRAC is still falling. One firm producing 194 has a lower average cost than two firms producing 97 each, so duplicating the network raises cost.",
+         "pd": "Third-degree price discrimination: MC = MR in each sub-market gives price G for inelastic adults (A), price H for elastic young people (B), and a single price E if the markets are combined (C). Green rectangles show profit.",
+         "lrac": "Economies of scale: higher output moves the firm down its LRAC, from C₁ to C₂, because bulk buying and spreading of fixed costs lower the cost per unit.",
+         "monopoly": "A firm with market power: output Q where MC = MR, price P read off the AR curve, supernormal profit shaded, and P above MC, which is allocatively inefficient.",
+         "contest": "Contestable market: the incumbent could earn supernormal profit at P₁, but the threat of entry pushes price towards P₂ = AC, where it earns only normal profit."}
+
 def conv(text):
     t = html.escape(text.strip(), quote=False)
     t = re.sub(r"\{(k|a|n|e):(.*?)\}", lambda m: f'<span class="mk {m[1]}" data-t="{TAGS[m[1]]}">{m[2]}</span>', t, flags=re.S)
     t = re.sub(r"\{x(\d+):(.*?)\}", lambda m: f'<mark class="hl miss" data-n="{m[1]}">{m[2]}</mark>', t, flags=re.S)
     t = re.sub(r"\{del:(.*?)\}", lambda m: f"<del>{m[1]}</del>", t, flags=re.S)
-    return "".join(f"<p>{p.strip()}</p>" for p in t.split("\n\n") if p.strip())
+    def para(p):
+        p = p.strip()
+        m = re.fullmatch(r"\[\[dg:(\w+)\]\]", p)
+        if m:
+            return f'<figure class="dg"><div data-dg="{m[1]}"></div><figcaption>{html.escape(DGCAP[m[1]].replace("Pc", "Pc"), quote=False)}</figcaption></figure>'
+        return f"<p>{p}</p>"
+    return "".join(para(p) for p in t.split("\n\n") if p.strip())
 
 e = html.escape
 CSS = """<style>
@@ -40,6 +54,11 @@ table.tb th{background:var(--soft)}
 .legend2 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .legend2 .miss i{background:var(--bad-soft);border-bottom:2px solid var(--bad)}
 .ans p{margin:0 0 .8em}
+.dg{margin:14px 0;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.dg svg{display:block;width:100%;height:auto}
+.dg3{display:flex;flex-wrap:wrap;gap:8px}
+.dg3 svg{flex:1 1 280px;min-width:0}
+.dg figcaption{font-size:.88rem;color:var(--muted);margin-top:6px}
 </style>"""
 
 tabs = "\n".join(f'  <button role="tab" data-p="{x["id"]}">{e(x["tab"])}</button>' for x in ESSAYS)
@@ -68,7 +87,7 @@ for x in ESSAYS:
   </div>
 
   <h3>An improved version</h3>
-  <div class="diagbox"><b>Diagram to draw first.</b> {e(x['diagram'])}</div>
+  <div class="diagbox"><b>What to draw and label.</b> {e(x['diagram'])}</div>
   <div class="ans">{conv(x['improved'])}</div>
   <p class="note">An answer like this is aiming at about {e(x['band'])}. Wording is hedged (could, may, likely) because the analysis is conditional.</p>
 
@@ -94,5 +113,5 @@ body = f"""{CSS}
 </div>
 """
 (d / "ess.body.html").write_text(body, encoding="utf-8")
-(d / "ess.js").write_text("", encoding="utf-8")
+(d / "ess.js").write_text((d / "ess_diagrams.js").read_text(), encoding="utf-8")
 print(len(body) // 1024, "KB")
