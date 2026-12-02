@@ -136,18 +136,18 @@ dict(
  q="Discuss the likely benefits of price discrimination to rail passengers. Use a diagram to support your answer.",
  ctx="Figure 3 shows the price of a single off-peak journey from Edinburgh to Leeds: £105.30 for an adult and £69.50 with a Young Persons (16 to 25) Railcard.",
  score="10 / 15", split="Knowledge, application and analysis about 7 / 10, evaluation about 3 / 5",
- essay="""{k:Third-degree price discrimination is when a firm charges different prices to different group of consumer with different elasticity of demand.} {n:The benefit of it is significant to consumers with elastic demand of a gain in consumer surplus.} {a:Young person is charged} {x1:£69.8} {a:for a railcard compare to adult. As people in 16-25 are still in school or just start working with low disposable income, leading to more elastic PED,} {n:shallow AR and MR. They can gain consumer surplus because they are charged lower than OE, the uniform price where MR=AC=MC at market (C).}
+ essay="""{k:Third-degree price discrimination is when a firm charges different prices to different group of consumer with different elasticity of demand.} {n:The benefit of it is significant to consumers with elastic demand of a gain in consumer surplus.} {a:Young person is charged} £69.5 {a:for a railcard compare to adult. As people in 16-25 are still in school or just start working with low disposable income, leading to more elastic PED,} {n:shallow AR and MR. They can gain consumer surplus because they are charged lower than OE, the uniform price where MR=AC=MC at market (C).}
 
-{n:Also, 3rd price discrimination can benefit passenger as there are greater retained profit from market A and market B than market C, meaning the firms can reinvest and increase spending on R&D to increase the quality of train service over time} {x2:achieving dynamic efficiency and shifting LRAC downward.}
+{n:Also, 3rd price discrimination can benefit passenger as there are greater retained profit from market A and market B than market C, meaning the firms can reinvest and increase spending on R&D to increase the quality of train service over time} {x1:achieving dynamic efficiency and shifting LRAC downward.}
 
 {e:However, the benefit only apply to the group of consumer with elastic demand. For the market of adult, they are paying the price of OG (£105.3) which is much greater than OE, the uniform price. Therefore, they are facing a great lost of consumer surplus, much more than the consumer surplus gained by market (B). Having inelastic demand, as train service is a necessity for them to go to work.}
 
-{e:In addition, the cost of} {x3:£69.5} {e:of the railcard may outweigh the true benefit young people can gain from it due to service quality and ticket restriction. UK's trains are often overcrowding and always get cancelled which reduce the marginal utility gain from it. Young people may look for substitute service like buses instead.}""",
+{e:In addition, the cost of} {x2:£69.5} {e:of the railcard may outweigh the true benefit young people can gain from it due to service quality and ticket restriction. UK's trains are often overcrowding and always get cancelled which reduce the marginal utility gain from it. Young people may look for substitute service like buses instead.}""",
  earned=[("K","Defines third-degree price discrimination through different price elasticity of demand."),
          ("A","Uses Figure 3: £105.30 for adults and the 16 to 25 fare, with low income and more elastic demand for young people."),
          ("N","Good chain: lower price for the elastic group raises consumer surplus, and extra profit may be reinvested in R&D."),
          ("E","Practical evaluation: adults lose consumer surplus, overcrowding, cancellations, ticket restrictions and buses as a substitute.")],
- missed=["The fare is written as £69.8 here and £69.5 later. Figure 3 gives £69.50, so the figure needs to be copied accurately and used consistently.",
+ missed=[
          "The analysis ends on the firm (dynamic efficiency, LRAC) instead of on passenger outcomes such as lower future fares, better reliability or more capacity.",
          "\"The cost of £69.5 of the railcard\" treats the fare as the cost of the railcard. £69.50 is the price of the journey with a Railcard, so it should be described that way."],
  omitted=["The diagram needs the two sub-markets and the total market labelled, with MC = MR shown in each sub-market, so that the examiner can follow each price.",
