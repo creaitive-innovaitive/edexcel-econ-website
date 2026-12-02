@@ -56,6 +56,7 @@ THEMES = [
         "chapters": [
             {"id": "exam-technique", "n": None, "label": "★", "title": "Exam technique", "group": None},
             {"id": "paper-3", "n": None, "label": "★", "title": "Paper 3: synoptic investigation", "group": None},
+            {"id": "writing-skills", "n": None, "label": "★", "title": "Writing clear answers", "group": None},
         ],
     },
 ]
@@ -183,6 +184,9 @@ ARTIFACTS = [
     {"src": "technique-data-response", "title": "Data Response", "kind": "Exam technique",
      "desc": "Using extracts and figures: quoting, calculating and applying data in every answer.",
      "places": [(A, "exam-technique")]},
+    {"src": "writing-clear-answers", "title": "Writing Clear Answers", "kind": "Exam technique",
+     "desc": "Turn what you know into a short, connected chain: point, target, steps, link back. Before-and-after rewrites, practice and a checklist.",
+     "places": [(A, "writing-skills")]},
     {"src": "technique-25-mark-essays", "title": "25-Mark Essay Structure", "kind": "Exam technique",
      "desc": "Planning, paragraph structure and timing for the 25-mark extended response.",
      "places": [(A, "exam-technique"), (A, "paper-3")]},

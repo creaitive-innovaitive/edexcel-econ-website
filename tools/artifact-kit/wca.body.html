@@ -1,0 +1,222 @@
+<style>
+.seg{border-bottom:2px solid currentColor;padding-bottom:1px}
+.seg::after{content:" [" attr(data-l) "]";font:700 .64rem var(--sans);vertical-align:super;opacity:.85}
+.seg.p{color:var(--k)} .seg.t{color:var(--a)} .seg.s{color:var(--n)} .seg.l{color:var(--e)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin:6px 0 10px}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend .p i{background:var(--k)} .legend .t i{background:var(--a)} .legend .s i{background:var(--n)} .legend .l i{background:var(--e)}
+.tangle{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.tangle b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+.fixed{border-left:4px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.fixed b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--good)}
+.flow{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin:10px 0}
+.flow span.n{background:var(--surface);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.92rem}
+.flow span.n.hi{background:var(--accent);color:var(--accent-ink)}
+.flow span.ar{color:var(--accent);font-weight:700}
+.flow span.bad{background:var(--bad-soft);border-color:var(--bad);text-decoration:line-through;opacity:.8}
+table.tb{border-collapse:collapse;margin:10px 0;font-size:.95rem;width:100%}
+table.tb th,table.tb td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}
+table.tb th{background:var(--soft)}
+.chk{list-style:none;padding:0;margin:8px 0}
+.chk li{padding:8px 12px;margin-bottom:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.chk input{margin-top:5px}
+.frame textarea{width:100%;min-height:64px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-bottom:8px}
+.frame label{font-weight:700;font-size:.9rem;display:block;margin-bottom:2px}
+@media print{.frame textarea{border:1px solid #999}}
+</style>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Edexcel A-Level Economics A · 9EC0 · Exam preparation</div>
+  <h1>Writing Clear Answers</h1>
+  <p class="lead">Good knowledge is not enough if the examiner cannot follow it. This page shows how to turn what you know into a short, connected chain that answers the question, and how to stop one paragraph drifting into a different theory.</p>
+</header>
+
+<nav class="tablist" role="tablist" aria-label="Sections">
+  <button role="tab" data-p="method">The method</button>
+  <button role="tab" data-p="rewrites">Before and after</button>
+  <button role="tab" data-p="practise">Practise</button>
+  <button role="tab" data-p="checklist">Checklist</button>
+</nav>
+
+<!-- METHOD -->
+<section id="method" role="tabpanel">
+  <div class="card big">
+    <h3>The big idea</h3>
+    <p>A jumbled answer usually contains the right ideas. The problem is order: too many ideas in one paragraph, steps missing between them, and a different theory brought in half way through. A clear answer proves <b>one point</b> in each paragraph, using <b>one model</b>, one small step at a time, and then <b>ends on the words of the question</b>.</p>
+  </div>
+
+  <h2>The focused chain</h2>
+  <p>Every analysis paragraph has four parts, always in this order.</p>
+  <div class="legend"><span class="p"><i></i>Point</span><span class="t"><i></i>Target</span><span class="s"><i></i>Steps</span><span class="l"><i></i>Link back</span></div>
+  <div class="grid2">
+    <div class="card"><h3><span class="pill">1</span> Point</h3><p>The first sentence. One clear claim that answers the question straight away. If the examiner read only this sentence, they would know your view.</p></div>
+    <div class="card"><h3><span class="pill">2</span> Target</h3><p>What you have to show to answer in full. Name the stakeholder (suppliers, consumers, passengers), the outcome (allocative efficiency, profit, entry) and the direction. This keeps you from wandering.</p></div>
+    <div class="card"><h3><span class="pill">3</span> Steps</h3><p>Three to six short links, each one caused by the one before. Same model and same diagram throughout. One cause and effect per sentence.</p></div>
+    <div class="card"><h3><span class="pill">4</span> Link back</h3><p>The last sentence uses the words of the question. It says what the chain means for the stakeholder or outcome named in the target.</p></div>
+  </div>
+
+  <h2>Watch one being built</h2>
+  <p>Question: <i>"Monopolies are unlikely to be efficient. Discuss."</i> Click through. Each step adds one sentence to the paragraph and one thing to the diagram. Notice that no step jumps: the price is not "high" until the diagram has shown where it comes from.</p>
+  <div id="stMono"></div>
+
+  <h2>The same paragraph, written out</h2>
+  <div class="ans">
+    <p><span class="seg p" data-l="Point">Monopolies are unlikely to be allocatively efficient.</span> <span class="seg t" data-l="Target">To show this, I need to show that price is above marginal cost.</span> <span class="seg s" data-l="Step">A monopoly is protected by high barriers to entry, so it faces the whole market demand curve.</span> <span class="seg s" data-l="Step">It is likely to aim for profit maximisation, so it produces where MC = MR.</span> <span class="seg s" data-l="Step">It reads its price off the AR curve at that output, which is well above MC.</span> <span class="seg s" data-l="Step">Price is also above AC, so it could earn supernormal profit.</span> <span class="seg l" data-l="Link back">Because price exceeds marginal cost, allocative efficiency is unlikely to be achieved.</span></p>
+  </div>
+  <p>Productive efficiency needs its own paragraph, with its own Point: <i>"Monopolies are also unlikely to be productively efficient, because limited competition gives little pressure to cut costs."</i> New idea, new paragraph, new Point.</p>
+
+  <h2>Five rules that keep a chain tight</h2>
+  <ul class="tips">
+    <li><b>One paragraph, one idea.</b> If you want to say "also" and bring in a different point, start a new paragraph with a new first sentence.</li>
+    <li><b>One model per paragraph.</b> Choose the diagram that fits the question (monopsony, monopoly, contestable market) and stay with it. Do not borrow a step from a different market structure, such as perfect competition's P = MC, unless the question asks you to compare.</li>
+    <li><b>One link per sentence.</b> If a sentence has more than one "so", "which" or "and", split it. Aim for under 25 words.</li>
+    <li><b>Never skip a step.</b> "Profit maximising, so prices are high" jumps. The missing step is where output is set and where price is read from.</li>
+    <li><b>End where the question ends.</b> If the question is about passengers, the last link must be about passengers, not the firm's profit.</li>
+  </ul>
+
+  <h2>Three ways answers get jumbled</h2>
+  <div class="grid3">
+    <div class="card"><h3>The detour</h3><p>Part way through, the answer switches to a different theory. A paragraph on monopsony suddenly talks about allocative efficiency where P = MC, which belongs to a different diagram.</p><p class="note">Fix: cut it, or give it its own paragraph if the question needs it.</p></div>
+    <div class="card"><h3>The pile-up</h3><p>One long sentence holds four steps joined by "which", "and" and "so". The examiner cannot tell which step earns the mark.</p><p class="note">Fix: one step per sentence.</p></div>
+    <div class="card"><h3>The drift</h3><p>The chain ends at a different place from the one the question asks about, such as firm profit when the question is about consumers.</p><p class="note">Fix: write the target before you start, and check the last sentence against it.</p></div>
+  </div>
+
+  <h2>Plan in 60 seconds</h2>
+  <p>Before writing each paragraph, jot a margin plan. This is the example for the supplier paragraph in a monopsony question:</p>
+  <div class="flow"><span class="n hi">Suppliers likely worse off</span><span class="ar">→</span><span class="n">few other buyers</span><span class="ar">→</span><span class="n">price below competitive</span><span class="ar">→</span><span class="n">price below AC</span><span class="ar">→</span><span class="n">losses, exit</span><span class="ar">→</span><span class="n hi">suppliers worse off</span></div>
+  <p>Six boxes, one line. If you can draw the arrows, you can write the paragraph. If you cannot say why one box leads to the next, you have found the missing step before the examiner does.</p>
+
+  <h2>Diagrams belong inside the chain</h2>
+  <ul>
+    <li>Draw <b>one diagram per analytical point</b>, before the sentences that use it, and label every axis and curve.</li>
+    <li>Refer to the labels in your steps: "MC = MR at Q₁", "price P₁ on the AR curve". If a label is missing from the diagram, you cannot refer to it.</li>
+    <li>A shaded area (profit, deadweight loss) should be named in the sentence that explains why it exists.</li>
+    <li>Keep a diagram to the point it supports. Do not add extra curves from a different model to the same diagram.</li>
+  </ul>
+</section>
+
+<!-- BEFORE AND AFTER -->
+<section id="rewrites" role="tabpanel" hidden>
+  <h2>Before and after</h2>
+  <p>Four common problems, each shown as a tangled paragraph and a focused rewrite. These are written for practice and are not real exam scripts. Open each one, find the problem yourself, then read the rewrite.</p>
+  <div class="legend"><span class="p"><i></i>Point</span><span class="t"><i></i>Target</span><span class="s"><i></i>Steps</span><span class="l"><i></i>Link back</span></div>
+
+  <details class="eq"><summary>1. The detour <span class="note">Discuss the impact of supermarket monopsony power on suppliers and consumers (12)</span></summary><div class="body">
+    <div class="tangle"><b class="h">Tangled</b>Supermarkets are monopsonists so they can pay a lower price than the competitive price, and this causes a deadweight loss, and some suppliers may leave because the price is below AC, but consumers might benefit from lower prices by achieving allocative efficiency where P = MC which increases consumer surplus, and if they do not pass this on they might spend on R&amp;D for dynamic efficiency.</div>
+    <p><b>What goes wrong:</b> suppliers and consumers are mixed into one sentence. The P = MC step comes from the wrong model: monopsony is about the price the buyer <i>pays</i>, so a monopsony diagram has MCI above the supply curve, not an MC = P point. The paragraph ends on dynamic efficiency, not on suppliers or consumers.</p>
+    <div class="fixed"><b class="h">Focused: suppliers</b>
+      <p><span class="seg p" data-l="Point">The supermarkets' buying power is likely to push many suppliers towards losses and exit.</span> <span class="seg t" data-l="Target">I need to show the price suppliers receive falls below their costs.</span> <span class="seg s" data-l="Step">The big supermarkets buy most of the suppliers' output, so suppliers have few alternative buyers.</span> <span class="seg s" data-l="Step">The supermarket buys where its marginal cost of buying equals the value to it, which is a lower quantity than in a competitive market.</span> <span class="seg s" data-l="Step">It then pays only the price on the supply curve at that quantity, which is below the competitive price.</span> <span class="seg s" data-l="Step">If that price falls below average cost, suppliers earn losses, and the extract suggests many are small firms with little cushion.</span> <span class="seg l" data-l="Link back">Some suppliers may therefore leave the market, so suppliers are likely to be worse off.</span></p>
+    </div>
+    <div class="fixed"><b class="h">Focused: consumers (new paragraph, new Point)</b>
+      <p><span class="seg p" data-l="Point">Consumers may gain in the short run.</span> <span class="seg t" data-l="Target">I need to show that lower costs could reach shoppers as lower prices.</span> <span class="seg s" data-l="Step">The supermarket pays suppliers less, so its costs per unit fall.</span> <span class="seg s" data-l="Step">If retail is competitive, rival supermarkets are likely to pass on some of the saving to win customers.</span> <span class="seg l" data-l="Link back">Shoppers could therefore pay lower prices, which could raise consumer surplus.</span></p>
+    </div>
+  </div></details>
+
+  <details class="eq"><summary>2. The pile-up <span class="note">Discuss the benefits of price discrimination to rail passengers (15)</span></summary><div class="body">
+    <div class="tangle"><b class="h">Tangled</b>Price discrimination lets the train company charge students less because their demand is more elastic than commuters so it makes more revenue and profit which it can reinvest in R&amp;D for dynamic efficiency which leads to better services.</div>
+    <p><b>What goes wrong:</b> five steps in one sentence. The examiner cannot see which step is analysis and which is assertion. The chain also leaves the passenger out for most of its length and only mentions services at the very end.</p>
+    <div class="fixed"><b class="h">Focused</b>
+      <p><span class="seg p" data-l="Point">Cheaper fares for young people may benefit some rail passengers.</span> <span class="seg t" data-l="Target">I need to show that these groups pay less and travel more.</span> <span class="seg s" data-l="Step">Young people have lower incomes, so their demand is likely to be more price elastic than commuters'.</span> <span class="seg s" data-l="Step">The train company can charge them a lower fare without losing much revenue per extra passenger.</span> <span class="seg s" data-l="Step">The fall in price raises their quantity demanded by a larger percentage, so more young people could afford to travel.</span> <span class="seg s" data-l="Step">Their consumer surplus rises, because they pay less than they were willing to pay.</span> <span class="seg l" data-l="Link back">Young rail passengers could therefore benefit from lower fares and greater access to trains.</span></p>
+      <p><span class="seg p" data-l="Point">Passengers could also gain from how the extra revenue is used.</span> <span class="seg s" data-l="Step">If the extra profit funds more services or better reliability, all passengers could benefit.</span> <span class="seg l" data-l="Link back">This is only likely if the company reinvests rather than distributing the profit, which is an evaluation point.</span></p>
+    </div>
+  </div></details>
+
+  <details class="eq"><summary>3. The drift <span class="note">Discuss whether the coffee shop market is contestable (15)</span></summary><div class="body">
+    <div class="tangle"><b class="h">Tangled</b>The market may not be contestable after Coca-Cola's takeover of Costa. It has economies of scale. Also contestable markets assume homogeneous goods but Greggs sells differentiated products, so new firms find it harder, and Coca-Cola could cut price below P₂ to drive out small firms, and wages are rising for baristas, which raises sunk costs, so demand may be more inelastic.</div>
+    <p><b>What goes wrong:</b> five different arguments (scale, product differentiation, price cutting, wages, elasticity) in a single paragraph, none developed. Each is one sentence, so none reaches a conclusion about contestability. Also, rising wages are a running cost, not a sunk cost.</p>
+    <div class="fixed"><b class="h">Focused: one argument, fully developed</b>
+      <p><span class="seg p" data-l="Point">Coca-Cola's ownership of Costa may make the market less contestable.</span> <span class="seg t" data-l="Target">I need to show that the threat of entry becomes weaker.</span> <span class="seg s" data-l="Step">A very large owner can buy beans and equipment in bulk, so its average cost per cup falls (purchasing economies of scale).</span> <span class="seg s" data-l="Step">A new entrant buys in smaller amounts, so its average cost is higher.</span> <span class="seg s" data-l="Step">The incumbent could set a price below the entrant's average cost and still cover its own.</span> <span class="seg s" data-l="Step">A new entrant would then expect losses, so it is less likely to enter.</span> <span class="seg l" data-l="Link back">The threat of entry is weaker, so the market is likely to be less contestable.</span></p>
+      <p><b>Evaluation is a separate paragraph that tests one link:</b> <span class="seg p" data-l="Point">However, this barrier may be weaker than it looks.</span> <span class="seg s" data-l="Step">The extract says consumers rank coffee quality above brand or convenience.</span> <span class="seg s" data-l="Step">A new shop with good coffee could win customers without matching Costa's price.</span> <span class="seg l" data-l="Link back">That keeps some threat of entry, so the market could remain partly contestable.</span></p>
+    </div>
+  </div></details>
+
+  <details class="eq"><summary>4. The evaluation that does not decide <span class="note">Evaluate whether a high market share harms consumers (25)</span></summary><div class="body">
+    <div class="tangle"><b class="h">Tangled</b>Overall it depends on the short run and the long run. In the short run consumers may gain from lower prices but in the long run there might be less choice, so it depends on lots of factors like competition and how profits are used.</div>
+    <p><b>What goes wrong:</b> it lists caveats and says "it depends" without saying what it depends on most, or which way it is likely to go. An examiner cannot credit a judgement that is not made.</p>
+    <div class="fixed"><b class="h">Focused: judgement</b>
+      <p><span class="seg p" data-l="Point">Overall, a high market share is more likely to help consumers than harm them only if rivals can still enter and challenge the leader.</span> <span class="seg s" data-l="Step">The most important factor is how strong the competition is, because that decides whether lower costs are passed on or kept as profit.</span> <span class="seg s" data-l="Step">The effect of economies of scale is less significant, because cost savings only help consumers if firms are pushed to share them.</span> <span class="seg l" data-l="Link back">Where rivals such as Samsung can compete, consumers are likely to gain; where they cannot, harm becomes more likely.</span></p>
+    </div>
+    <p><b>The pattern:</b> state your view, name the factor that matters most, say <i>why</i> it matters more than the others, and say when the answer would change.</p>
+  </div></details>
+</section>
+
+<!-- PRACTISE -->
+<section id="practise" role="tabpanel" hidden>
+  <h2>1. Put the chain in order</h2>
+  <p>These are the steps of an analysis paragraph. Drag them, or use the arrows, into the order the reasoning runs. Check when ready.</p>
+  <div class="card" id="ord1"></div>
+  <div class="card" id="ord2"></div>
+
+  <h2>2. Cut the detour</h2>
+  <p>This paragraph answers: <i>"Analyse how a monopsony supermarket affects its suppliers."</i> Sort each sentence into the right box. Detours are sentences from a different theory that do not belong in this chain.</p>
+  <div class="card" id="cl1"></div>
+
+  <h2>3. Spot the problem</h2>
+  <div class="card" id="qz1"></div>
+
+  <h2>4. Plan before you write</h2>
+  <p>Choose a question. Fill in the frame, then open the sketch plan to compare. Nothing here is saved, so print the page if you want to keep it.</p>
+  <div class="card frame">
+    <label for="fq">Question</label>
+    <select id="fq" style="font:inherit;padding:6px 8px;margin-bottom:10px;max-width:100%"></select>
+    <label for="f1">Point (one sentence)</label><textarea id="f1" placeholder="e.g. Monopolies are unlikely to be productively efficient."></textarea>
+    <label for="f2">Target (what must I show? who is affected?)</label><textarea id="f2"></textarea>
+    <label for="f3">Steps (write them as boxes joined by arrows)</label><textarea id="f3" placeholder="cause → effect → effect → effect"></textarea>
+    <label for="f4">Link back (use the words of the question)</label><textarea id="f4"></textarea>
+    <div class="row"><button class="b" id="fshow">Show a sketch plan</button><button class="b" onclick="window.print()">Print</button></div>
+    <div class="tip" id="fplan" style="display:none"></div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist" role="tabpanel" hidden>
+  <h2>Before you write (60 seconds)</h2>
+  <ul class="chk">
+    <li><label><input type="checkbox"> I have underlined the <b>command word</b> and the <b>stakeholder</b> in the question.</label></li>
+    <li><label><input type="checkbox"> I have read the <b>figures and axes</b> carefully before quoting any number.</label></li>
+    <li><label><input type="checkbox"> I know my <b>Point</b> for each paragraph, and each paragraph has just one.</label></li>
+    <li><label><input type="checkbox"> I have a margin plan of arrows for each chain.</label></li>
+  </ul>
+
+  <h2>While you write</h2>
+  <ul class="chk">
+    <li><label><input type="checkbox"> The <b>first sentence</b> of every paragraph answers the question.</label></li>
+    <li><label><input type="checkbox"> Each sentence has <b>one</b> cause and effect.</label></li>
+    <li><label><input type="checkbox"> I stay with <b>one model</b> and one diagram in each paragraph.</label></li>
+    <li><label><input type="checkbox"> My diagram is drawn <b>before</b> I refer to it, with every axis and curve labelled.</label></li>
+    <li><label><input type="checkbox"> I use a fact or figure from the extract in the chain, not only in the first sentence.</label></li>
+  </ul>
+
+  <h2>Last two minutes</h2>
+  <ul class="chk">
+    <li><label><input type="checkbox"> The <b>last sentence</b> of each paragraph matches the question's stakeholder and outcome.</label></li>
+    <li><label><input type="checkbox"> Evaluation <b>tests one link</b> in a chain, and my conclusion says which factor matters most and why.</label></li>
+    <li><label><input type="checkbox"> I have not mixed in a different theory half way through a paragraph.</label></li>
+    <li><label><input type="checkbox"> I have checked the wording in the table below.</label></li>
+  </ul>
+
+  <h2>Words that often slip</h2>
+  <table class="tb">
+    <tr><th>Instead of</th><th>Write</th><th>Why</th></tr>
+    <tr><td>oligopolistic (buyers)</td><td>monopsony or oligopsony power</td><td>Buying power has its own words. Oligopoly is about sellers.</td></tr>
+    <tr><td>supermarket profit</td><td>supernormal profit</td><td>Profit above the level needed to keep the firm in the market.</td></tr>
+    <tr><td>cost decrease</td><td>a fall in costs</td><td>Plain and precise.</td></tr>
+    <tr><td>legal monopoly (for 38% market share)</td><td>significant market power</td><td>A legal monopoly is one created by law. High market share is not the same thing.</td></tr>
+    <tr><td>diseconomies of scale means not a natural monopoly</td><td>diseconomies of scale push LRAC up at very large output</td><td>Say what it does to the curve. X-inefficiency is a different idea: weak incentive to control costs.</td></tr>
+    <tr><td>"it affects" / "it impacts"</td><td>"it raises" / "it reduces", with the reason</td><td>Give the direction.</td></tr>
+    <tr><td>about 38% (read from the wrong bar)</td><td>just over 30%, after checking the gridlines</td><td>Check the axis, then the bar, then write the number.</td></tr>
+  </table>
+
+  <h2>Linking words</h2>
+  <div class="grid3">
+    <div class="card"><h3>Building a chain</h3><p>so · which means · this causes · as a result · therefore · this leads to · because</p></div>
+    <div class="card"><h3>Testing a link</h3><p>however · this depends on · this is only likely if · unless · in the short run · this may not happen because</p></div>
+    <div class="card"><h3>Judging</h3><p>overall · the most significant factor is · this outweighs · on balance · the answer would change if</p></div>
+  </div>
+
+  <h2>Judgement frame</h2>
+  <div class="verdict">Overall, [your view] is likely [because / only if] [most important factor]. This matters more than [other factor] because [reason]. The answer would change if [condition].</div>
+</section>
+</div>

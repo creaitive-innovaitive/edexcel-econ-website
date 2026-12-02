@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing Clear Answers</title>
+<style>:root{
+  --bg:#f5f3ee; --surface:#fff; --ink:#17212b; --muted:#566573; --line:#d9d4c7; --soft:#eef2f5;
+  --accent:#2b5d7c; --accent-ink:#fff; --accent-soft:#e0ecf3;
+  --good:#1d7a4c; --good-soft:#dff2e7; --bad:#b3372f; --bad-soft:#f9e2df; --warn:#a85d00; --warn-soft:#fbead2;
+  --k:#1f5fa8; --a:#1d7a4c; --n:#7a3fa0; --e:#b25a00;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 90px}
+h1,h2,h3{font-family:var(--serif);line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:-.015em}
+h2{font-size:1.45rem;margin:26px 0 10px}
+h3{font-size:1.12rem;margin:18px 0 6px}
+p{margin:0 0 .8em}
+.eyebrow{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:68ch;margin-top:8px}
+header.top{padding:6px 0 14px}
+.tablist{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;padding-top:8px}
+.tablist button{font:600 .9rem var(--sans);padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tablist button:hover{color:var(--ink)}
+.tablist button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tablist button:focus-visible,.b:focus-visible,summary:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[role=tabpanel][hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.card.big{background:var(--accent-soft);border-color:var(--accent)}
+.card h3:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid2>.card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+.grid3>.card{margin:0}
+.formula{font:600 1.05rem var(--mono);background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;overflow-x:auto}
+.kw{font-weight:700;color:var(--accent)}
+table.t{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+table.t th,table.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.tw{overflow-x:auto}
+.b{font:700 .9rem var(--sans);padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.b:hover{background:var(--soft)}
+.b.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.b:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:.88rem;color:var(--muted)}
+.pill{display:inline-block;font:700 .72rem var(--sans);padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);vertical-align:middle}
+.tip{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.tip b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.warn{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+/* stepper */
+.stp{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0 14px}
+.stp svg{display:block;width:100%;height:auto;background:var(--surface)}
+.stp-cap{padding:12px 16px;background:var(--ink);color:var(--bg);font-size:1.02rem;min-height:3.6em}
+.stp-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px}
+.stp-dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.stp-dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font:700 .72rem var(--sans);cursor:pointer;padding:0}
+.stp-dots button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stp-dots button.done{border-color:var(--accent);color:var(--accent)}
+/* svg theme classes */
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .ax{stroke:var(--ink);stroke-width:2;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;fill:none}
+svg .lbl{font-size:13px}
+svg .sm{font-size:11.5px;fill:var(--muted)}
+svg .bd{font-weight:700}
+svg .c1{stroke:var(--accent);stroke-width:3.5;fill:none}
+svg .c2{stroke:var(--bad);stroke-width:3.5;fill:none}
+svg .c3{stroke:var(--good);stroke-width:3.5;fill:none}
+svg .c4{stroke:var(--warn);stroke-width:3.5;fill:none}
+svg .f1{fill:var(--accent);opacity:.18} svg .f2{fill:var(--bad);opacity:.18} svg .f3{fill:var(--good);opacity:.2} svg .f4{fill:var(--warn);opacity:.22}
+svg .dash{stroke-dasharray:6 5}
+svg .t1{fill:var(--accent)} svg .t2{fill:var(--bad)} svg .t3{fill:var(--good)} svg .t4{fill:var(--warn)}
+svg .dot1{fill:var(--accent)} svg .dot2{fill:var(--bad)} svg .dot3{fill:var(--good)} svg .dot4{fill:var(--warn)}
+/* sliders */
+.sl{margin:10px 0}
+.sl label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem}
+.sl output{font:600 .9rem var(--mono);color:var(--accent)}
+.sl input{width:100%;accent-color:var(--accent);margin:6px 0}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.readout div{border-top:3px solid var(--accent);background:var(--surface);padding:8px 10px;border-radius:0 0 8px 8px;border:1px solid var(--line);border-top:3px solid var(--accent)}
+.readout small{display:block;font:700 .66rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.readout strong{font:700 1.25rem var(--mono);font-variant-numeric:tabular-nums}
+.verdict{padding:10px 14px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent);font-weight:600;margin:8px 0}
+/* classify / match */
+.cls .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:10px;min-height:54px;background:var(--soft)}
+.cls .buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.cls .bk{border:2px solid var(--line);border-radius:10px;padding:8px;min-height:84px;background:var(--surface)}
+.cls .bk h4{margin:0 0 6px;font:700 .82rem var(--sans);color:var(--accent)}
+.cls .bk .slot{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.cls .bk.over,.cls .pool.over{border-color:var(--accent);background:var(--accent-soft)}
+.chip{font:600 .88rem var(--sans);padding:6px 11px;border-radius:8px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);cursor:grab;user-select:none;text-align:left}
+.chip.sel{background:var(--accent);color:var(--accent-ink)}
+.chip.ok{border-color:var(--good);background:var(--good-soft)}
+.chip.no{border-color:var(--bad);background:var(--bad-soft)}
+.cls .msg,.ord .msg,.calc .msg{font-weight:700;margin:8px 0}
+.match .bk h4{font-size:.9rem;color:var(--ink)}
+/* order */
+.ord ol{list-style:none;margin:10px 0;padding:0;counter-reset:o}
+.ord li{counter-increment:o;display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);cursor:grab}
+.ord li::before{content:counter(o);font:700 .8rem var(--mono);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.ord li.ok{border-color:var(--good);background:var(--good-soft)} .ord li.no{border-color:var(--bad);background:var(--bad-soft)}
+.ord li.drag{opacity:.4}
+.ord li span{flex:1}
+.ord li button{padding:2px 8px}
+/* quiz */
+.qz .q{margin:0 0 16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.qz .q p.qt{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;font:500 .95rem var(--sans);padding:9px 12px;margin:5px 0;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)} .opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.why{display:none;margin-top:8px;font-size:.92rem;padding:8px 12px;background:var(--soft);border-radius:8px}
+.q.done .why{display:block}
+.score{font:700 1.05rem var(--sans);margin:10px 0}
+/* calc */
+.calc .q{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:12px}
+.calc input[type=number],.calc input[type=text]{width:130px;padding:7px 10px;font:600 1rem var(--mono);border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc .sol{display:none;margin-top:8px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:.93rem}
+.calc .sol.show{display:block}
+.calc .fb{font-weight:700;margin-left:8px}
+.calc .fb.ok{color:var(--good)} .calc .fb.no{color:var(--bad)}
+/* cards */
+.fc{perspective:900px;max-width:520px}
+.fc .face{min-height:170px;display:grid;place-items:center;text-align:center;padding:20px;border-radius:14px;border:2px solid var(--accent);background:var(--surface);cursor:pointer;font-size:1.1rem}
+.fc .face.back{background:var(--accent-soft)}
+.fc .face small{display:block;font:700 .66rem var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+/* exam Qs */
+details.eq{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.eq>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.eq>summary::-webkit-details-marker{display:none}
+details.eq>summary::before{content:"▸";color:var(--accent)}
+details.eq[open]>summary::before{content:"▾"}
+details.eq .body{padding:4px 18px 16px}
+.mark{font:700 .72rem var(--mono);background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:99px}
+.cmd{font:700 .72rem var(--sans);background:var(--warn-soft);color:var(--warn);padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.ans{border-left:4px solid var(--accent);padding:6px 14px;margin:10px 0;background:var(--soft);border-radius:0 8px 8px 0}
+.mk{border-bottom:2px solid currentColor;padding-bottom:1px}
+.mk[data-t]::after{content:" [" attr(data-t) "]";font:700 .64rem var(--sans);vertical-align:super;opacity:.85}
+.mk.k{color:var(--k)} .mk.a{color:var(--a)} .mk.n{color:var(--n)} .mk.e{color:var(--e)}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;margin:6px 0}
+.key span{display:inline-flex;gap:5px;align-items:center}
+.key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.key .k i{background:var(--k)} .key .a i{background:var(--a)} .key .n i{background:var(--n)} .key .e i{background:var(--e)}
+.rw{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 16px;margin-bottom:12px}
+.rw h3{margin:0 0 4px}
+.rw .use{margin-top:8px;padding:8px 12px;background:var(--accent-soft);border-radius:8px;font-size:.93rem}
+.rw .use b{color:var(--accent)}
+ul.tips{list-style:none;padding:0;margin:0}
+ul.tips li{padding:10px 14px;margin-bottom:8px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;background:var(--surface)}
+ul.tips li b{color:var(--warn)}
+@media (max-width:640px){.tablist{position:static}}
+@media print{.tablist{display:none}[role=tabpanel][hidden]{display:block}.stp-ctl{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.stp{scroll-margin-top:70px}
+</style></head>
+<body>
+<style>
+.seg{border-bottom:2px solid currentColor;padding-bottom:1px}
+.seg::after{content:" [" attr(data-l) "]";font:700 .64rem var(--sans);vertical-align:super;opacity:.85}
+.seg.p{color:var(--k)} .seg.t{color:var(--a)} .seg.s{color:var(--n)} .seg.l{color:var(--e)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin:6px 0 10px}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend .p i{background:var(--k)} .legend .t i{background:var(--a)} .legend .s i{background:var(--n)} .legend .l i{background:var(--e)}
+.tangle{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.tangle b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+.fixed{border-left:4px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.fixed b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--good)}
+.flow{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin:10px 0}
+.flow span.n{background:var(--surface);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.92rem}
+.flow span.n.hi{background:var(--accent);color:var(--accent-ink)}
+.flow span.ar{color:var(--accent);font-weight:700}
+.flow span.bad{background:var(--bad-soft);border-color:var(--bad);text-decoration:line-through;opacity:.8}
+table.tb{border-collapse:collapse;margin:10px 0;font-size:.95rem;width:100%}
+table.tb th,table.tb td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}
+table.tb th{background:var(--soft)}
+.chk{list-style:none;padding:0;margin:8px 0}
+.chk li{padding:8px 12px;margin-bottom:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.chk input{margin-top:5px}
+.frame textarea{width:100%;min-height:64px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-bottom:8px}
+.frame label{font-weight:700;font-size:.9rem;display:block;margin-bottom:2px}
+@media print{.frame textarea{border:1px solid #999}}
+</style>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Edexcel A-Level Economics A · 9EC0 · Exam preparation</div>
+  <h1>Writing Clear Answers</h1>
+  <p class="lead">Good knowledge is not enough if the examiner cannot follow it. This page shows how to turn what you know into a short, connected chain that answers the question, and how to stop one paragraph drifting into a different theory.</p>
+</header>
+
+<nav class="tablist" role="tablist" aria-label="Sections">
+  <button role="tab" data-p="method">The method</button>
+  <button role="tab" data-p="rewrites">Before and after</button>
+  <button role="tab" data-p="practise">Practise</button>
+  <button role="tab" data-p="checklist">Checklist</button>
+</nav>
+
+<!-- METHOD -->
+<section id="method" role="tabpanel">
+  <div class="card big">
+    <h3>The big idea</h3>
+    <p>A jumbled answer usually contains the right ideas. The problem is order: too many ideas in one paragraph, steps missing between them, and a different theory brought in half way through. A clear answer proves <b>one point</b> in each paragraph, using <b>one model</b>, one small step at a time, and then <b>ends on the words of the question</b>.</p>
+  </div>
+
+  <h2>The focused chain</h2>
+  <p>Every analysis paragraph has four parts, always in this order.</p>
+  <div class="legend"><span class="p"><i></i>Point</span><span class="t"><i></i>Target</span><span class="s"><i></i>Steps</span><span class="l"><i></i>Link back</span></div>
+  <div class="grid2">
+    <div class="card"><h3><span class="pill">1</span> Point</h3><p>The first sentence. One clear claim that answers the question straight away. If the examiner read only this sentence, they would know your view.</p></div>
+    <div class="card"><h3><span class="pill">2</span> Target</h3><p>What you have to show to answer in full. Name the stakeholder (suppliers, consumers, passengers), the outcome (allocative efficiency, profit, entry) and the direction. This keeps you from wandering.</p></div>
+    <div class="card"><h3><span class="pill">3</span> Steps</h3><p>Three to six short links, each one caused by the one before. Same model and same diagram throughout. One cause and effect per sentence.</p></div>
+    <div class="card"><h3><span class="pill">4</span> Link back</h3><p>The last sentence uses the words of the question. It says what the chain means for the stakeholder or outcome named in the target.</p></div>
+  </div>
+
+  <h2>Watch one being built</h2>
+  <p>Question: <i>"Monopolies are unlikely to be efficient. Discuss."</i> Click through. Each step adds one sentence to the paragraph and one thing to the diagram. Notice that no step jumps: the price is not "high" until the diagram has shown where it comes from.</p>
+  <div id="stMono"></div>
+
+  <h2>The same paragraph, written out</h2>
+  <div class="ans">
+    <p><span class="seg p" data-l="Point">Monopolies are unlikely to be allocatively efficient.</span> <span class="seg t" data-l="Target">To show this, I need to show that price is above marginal cost.</span> <span class="seg s" data-l="Step">A monopoly is protected by high barriers to entry, so it faces the whole market demand curve.</span> <span class="seg s" data-l="Step">It is likely to aim for profit maximisation, so it produces where MC = MR.</span> <span class="seg s" data-l="Step">It reads its price off the AR curve at that output, which is well above MC.</span> <span class="seg s" data-l="Step">Price is also above AC, so it could earn supernormal profit.</span> <span class="seg l" data-l="Link back">Because price exceeds marginal cost, allocative efficiency is unlikely to be achieved.</span></p>
+  </div>
+  <p>Productive efficiency needs its own paragraph, with its own Point: <i>"Monopolies are also unlikely to be productively efficient, because limited competition gives little pressure to cut costs."</i> New idea, new paragraph, new Point.</p>
+
+  <h2>Five rules that keep a chain tight</h2>
+  <ul class="tips">
+    <li><b>One paragraph, one idea.</b> If you want to say "also" and bring in a different point, start a new paragraph with a new first sentence.</li>
+    <li><b>One model per paragraph.</b> Choose the diagram that fits the question (monopsony, monopoly, contestable market) and stay with it. Do not borrow a step from a different market structure, such as perfect competition's P = MC, unless the question asks you to compare.</li>
+    <li><b>One link per sentence.</b> If a sentence has more than one "so", "which" or "and", split it. Aim for under 25 words.</li>
+    <li><b>Never skip a step.</b> "Profit maximising, so prices are high" jumps. The missing step is where output is set and where price is read from.</li>
+    <li><b>End where the question ends.</b> If the question is about passengers, the last link must be about passengers, not the firm's profit.</li>
+  </ul>
+
+  <h2>Three ways answers get jumbled</h2>
+  <div class="grid3">
+    <div class="card"><h3>The detour</h3><p>Part way through, the answer switches to a different theory. A paragraph on monopsony suddenly talks about allocative efficiency where P = MC, which belongs to a different diagram.</p><p class="note">Fix: cut it, or give it its own paragraph if the question needs it.</p></div>
+    <div class="card"><h3>The pile-up</h3><p>One long sentence holds four steps joined by "which", "and" and "so". The examiner cannot tell which step earns the mark.</p><p class="note">Fix: one step per sentence.</p></div>
+    <div class="card"><h3>The drift</h3><p>The chain ends at a different place from the one the question asks about, such as firm profit when the question is about consumers.</p><p class="note">Fix: write the target before you start, and check the last sentence against it.</p></div>
+  </div>
+
+  <h2>Plan in 60 seconds</h2>
+  <p>Before writing each paragraph, jot a margin plan. This is the example for the supplier paragraph in a monopsony question:</p>
+  <div class="flow"><span class="n hi">Suppliers likely worse off</span><span class="ar">→</span><span class="n">few other buyers</span><span class="ar">→</span><span class="n">price below competitive</span><span class="ar">→</span><span class="n">price below AC</span><span class="ar">→</span><span class="n">losses, exit</span><span class="ar">→</span><span class="n hi">suppliers worse off</span></div>
+  <p>Six boxes, one line. If you can draw the arrows, you can write the paragraph. If you cannot say why one box leads to the next, you have found the missing step before the examiner does.</p>
+
+  <h2>Diagrams belong inside the chain</h2>
+  <ul>
+    <li>Draw <b>one diagram per analytical point</b>, before the sentences that use it, and label every axis and curve.</li>
+    <li>Refer to the labels in your steps: "MC = MR at Q₁", "price P₁ on the AR curve". If a label is missing from the diagram, you cannot refer to it.</li>
+    <li>A shaded area (profit, deadweight loss) should be named in the sentence that explains why it exists.</li>
+    <li>Keep a diagram to the point it supports. Do not add extra curves from a different model to the same diagram.</li>
+  </ul>
+</section>
+
+<!-- BEFORE AND AFTER -->
+<section id="rewrites" role="tabpanel" hidden>
+  <h2>Before and after</h2>
+  <p>Four common problems, each shown as a tangled paragraph and a focused rewrite. These are written for practice and are not real exam scripts. Open each one, find the problem yourself, then read the rewrite.</p>
+  <div class="legend"><span class="p"><i></i>Point</span><span class="t"><i></i>Target</span><span class="s"><i></i>Steps</span><span class="l"><i></i>Link back</span></div>
+
+  <details class="eq"><summary>1. The detour <span class="note">Discuss the impact of supermarket monopsony power on suppliers and consumers (12)</span></summary><div class="body">
+    <div class="tangle"><b class="h">Tangled</b>Supermarkets are monopsonists so they can pay a lower price than the competitive price, and this causes a deadweight loss, and some suppliers may leave because the price is below AC, but consumers might benefit from lower prices by achieving allocative efficiency where P = MC which increases consumer surplus, and if they do not pass this on they might spend on R&amp;D for dynamic efficiency.</div>
+    <p><b>What goes wrong:</b> suppliers and consumers are mixed into one sentence. The P = MC step comes from the wrong model: monopsony is about the price the buyer <i>pays</i>, so a monopsony diagram has MCI above the supply curve, not an MC = P point. The paragraph ends on dynamic efficiency, not on suppliers or consumers.</p>
+    <div class="fixed"><b class="h">Focused: suppliers</b>
+      <p><span class="seg p" data-l="Point">The supermarkets' buying power is likely to push many suppliers towards losses and exit.</span> <span class="seg t" data-l="Target">I need to show the price suppliers receive falls below their costs.</span> <span class="seg s" data-l="Step">The big supermarkets buy most of the suppliers' output, so suppliers have few alternative buyers.</span> <span class="seg s" data-l="Step">The supermarket buys where its marginal cost of buying equals the value to it, which is a lower quantity than in a competitive market.</span> <span class="seg s" data-l="Step">It then pays only the price on the supply curve at that quantity, which is below the competitive price.</span> <span class="seg s" data-l="Step">If that price falls below average cost, suppliers earn losses, and the extract suggests many are small firms with little cushion.</span> <span class="seg l" data-l="Link back">Some suppliers may therefore leave the market, so suppliers are likely to be worse off.</span></p>
+    </div>
+    <div class="fixed"><b class="h">Focused: consumers (new paragraph, new Point)</b>
+      <p><span class="seg p" data-l="Point">Consumers may gain in the short run.</span> <span class="seg t" data-l="Target">I need to show that lower costs could reach shoppers as lower prices.</span> <span class="seg s" data-l="Step">The supermarket pays suppliers less, so its costs per unit fall.</span> <span class="seg s" data-l="Step">If retail is competitive, rival supermarkets are likely to pass on some of the saving to win customers.</span> <span class="seg l" data-l="Link back">Shoppers could therefore pay lower prices, which could raise consumer surplus.</span></p>
+    </div>
+  </div></details>
+
+  <details class="eq"><summary>2. The pile-up <span class="note">Discuss the benefits of price discrimination to rail passengers (15)</span></summary><div class="body">
+    <div class="tangle"><b class="h">Tangled</b>Price discrimination lets the train company charge students less because their demand is more elastic than commuters so it makes more revenue and profit which it can reinvest in R&amp;D for dynamic efficiency which leads to better services.</div>
+    <p><b>What goes wrong:</b> five steps in one sentence. The examiner cannot see which step is analysis and which is assertion. The chain also leaves the passenger out for most of its length and only mentions services at the very end.</p>
+    <div class="fixed"><b class="h">Focused</b>
+      <p><span class="seg p" data-l="Point">Cheaper fares for young people may benefit some rail passengers.</span> <span class="seg t" data-l="Target">I need to show that these groups pay less and travel more.</span> <span class="seg s" data-l="Step">Young people have lower incomes, so their demand is likely to be more price elastic than commuters'.</span> <span class="seg s" data-l="Step">The train company can charge them a lower fare without losing much revenue per extra passenger.</span> <span class="seg s" data-l="Step">The fall in price raises their quantity demanded by a larger percentage, so more young people could afford to travel.</span> <span class="seg s" data-l="Step">Their consumer surplus rises, because they pay less than they were willing to pay.</span> <span class="seg l" data-l="Link back">Young rail passengers could therefore benefit from lower fares and greater access to trains.</span></p>
+      <p><span class="seg p" data-l="Point">Passengers could also gain from how the extra revenue is used.</span> <span class="seg s" data-l="Step">If the extra profit funds more services or better reliability, all passengers could benefit.</span> <span class="seg l" data-l="Link back">This is only likely if the company reinvests rather than distributing the profit, which is an evaluation point.</span></p>
+    </div>
+  </div></details>
+
+  <details class="eq"><summary>3. The drift <span class="note">Discuss whether the coffee shop market is contestable (15)</span></summary><div class="body">
+    <div class="tangle"><b class="h">Tangled</b>The market may not be contestable after Coca-Cola's takeover of Costa. It has economies of scale. Also contestable markets assume homogeneous goods but Greggs sells differentiated products, so new firms find it harder, and Coca-Cola could cut price below P₂ to drive out small firms, and wages are rising for baristas, which raises sunk costs, so demand may be more inelastic.</div>
+    <p><b>What goes wrong:</b> five different arguments (scale, product differentiation, price cutting, wages, elasticity) in a single paragraph, none developed. Each is one sentence, so none reaches a conclusion about contestability. Also, rising wages are a running cost, not a sunk cost.</p>
+    <div class="fixed"><b class="h">Focused: one argument, fully developed</b>
+      <p><span class="seg p" data-l="Point">Coca-Cola's ownership of Costa may make the market less contestable.</span> <span class="seg t" data-l="Target">I need to show that the threat of entry becomes weaker.</span> <span class="seg s" data-l="Step">A very large owner can buy beans and equipment in bulk, so its average cost per cup falls (purchasing economies of scale).</span> <span class="seg s" data-l="Step">A new entrant buys in smaller amounts, so its average cost is higher.</span> <span class="seg s" data-l="Step">The incumbent could set a price below the entrant's average cost and still cover its own.</span> <span class="seg s" data-l="Step">A new entrant would then expect losses, so it is less likely to enter.</span> <span class="seg l" data-l="Link back">The threat of entry is weaker, so the market is likely to be less contestable.</span></p>
+      <p><b>Evaluation is a separate paragraph that tests one link:</b> <span class="seg p" data-l="Point">However, this barrier may be weaker than it looks.</span> <span class="seg s" data-l="Step">The extract says consumers rank coffee quality above brand or convenience.</span> <span class="seg s" data-l="Step">A new shop with good coffee could win customers without matching Costa's price.</span> <span class="seg l" data-l="Link back">That keeps some threat of entry, so the market could remain partly contestable.</span></p>
+    </div>
+  </div></details>
+
+  <details class="eq"><summary>4. The evaluation that does not decide <span class="note">Evaluate whether a high market share harms consumers (25)</span></summary><div class="body">
+    <div class="tangle"><b class="h">Tangled</b>Overall it depends on the short run and the long run. In the short run consumers may gain from lower prices but in the long run there might be less choice, so it depends on lots of factors like competition and how profits are used.</div>
+    <p><b>What goes wrong:</b> it lists caveats and says "it depends" without saying what it depends on most, or which way it is likely to go. An examiner cannot credit a judgement that is not made.</p>
+    <div class="fixed"><b class="h">Focused: judgement</b>
+      <p><span class="seg p" data-l="Point">Overall, a high market share is more likely to help consumers than harm them only if rivals can still enter and challenge the leader.</span> <span class="seg s" data-l="Step">The most important factor is how strong the competition is, because that decides whether lower costs are passed on or kept as profit.</span> <span class="seg s" data-l="Step">The effect of economies of scale is less significant, because cost savings only help consumers if firms are pushed to share them.</span> <span class="seg l" data-l="Link back">Where rivals such as Samsung can compete, consumers are likely to gain; where they cannot, harm becomes more likely.</span></p>
+    </div>
+    <p><b>The pattern:</b> state your view, name the factor that matters most, say <i>why</i> it matters more than the others, and say when the answer would change.</p>
+  </div></details>
+</section>
+
+<!-- PRACTISE -->
+<section id="practise" role="tabpanel" hidden>
+  <h2>1. Put the chain in order</h2>
+  <p>These are the steps of an analysis paragraph. Drag them, or use the arrows, into the order the reasoning runs. Check when ready.</p>
+  <div class="card" id="ord1"></div>
+  <div class="card" id="ord2"></div>
+
+  <h2>2. Cut the detour</h2>
+  <p>This paragraph answers: <i>"Analyse how a monopsony supermarket affects its suppliers."</i> Sort each sentence into the right box. Detours are sentences from a different theory that do not belong in this chain.</p>
+  <div class="card" id="cl1"></div>
+
+  <h2>3. Spot the problem</h2>
+  <div class="card" id="qz1"></div>
+
+  <h2>4. Plan before you write</h2>
+  <p>Choose a question. Fill in the frame, then open the sketch plan to compare. Nothing here is saved, so print the page if you want to keep it.</p>
+  <div class="card frame">
+    <label for="fq">Question</label>
+    <select id="fq" style="font:inherit;padding:6px 8px;margin-bottom:10px;max-width:100%"></select>
+    <label for="f1">Point (one sentence)</label><textarea id="f1" placeholder="e.g. Monopolies are unlikely to be productively efficient."></textarea>
+    <label for="f2">Target (what must I show? who is affected?)</label><textarea id="f2"></textarea>
+    <label for="f3">Steps (write them as boxes joined by arrows)</label><textarea id="f3" placeholder="cause → effect → effect → effect"></textarea>
+    <label for="f4">Link back (use the words of the question)</label><textarea id="f4"></textarea>
+    <div class="row"><button class="b" id="fshow">Show a sketch plan</button><button class="b" onclick="window.print()">Print</button></div>
+    <div class="tip" id="fplan" style="display:none"></div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist" role="tabpanel" hidden>
+  <h2>Before you write (60 seconds)</h2>
+  <ul class="chk">
+    <li><label><input type="checkbox"> I have underlined the <b>command word</b> and the <b>stakeholder</b> in the question.</label></li>
+    <li><label><input type="checkbox"> I have read the <b>figures and axes</b> carefully before quoting any number.</label></li>
+    <li><label><input type="checkbox"> I know my <b>Point</b> for each paragraph, and each paragraph has just one.</label></li>
+    <li><label><input type="checkbox"> I have a margin plan of arrows for each chain.</label></li>
+  </ul>
+
+  <h2>While you write</h2>
+  <ul class="chk">
+    <li><label><input type="checkbox"> The <b>first sentence</b> of every paragraph answers the question.</label></li>
+    <li><label><input type="checkbox"> Each sentence has <b>one</b> cause and effect.</label></li>
+    <li><label><input type="checkbox"> I stay with <b>one model</b> and one diagram in each paragraph.</label></li>
+    <li><label><input type="checkbox"> My diagram is drawn <b>before</b> I refer to it, with every axis and curve labelled.</label></li>
+    <li><label><input type="checkbox"> I use a fact or figure from the extract in the chain, not only in the first sentence.</label></li>
+  </ul>
+
+  <h2>Last two minutes</h2>
+  <ul class="chk">
+    <li><label><input type="checkbox"> The <b>last sentence</b> of each paragraph matches the question's stakeholder and outcome.</label></li>
+    <li><label><input type="checkbox"> Evaluation <b>tests one link</b> in a chain, and my conclusion says which factor matters most and why.</label></li>
+    <li><label><input type="checkbox"> I have not mixed in a different theory half way through a paragraph.</label></li>
+    <li><label><input type="checkbox"> I have checked the wording in the table below.</label></li>
+  </ul>
+
+  <h2>Words that often slip</h2>
+  <table class="tb">
+    <tr><th>Instead of</th><th>Write</th><th>Why</th></tr>
+    <tr><td>oligopolistic (buyers)</td><td>monopsony or oligopsony power</td><td>Buying power has its own words. Oligopoly is about sellers.</td></tr>
+    <tr><td>supermarket profit</td><td>supernormal profit</td><td>Profit above the level needed to keep the firm in the market.</td></tr>
+    <tr><td>cost decrease</td><td>a fall in costs</td><td>Plain and precise.</td></tr>
+    <tr><td>legal monopoly (for 38% market share)</td><td>significant market power</td><td>A legal monopoly is one created by law. High market share is not the same thing.</td></tr>
+    <tr><td>diseconomies of scale means not a natural monopoly</td><td>diseconomies of scale push LRAC up at very large output</td><td>Say what it does to the curve. X-inefficiency is a different idea: weak incentive to control costs.</td></tr>
+    <tr><td>"it affects" / "it impacts"</td><td>"it raises" / "it reduces", with the reason</td><td>Give the direction.</td></tr>
+    <tr><td>about 38% (read from the wrong bar)</td><td>just over 30%, after checking the gridlines</td><td>Check the axis, then the bar, then write the number.</td></tr>
+  </table>
+
+  <h2>Linking words</h2>
+  <div class="grid3">
+    <div class="card"><h3>Building a chain</h3><p>so · which means · this causes · as a result · therefore · this leads to · because</p></div>
+    <div class="card"><h3>Testing a link</h3><p>however · this depends on · this is only likely if · unless · in the short run · this may not happen because</p></div>
+    <div class="card"><h3>Judging</h3><p>overall · the most significant factor is · this outweighs · on balance · the answer would change if</p></div>
+  </div>
+
+  <h2>Judgement frame</h2>
+  <div class="verdict">Overall, [your view] is likely [because / only if] [most important factor]. This matters more than [other factor] because [reason]. The answer would change if [condition].</div>
+</section>
+</div>
+
+<script>
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmtN = (n, d = 2) => (Math.round(n * 10 ** d) / 10 ** d).toString();
+
+/* ---------- tabs ---------- */
+function initTabs() {
+  const list = $(".tablist"), tabs = $$("[role=tab]", list), panels = tabs.map((t) => $("#" + t.dataset.p));
+  const show = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    if (focus) tabs[i].focus();
+    try { history.replaceState(null, "", "#" + tabs[i].dataset.p); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { show(i); window.scrollTo(0, 0); });
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show((i + 1) % tabs.length, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show((i + tabs.length - 1) % tabs.length, true); }
+    });
+  });
+  const start = tabs.findIndex((t) => "#" + t.dataset.p === location.hash);
+  show(start < 0 ? 0 : start);
+}
+
+/* ---------- svg string helpers ---------- */
+const at = (o) => Object.entries(o || {}).map(([k, v]) => ` ${k}="${v}"`).join("");
+const SV = {
+  line: (x1, y1, x2, y2, c = "ax", o) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"${at(o)}/>`,
+  text: (x, y, t, c = "lbl", o) => `<text x="${x}" y="${y}" class="${c}"${at(o)}>${t}</text>`,
+  circle: (x, y, r, c = "dot1", o) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"${at(o)}/>`,
+  rect: (x, y, w, h, c = "f1", o) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" class="${c}"${at(o)}/>`,
+  path: (d, c = "c1", o) => `<path d="${d}" class="${c}"${at(o)}/>`,
+  poly: (pts, c = "f1", o) => `<polygon points="${pts.map((p) => p.join(",")).join(" ")}" class="${c}"${at(o)}/>`,
+  arrowHead: (x, y, dir, c = "dot1") => { const s = 7; const p = { r: [[x, y], [x - s * 1.6, y - s], [x - s * 1.6, y + s]], l: [[x, y], [x + s * 1.6, y - s], [x + s * 1.6, y + s]], u: [[x, y], [x - s, y + s * 1.6], [x + s, y + s * 1.6]], d: [[x, y], [x - s, y - s * 1.6], [x + s, y - s * 1.6]] }[dir]; return `<polygon points="${p.map((q) => q.join(",")).join(" ")}" class="${c}"/>`; },
+};
+const ptsPath = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+
+/* ---------- animated stepper ---------- */
+function stepper(el, cfg) {
+  const W = cfg.w || 760, H = cfg.h || 400, steps = cfg.steps;
+  el.innerHTML = `<div class="stp"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cfg.label || "Animated diagram")}"></svg>
+    <div class="stp-cap" aria-live="polite"></div>
+    <div class="stp-ctl"><button class="b" data-a="back">◀ Back</button><button class="b pri" data-a="play">▶ Play</button><button class="b" data-a="next">Next ▶</button><button class="b" data-a="restart" aria-label="Restart">↻</button><span class="stp-dots"></span></div></div>`;
+  const svg = $("svg", el), cap = $(".stp-cap", el), dots = $(".stp-dots", el), playBtn = $("[data-a=play]", el);
+  let cur = 0, drawn = { ...cfg.base, ...steps[0].s }, raf = 0, timer = 0, playing = false;
+  steps.forEach((_, i) => { const d = document.createElement("button"); d.textContent = i + 1; d.setAttribute("aria-label", "Step " + (i + 1)); d.onclick = () => { stop(); go(i); }; dots.appendChild(d); });
+  const interp = (a, b, t) => { const o = {}; for (const k in b) o[k] = typeof b[k] === "number" && typeof a[k] === "number" ? a[k] + (b[k] - a[k]) * t : t > 0.5 ? b[k] : a[k] !== undefined ? a[k] : b[k]; return o; };
+  const paint = (s) => { drawn = s; svg.innerHTML = cfg.draw(s); };
+  function go(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    cap.innerHTML = steps[cur].cap;
+    $$("button", dots).forEach((d, k) => { d.classList.toggle("on", k === cur); d.classList.toggle("done", k < cur); });
+    const from = drawn, to = { ...cfg.base, ...steps[cur].s }, t0 = performance.now(), dur = reduced ? 0 : cfg.tween || 900;
+    cancelAnimationFrame(raf);
+    const tick = (now) => { const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; paint(interp(from, to, e)); if (t < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; clearTimeout(timer); playBtn.textContent = "▶ Play"; }
+  function advance() { if (!playing) return; if (cur >= steps.length - 1) return stop(); go(cur + 1); timer = setTimeout(advance, cfg.dwell || 4800); }
+  playBtn.onclick = () => { if (playing) return stop(); if (cur >= steps.length - 1) go(0); playing = true; playBtn.textContent = "❚❚ Pause"; timer = setTimeout(advance, cfg.dwell ? Math.min(cfg.dwell, 3000) : 2500); };
+  $("[data-a=back]", el).onclick = () => { stop(); go(cur - 1); };
+  $("[data-a=next]", el).onclick = () => { stop(); go(cur + 1); };
+  $("[data-a=restart]", el).onclick = () => { stop(); go(0); };
+  paint(drawn); go(0);
+}
+
+/* ---------- slider ---------- */
+function slider(el, o) {
+  const id = o.id;
+  el.innerHTML = `<div class="sl"><label for="${id}">${o.label}<output id="${id}o"></output></label><input type="range" id="${id}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${o.value}"></div>`;
+  const i = $("#" + id, el), out = $("#" + id + "o", el);
+  const upd = () => { out.textContent = (o.fmt || ((v) => v))(+i.value); o.onInput && o.onInput(+i.value); };
+  i.addEventListener("input", upd); upd();
+  return { get: () => +i.value, set: (v) => { i.value = v; upd(); } };
+}
+
+/* ---------- classify (also powers match) ---------- */
+function classify(el, o) {
+  const items = o.items.map((x, i) => ({ ...x, id: i })), cap = o.cap || 99;
+  el.classList.add("cls"); if (o.match) el.classList.add("match");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<div class="pool" data-b="pool" aria-label="Items to place"></div>
+    <div class="buckets">${o.buckets.map((b, i) => `<div class="bk" data-b="${i}"><h4>${b.label}</h4><div class="slot"></div></div>`).join("")}</div>
+    <div class="row"><button class="b pri" data-a="check">Check</button><button class="b" data-a="reset">Reset</button></div><div class="msg" aria-live="polite"></div>`;
+  const pool = $(".pool", el), msg = $(".msg", el);
+  let sel = null;
+  const chip = (it) => { const c = document.createElement("button"); c.className = "chip"; c.type = "button"; c.draggable = true; c.textContent = it.text; c.dataset.id = it.id;
+    c.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", it.id); sel = c; });
+    c.addEventListener("click", (e) => { e.stopPropagation(); if (sel === c) { c.classList.remove("sel"); sel = null; } else { sel && sel.classList.remove("sel"); sel = c; c.classList.add("sel"); } });
+    return c; };
+  const place = (c, zone) => {
+    const slot = zone === pool ? pool : $(".slot", zone);
+    if (zone !== pool && slot.children.length >= cap) { const old = slot.firstElementChild; pool.appendChild(old); }
+    slot.appendChild(c); c.classList.remove("sel", "ok", "no"); sel = null; msg.textContent = "";
+  };
+  const fill = () => { pool.innerHTML = ""; $$(".slot", el).forEach((s) => (s.innerHTML = "")); (o.noShuffle ? items : shuffle(items)).forEach((it) => pool.appendChild(chip(it))); msg.textContent = ""; };
+  [pool, ...$$(".bk", el)].forEach((z) => {
+    z.addEventListener("dragover", (e) => { e.preventDefault(); z.classList.add("over"); });
+    z.addEventListener("dragleave", () => z.classList.remove("over"));
+    z.addEventListener("drop", (e) => { e.preventDefault(); z.classList.remove("over"); const c = $(`[data-id="${e.dataTransfer.getData("text/plain")}"]`, el); c && place(c, z); });
+    z.addEventListener("click", () => { if (sel) place(sel, z); });
+  });
+  $("[data-a=check]", el).onclick = () => {
+    let ok = 0;
+    $$(".bk", el).forEach((b) => $$(".chip", b).forEach((c) => { const good = items[+c.dataset.id].b === +b.dataset.b; c.classList.toggle("ok", good); c.classList.toggle("no", !good); if (good) ok++; }));
+    const left = $$(".chip", pool).length;
+    msg.textContent = left ? `${left} still to place. ${ok} correct so far.` : ok === items.length ? "All correct. " + (o.done || "") : `${ok} of ${items.length} correct. Red ones are in the wrong place; move them and check again.`;
+  };
+  $("[data-a=reset]", el).onclick = fill;
+  fill();
+}
+function match(el, o) {
+  classify(el, { match: true, cap: 1, prompt: o.prompt, buckets: o.pairs.map((p) => ({ label: p[0] })), items: o.pairs.map((p, i) => ({ text: p[1], b: i })), done: o.done });
+}
+
+/* ---------- ordering ---------- */
+function order(el, o) {
+  el.classList.add("ord");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<ol></ol><div class="row"><button class="b pri" data-a="check">Check order</button><button class="b" data-a="reset">Shuffle again</button></div><div class="msg" aria-live="polite"></div>`;
+  const ol = $("ol", el), msg = $(".msg", el);
+  let dragEl = null;
+  const make = (t, id) => { const li = document.createElement("li"); li.draggable = true; li.dataset.id = id; li.innerHTML = `<span>${t}</span><button class="b" type="button" aria-label="Move up">↑</button><button class="b" type="button" aria-label="Move down">↓</button>`;
+    li.addEventListener("dragstart", () => { dragEl = li; li.classList.add("drag"); });
+    li.addEventListener("dragend", () => { li.classList.remove("drag"); dragEl = null; });
+    li.addEventListener("dragover", (e) => { e.preventDefault(); if (!dragEl || dragEl === li) return; const r = li.getBoundingClientRect(); ol.insertBefore(dragEl, e.clientY < r.top + r.height / 2 ? li : li.nextSibling); });
+    $$("button", li)[0].onclick = () => { li.previousElementSibling && ol.insertBefore(li, li.previousElementSibling); };
+    $$("button", li)[1].onclick = () => { li.nextElementSibling && ol.insertBefore(li.nextElementSibling, li); };
+    return li; };
+  const fill = () => { ol.innerHTML = ""; let s; do { s = shuffle(o.items.map((t, i) => [t, i])); } while (o.items.length > 1 && s.every((x, i) => x[1] === i)); s.forEach(([t, i]) => ol.appendChild(make(t, i))); msg.textContent = ""; };
+  $("[data-a=check]", el).onclick = () => { let ok = 0; $$("li", ol).forEach((li, i) => { const g = +li.dataset.id === i; li.classList.toggle("ok", g); li.classList.toggle("no", !g); if (g) ok++; }); msg.textContent = ok === o.items.length ? "Correct order. " + (o.done || "") : `${ok} of ${o.items.length} in the right place.`; };
+  $("[data-a=reset]", el).onclick = fill; fill();
+}
+
+/* ---------- multiple choice ---------- */
+function quiz(el, o) {
+  el.classList.add("qz");
+  let score = 0, answered = 0;
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p class="qt">${i + 1}. ${q.q}</p>${q.opts.map((t, k) => `<button class="opt" data-k="${k}">${String.fromCharCode(65 + k)}. ${t}</button>`).join("")}<div class="why"><b>${"Answer: " + String.fromCharCode(65 + q.a)}.</b> ${q.why}</div></div>`).join("") + `<div class="score" aria-live="polite"></div><button class="b" data-a="again">Try again</button>`;
+  const sc = $(".score", el);
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i];
+    $$(".opt", box).forEach((b) => b.addEventListener("click", () => { if (box.classList.contains("done")) return; box.classList.add("done"); answered++; const k = +b.dataset.k; if (k === q.a) score++; b.classList.add(k === q.a ? "ok" : "no"); $$(".opt", box)[q.a].classList.add("ok"); sc.textContent = `Score: ${score} / ${answered} answered (of ${o.qs.length})`; })); });
+  $("[data-a=again]", el).onclick = () => { score = answered = 0; sc.textContent = ""; $$(".q", el).forEach((b) => { b.classList.remove("done"); $$(".opt", b).forEach((x) => x.classList.remove("ok", "no")); }); };
+}
+
+/* ---------- calculations ---------- */
+function calc(el, o) {
+  el.classList.add("calc");
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p>${i + 1}. ${q.q}</p>
+    <div class="row"><input type="text" inputmode="decimal" aria-label="Answer ${i + 1}" placeholder="${q.ph || "answer"}">${q.unit ? `<span>${q.unit}</span>` : ""}<button class="b pri" data-a="c">Check</button><button class="b" data-a="h">Hint</button><button class="b" data-a="s">Show working</button><span class="fb" aria-live="polite"></span></div>
+    <div class="sol" data-s="h">${q.hint || "Write the formula first, then substitute."}</div><div class="sol" data-s="s">${q.sol}</div></div>`).join("");
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i], inp = $("input", box), fb = $(".fb", box);
+    const check = () => { const v = parseFloat(inp.value.replace(/[,$%\s−]/g, (m) => (m === "−" ? "-" : ""))); const good = !isNaN(v) && Math.abs(v - q.a) <= (q.tol ?? 0.01); fb.textContent = good ? "✓ Correct" : "✗ Not quite"; fb.className = "fb " + (good ? "ok" : "no"); };
+    $("[data-a=c]", box).onclick = check; inp.addEventListener("keydown", (e) => e.key === "Enter" && check());
+    $("[data-a=h]", box).onclick = () => $("[data-s=h]", box).classList.toggle("show");
+    $("[data-a=s]", box).onclick = () => $("[data-s=s]", box).classList.toggle("show"); });
+}
+
+/* ---------- flashcards ---------- */
+function cards(el, o) {
+  let deck = o.cards.map((c) => c), i = 0, back = false, known = new Set();
+  el.classList.add("fc");
+  el.innerHTML = `<div class="face" tabindex="0" role="button" aria-label="Flip card"></div><div class="row" style="margin-top:10px"><button class="b" data-a="p">◀</button><button class="b" data-a="f">Flip</button><button class="b" data-a="n">▶</button><button class="b" data-a="s">Shuffle</button><button class="b pri" data-a="k">I know this</button><span class="note" data-c></span></div>`;
+  const face = $(".face", el), cnt = $("[data-c]", el);
+  const paint = () => { const c = deck[i]; face.className = "face" + (back ? " back" : ""); face.innerHTML = `<div><small>${back ? "Definition" : "Term"}</small>${back ? c[1] : "<b>" + c[0] + "</b>"}</div>`; cnt.textContent = `${i + 1} / ${deck.length} · known ${known.size}`; };
+  const flip = () => { back = !back; paint(); };
+  face.onclick = flip; face.onkeydown = (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), flip());
+  $("[data-a=f]", el).onclick = flip;
+  $("[data-a=n]", el).onclick = () => { i = (i + 1) % deck.length; back = false; paint(); };
+  $("[data-a=p]", el).onclick = () => { i = (i + deck.length - 1) % deck.length; back = false; paint(); };
+  $("[data-a=s]", el).onclick = () => { deck = shuffle(deck); i = 0; back = false; paint(); };
+  $("[data-a=k]", el).onclick = () => { known.add(deck[i][0]); i = (i + 1) % deck.length; back = false; paint(); };
+  paint();
+}
+
+window.Lib = { initTabs, SV, ptsPath, stepper, slider, classify, match, order, quiz, calc, cards, fmtN, esc };
+
+/* Generic axes-and-curves helper for micro diagrams. Plot({xmax,ymax,xl,yl}) returns mapping and drawing functions that build SVG strings. */
+function Plot(o) {
+  const W = o.W || 760, H = o.H || 400, l = o.l || 66, r = o.r || 36, t = o.t || 26, b = o.b || 50;
+  const X = (x) => l + (x / o.xmax) * (W - l - r), Y = (y) => H - b - (y / o.ymax) * (H - t - b);
+  const P = { W, H, X, Y };
+  P.axes = () => SV.line(X(0), Y(o.ymax), X(0), Y(0)) + SV.line(X(0), Y(0), X(o.xmax), Y(0))
+    + SV.text(X(0) + 8, t - 6, o.yl || "Price / costs (£)", "sm") + SV.text(X(o.xmax), Y(0) + 34, o.xl || "Quantity", "sm", { "text-anchor": "end" });
+  P.curve = (f, cls = "c1", x0 = 0, x1 = o.xmax, extra) => {
+    const pts = [];
+    for (let i = 0; i <= 80; i++) { const x = x0 + (x1 - x0) * i / 80, y = f(x); if (isFinite(y) && y >= -0.001 && y <= o.ymax) pts.push([X(x), Y(y)]); }
+    return pts.length > 1 ? SV.path(ptsPath(pts), cls, extra) : "";
+  };
+  P.seg = (xa, ya, xb, yb, cls = "c1", extra) => SV.line(X(xa), Y(ya), X(xb), Y(yb), cls, extra);
+  P.label = (x, y, txt, cls = "lbl bd t1", anchor = "start") => SV.text(X(x) + 4, Y(y) + 4, txt, cls, { "text-anchor": anchor });
+  P.guide = (x, y, extra) => SV.line(X(0), Y(y), X(x), Y(y), "gr", extra) + SV.line(X(x), Y(y), X(x), Y(0), "gr", extra);
+  P.dot = (x, y, cls = "dot1", r = 6, extra) => SV.circle(X(x), Y(y), r, cls, extra);
+  P.tx = (x, txt, cls = "sm") => SV.text(X(x), Y(0) + 18, txt, cls, { "text-anchor": "middle" });
+  P.ty = (y, txt, cls = "sm") => SV.text(X(0) - 8, Y(y) + 4, txt, cls, { "text-anchor": "end" });
+  P.rect = (xa, ya, xb, yb, cls = "f1", extra) => SV.rect(X(xa), Y(yb), X(xb) - X(xa), Y(ya) - Y(yb), cls, extra);
+  return P;
+}
+
+const op = (v) => ({ style: "opacity:" + v });
+/* Monopoly: AR = 24 - 0.1Q, MR = 24 - 0.2Q, MC = 4 + 0.05Q, AC = 4 + 0.025Q + 560/Q. MC = MR at Q = 80, P = 16, MC = 8, AC = 13. */
+const PM = Plot({ xmax: 250, ymax: 26, xl: "Quantity", yl: "Price / costs (£)" });
+const ARf = (q) => 24 - 0.1 * q, MRf = (q) => 24 - 0.2 * q, MCf = (q) => 4 + 0.05 * q, ACf = (q) => 4 + 0.025 * q + 560 / q;
+const QM = 80, PMn = ARf(QM), ACM = ACf(QM), MCM = MCf(QM), QMIN = Math.sqrt(560 / 0.025);
+function monoDraw(s) {
+  let o = PM.axes();
+  o += PM.curve(ARf, "c1", 0, 240, op(s.ar)) + SV.text(PM.X(238), PM.Y(ARf(238)) - 8, "AR = D", "lbl bd t1", { "text-anchor": "end", style: "opacity:" + s.ar });
+  o += PM.curve(MRf, "c2", 0, 120, op(s.mr)) + SV.text(PM.X(118), PM.Y(MRf(118)) + 18, "MR", "lbl bd t2", { "text-anchor": "end", style: "opacity:" + s.mr });
+  o += PM.curve(MCf, "c4", 0, 248, op(s.mc)) + SV.text(PM.X(248), PM.Y(MCf(248)) - 8, "MC", "lbl bd t4", { "text-anchor": "end", style: "opacity:" + s.mc });
+  o += PM.curve(ACf, "c3", 40, 248, op(s.ac)) + SV.text(PM.X(248), PM.Y(ACf(248)) + 18, "AC", "lbl bd t3", { "text-anchor": "end", style: "opacity:" + s.ac });
+  o += PM.rect(0, ACM, QM, PMn, "f3", { style: "opacity:" + 0.35 * s.prof }) + SV.text(PM.X(3), PM.Y(PMn) + 15, "Supernormal", "sm bd t3", { style: "opacity:" + s.prof + ";font-size:11px" }) + SV.text(PM.X(3), PM.Y(PMn) + 28, "profit", "sm bd t3", { style: "opacity:" + s.prof + ";font-size:11px" });
+  o += `<g style="opacity:${s.qd}">` + PM.seg(QM, 0, QM, PMn, "gr") + PM.dot(QM, MCM, "dot4", 5) + PM.tx(QM, "Q₁") + SV.text(PM.X(QM), PM.Y(0) + 34, "(MC = MR)", "sm bd t4", { "text-anchor": "middle" }) + "</g>";
+  o += `<g style="opacity:${s.pr}">` + PM.seg(0, PMn, QM, PMn, "gr") + PM.dot(QM, PMn, "dot1", 6) + PM.ty(PMn, "P₁") + "</g>";
+  o += `<g style="opacity:${s.acq}">` + PM.seg(0, ACM, QM, ACM, "gr") + PM.dot(QM, ACM, "dot3", 5) + PM.ty(ACM, "AC₁") + "</g>";
+  o += `<g style="opacity:${s.mcq}">` + PM.seg(0, MCM, QM, MCM, "gr") + PM.ty(MCM, "MC₁") + SV.text(PM.X(QM) + 8, PM.Y(10.4), "P > MC", "sm bd t2") + "</g>";
+  o += `<g style="opacity:${s.prod}">` + PM.seg(QMIN, 0, QMIN, ACf(QMIN), "gr") + PM.dot(QMIN, ACf(QMIN), "dot3", 5) + PM.tx(QMIN, "Q at min AC") + "</g>";
+  return o;
+}
+const MB = { ar: 0, mr: 0, mc: 0, ac: 0, qd: 0, pr: 0, acq: 0, mcq: 0, prof: 0, prod: 0 };
+const wr = (t) => `<div style="margin-top:6px;opacity:.85;font-size:.9rem"><b>Write:</b> “${t}”</div>`;
+Lib.stepper($("#stMono"), { w: 760, h: 400, label: "Building the monopoly efficiency chain", base: MB, tween: 700, draw: monoDraw, steps: [
+  { cap: "<b>Point and Target.</b> Decide these before you draw anything. Point: monopolies are unlikely to be allocatively efficient. Target: show that price is above marginal cost." + wr("Monopolies are unlikely to be allocatively efficient. To show this, I need to show that price is above marginal cost."), s: {} },
+  { cap: "<b>Step 1.</b> High barriers to entry mean the firm is the only seller, so it faces the whole market demand curve (AR). It must cut price to sell more, so MR is below AR." + wr("High barriers to entry mean the monopoly faces the whole market demand curve."), s: { ar: 1, mr: 1 } },
+  { cap: "<b>Step 2.</b> The firm aims for profit maximisation, so it produces where MC = MR: output Q₁." + wr("It aims for profit maximisation, so it produces where MC = MR, at Q₁."), s: { ar: 1, mr: 1, mc: 1, qd: 1 } },
+  { cap: "<b>Step 3.</b> Price comes from the AR curve, not from MR. Reading up from Q₁ to AR gives P₁." + wr("It reads its price off the AR curve at Q₁, giving P₁."), s: { ar: 1, mr: 1, mc: 1, qd: 1, pr: 1 } },
+  { cap: "<b>Step 4.</b> Add AC. At Q₁, P₁ is above AC₁, so the firm earns supernormal profit (the shaded area)." + wr("P₁ is above AC₁, so the firm may earn supernormal profit."), s: { ar: 1, mr: 1, mc: 1, ac: 1, qd: 1, pr: 1, acq: 1, prof: 1 } },
+  { cap: "<b>Link back.</b> Allocative efficiency needs P = MC. At Q₁, price is well above MC₁, so it is not achieved. Notice the paragraph has stayed on one diagram and ended on the target." + wr("Because P₁ is above MC₁, allocative efficiency is unlikely to be achieved."), s: { ar: 1, mr: 1, mc: 1, ac: 1, qd: 1, pr: 1, acq: 1, prof: 1, mcq: 1 } },
+  { cap: "<b>New paragraph, new Point.</b> Productive efficiency is a different idea (lowest AC), so it gets its own paragraph and its own chain. Q₁ is to the left of the lowest point on AC, so cost per unit is not minimised." + wr("Monopolies are also unlikely to be productively efficient: output Q₁ is below the level where AC is lowest."), s: { ar: 0.35, mr: 0.35, mc: 1, ac: 1, qd: 1, pr: 0.35, acq: 0.35, prof: 0, mcq: 0, prod: 1 } },
+] });
+
+Lib.order($("#ord1"), { prompt: "<b>Question:</b> Analyse how a monopsony supermarket might affect its suppliers (6).", items: [
+  "The supermarket buys most of the suppliers' output, so suppliers have few alternative buyers.",
+  "It can pay a price below the competitive price.",
+  "If that price falls below average cost, suppliers earn losses.",
+  "Some suppliers leave the market.",
+  "Suppliers are therefore likely to be worse off.",
+], done: "Each step causes the next, and the last uses the words of the question." });
+Lib.order($("#ord2"), { prompt: "<b>Question:</b> Analyse how economies of scale might affect a firm's competitiveness (6).", items: [
+  "The firm expands output and buys materials in bulk.",
+  "It receives a discount from suppliers.",
+  "Cost per unit falls.",
+  "It can cut price and keep profit per unit.",
+  "It becomes more price competitive.",
+], done: "Each step causes the next." });
+
+Lib.classify($("#cl1"), { prompt: "Sort each sentence.", buckets: [{ label: "Point" }, { label: "Step in the chain" }, { label: "Detour (cut it)" }, { label: "Link back" }], items: [
+  { text: "Supermarkets' buying power is likely to push some suppliers out of the market.", b: 0 },
+  { text: "Suppliers have few other buyers, so supermarkets can pay below the competitive price.", b: 1 },
+  { text: "If the price falls below average cost, suppliers make losses.", b: 1 },
+  { text: "Perfect competition is allocatively efficient where P = MC.", b: 2 },
+  { text: "Many suppliers are small, so they find it hard to absorb losses.", b: 1 },
+  { text: "Consumers may also gain from lower shelf prices and more product variety.", b: 2 },
+  { text: "Some suppliers are therefore likely to leave, so suppliers are likely to be worse off.", b: 3 },
+], done: "The consumer point is good, but it is a different paragraph with its own Point." });
+
+Lib.quiz($("#qz1"), { qs: [
+  { q: "\"The firm sets MC = MR, so prices are high.\" What is missing?", opts: ["A definition", "The step reading price off the AR curve at that output", "An evaluation point", "A longer sentence"], a: 1, why: "MC = MR sets quantity. Price comes from AR at that quantity. The jump leaves out how the price is set." },
+  { q: "The question asks about the effect on <b>consumers</b>. Which final sentence is best?", opts: ["The firm's profit rises.", "Costs fall for the supermarket.", "Shoppers could therefore pay lower prices.", "Suppliers may leave the market."], a: 2, why: "The last link has to name the stakeholder in the question." },
+  { q: "A paragraph on monopsony suddenly says \"this achieves allocative efficiency where P = MC\". This is:", opts: ["A good extra point", "A detour into a different model", "Evaluation", "A link back"], a: 1, why: "The monopsony diagram has MCI and the supply curve. P = MC belongs to a different diagram, so it breaks the chain." },
+  { q: "Which sentence is clearest?", opts: ["The firm gets a discount which lowers costs which means it can lower prices which makes it more competitive.", "The firm gets a bulk discount, so its cost per unit falls. It can then cut price and still earn the same profit per unit.", "Costs, prices and competitiveness are all affected.", "Economies of scale matter a lot for competition."], a: 1, why: "One cause and effect per sentence, and every step is stated." },
+  { q: "Which evaluation sentence is strongest?", opts: ["It depends on the short run and the long run.", "There are many factors to consider.", "This is only likely if rivals can enter, because otherwise the firm could keep the savings as profit.", "However, other things might happen."], a: 2, why: "It tests one link, names the condition, and says why it matters." },
+] });
+
+/* Planning frame */
+const PLANS = [
+  { q: "Discuss whether monopolies are always inefficient (12)", p: "Point: Monopolies are unlikely to be allocatively efficient. Target: price above MC. Steps: barriers → whole market demand → MC = MR → price read off AR → P above MC → allocative inefficiency. Link back: so a monopoly is likely to be inefficient on this measure. Then: new paragraph on productive efficiency. Evaluation: a monopoly may use economies of scale to lower AC, and may invest profit in R&D." },
+  { q: "Discuss the impact of a dominant buyer on suppliers (12)", p: "Point: Suppliers are likely to be worse off. Target: price below their costs. Steps: few other buyers → buyer pays on supply curve at MCI = MRP → price below competitive → below AC → losses → exit. Link back: suppliers worse off, and fewer of them. Evaluation: suppliers may switch buyers, and regulation may limit the power." },
+  { q: "Discuss whether a market with two large firms is contestable (15)", p: "Point: The market may be contestable if sunk costs are low. Target: threat of entry disciplines the incumbents. Steps: low sunk costs → entrant can leave at little loss → hit-and-run entry possible → incumbents keep price near AC → no supernormal profit to attract entry. Link back: competitive outcome with few firms. Evaluation: strategic barriers, scarce resources and brand loyalty may weaken the threat." },
+];
+const fq = $("#fq"), fplan = $("#fplan");
+PLANS.forEach((p, i) => fq.add(new Option(p.q, i)));
+fq.onchange = () => { fplan.style.display = "none"; };
+$("#fshow").onclick = () => { fplan.innerHTML = "<b class=\"h\">Sketch plan</b>" + PLANS[+fq.value].p; fplan.style.display = "block"; };
+
+Lib.initTabs();
+</script>
+</body></html>
