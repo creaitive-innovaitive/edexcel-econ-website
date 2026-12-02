@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en"><head><script>try{var t=localStorage.getItem("site.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script>document.documentElement.classList.add("gated")</script><style>html.gated{visibility:hidden!important}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marked Essays and Improvements</title>
+<style>:root{
+  --bg:#f5f3ee; --surface:#fff; --ink:#17212b; --muted:#566573; --line:#d9d4c7; --soft:#eef2f5;
+  --accent:#2b5d7c; --accent-ink:#fff; --accent-soft:#e0ecf3;
+  --good:#1d7a4c; --good-soft:#dff2e7; --bad:#b3372f; --bad-soft:#f9e2df; --warn:#a85d00; --warn-soft:#fbead2;
+  --k:#1f5fa8; --a:#1d7a4c; --n:#7a3fa0; --e:#b25a00;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 90px}
+h1,h2,h3{font-family:var(--serif);line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:-.015em}
+h2{font-size:1.45rem;margin:26px 0 10px}
+h3{font-size:1.12rem;margin:18px 0 6px}
+p{margin:0 0 .8em}
+.eyebrow{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:68ch;margin-top:8px}
+header.top{padding:6px 0 14px}
+.tablist{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;padding-top:8px}
+.tablist button{font:600 .9rem var(--sans);padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tablist button:hover{color:var(--ink)}
+.tablist button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tablist button:focus-visible,.b:focus-visible,summary:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[role=tabpanel][hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.card.big{background:var(--accent-soft);border-color:var(--accent)}
+.card h3:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid2>.card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+.grid3>.card{margin:0}
+.formula{font:600 1.05rem var(--mono);background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;overflow-x:auto}
+.kw{font-weight:700;color:var(--accent)}
+table.t{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+table.t th,table.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.tw{overflow-x:auto}
+.b{font:700 .9rem var(--sans);padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.b:hover{background:var(--soft)}
+.b.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.b:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:.88rem;color:var(--muted)}
+.pill{display:inline-block;font:700 .72rem var(--sans);padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);vertical-align:middle}
+.tip{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.tip b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.warn{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+/* stepper */
+.stp{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0 14px}
+.stp svg{display:block;width:100%;height:auto;background:var(--surface)}
+.stp-cap{padding:12px 16px;background:var(--ink);color:var(--bg);font-size:1.02rem;min-height:3.6em}
+.stp-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px}
+.stp-dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.stp-dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font:700 .72rem var(--sans);cursor:pointer;padding:0}
+.stp-dots button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stp-dots button.done{border-color:var(--accent);color:var(--accent)}
+/* svg theme classes */
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .ax{stroke:var(--ink);stroke-width:2;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;fill:none}
+svg .lbl{font-size:13px}
+svg .sm{font-size:11.5px;fill:var(--muted)}
+svg .bd{font-weight:700}
+svg .c1{stroke:var(--accent);stroke-width:3.5;fill:none}
+svg .c2{stroke:var(--bad);stroke-width:3.5;fill:none}
+svg .c3{stroke:var(--good);stroke-width:3.5;fill:none}
+svg .c4{stroke:var(--warn);stroke-width:3.5;fill:none}
+svg .f1{fill:var(--accent);opacity:.18} svg .f2{fill:var(--bad);opacity:.18} svg .f3{fill:var(--good);opacity:.2} svg .f4{fill:var(--warn);opacity:.22}
+svg .dash{stroke-dasharray:6 5}
+svg .t1{fill:var(--accent)} svg .t2{fill:var(--bad)} svg .t3{fill:var(--good)} svg .t4{fill:var(--warn)}
+svg .dot1{fill:var(--accent)} svg .dot2{fill:var(--bad)} svg .dot3{fill:var(--good)} svg .dot4{fill:var(--warn)}
+/* sliders */
+.sl{margin:10px 0}
+.sl label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem}
+.sl output{font:600 .9rem var(--mono);color:var(--accent)}
+.sl input{width:100%;accent-color:var(--accent);margin:6px 0}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.readout div{border-top:3px solid var(--accent);background:var(--surface);padding:8px 10px;border-radius:0 0 8px 8px;border:1px solid var(--line);border-top:3px solid var(--accent)}
+.readout small{display:block;font:700 .66rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.readout strong{font:700 1.25rem var(--mono);font-variant-numeric:tabular-nums}
+.verdict{padding:10px 14px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent);font-weight:600;margin:8px 0}
+/* classify / match */
+.cls .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:10px;min-height:54px;background:var(--soft)}
+.cls .buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.cls .bk{border:2px solid var(--line);border-radius:10px;padding:8px;min-height:84px;background:var(--surface)}
+.cls .bk h4{margin:0 0 6px;font:700 .82rem var(--sans);color:var(--accent)}
+.cls .bk .slot{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.cls .bk.over,.cls .pool.over{border-color:var(--accent);background:var(--accent-soft)}
+.chip{font:600 .88rem var(--sans);padding:6px 11px;border-radius:8px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);cursor:grab;user-select:none;text-align:left}
+.chip.sel{background:var(--accent);color:var(--accent-ink)}
+.chip.ok{border-color:var(--good);background:var(--good-soft)}
+.chip.no{border-color:var(--bad);background:var(--bad-soft)}
+.cls .msg,.ord .msg,.calc .msg{font-weight:700;margin:8px 0}
+.match .bk h4{font-size:.9rem;color:var(--ink)}
+/* order */
+.ord ol{list-style:none;margin:10px 0;padding:0;counter-reset:o}
+.ord li{counter-increment:o;display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);cursor:grab}
+.ord li::before{content:counter(o);font:700 .8rem var(--mono);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.ord li.ok{border-color:var(--good);background:var(--good-soft)} .ord li.no{border-color:var(--bad);background:var(--bad-soft)}
+.ord li.drag{opacity:.4}
+.ord li span{flex:1}
+.ord li button{padding:2px 8px}
+/* quiz */
+.qz .q{margin:0 0 16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.qz .q p.qt{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;font:500 .95rem var(--sans);padding:9px 12px;margin:5px 0;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)} .opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.why{display:none;margin-top:8px;font-size:.92rem;padding:8px 12px;background:var(--soft);border-radius:8px}
+.q.done .why{display:block}
+.score{font:700 1.05rem var(--sans);margin:10px 0}
+/* calc */
+.calc .q{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:12px}
+.calc input[type=number],.calc input[type=text]{width:130px;padding:7px 10px;font:600 1rem var(--mono);border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc .sol{display:none;margin-top:8px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:.93rem}
+.calc .sol.show{display:block}
+.calc .fb{font-weight:700;margin-left:8px}
+.calc .fb.ok{color:var(--good)} .calc .fb.no{color:var(--bad)}
+/* cards */
+.fc{perspective:900px;max-width:520px}
+.fc .face{min-height:170px;display:grid;place-items:center;text-align:center;padding:20px;border-radius:14px;border:2px solid var(--accent);background:var(--surface);cursor:pointer;font-size:1.1rem}
+.fc .face.back{background:var(--accent-soft)}
+.fc .face small{display:block;font:700 .66rem var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+/* exam Qs */
+details.eq{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.eq>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.eq>summary::-webkit-details-marker{display:none}
+details.eq>summary::before{content:"▸";color:var(--accent)}
+details.eq[open]>summary::before{content:"▾"}
+details.eq .body{padding:4px 18px 16px}
+.mark{font:700 .72rem var(--mono);background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:99px}
+.cmd{font:700 .72rem var(--sans);background:var(--warn-soft);color:var(--warn);padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.ans{border-left:4px solid var(--accent);padding:6px 14px;margin:10px 0;background:var(--soft);border-radius:0 8px 8px 0}
+.mk{border-bottom:2px solid currentColor;padding-bottom:1px}
+.mk[data-t]::after{content:" [" attr(data-t) "]";font:700 .64rem var(--sans);vertical-align:super;opacity:.85}
+.mk.k{color:var(--k)} .mk.a{color:var(--a)} .mk.n{color:var(--n)} .mk.e{color:var(--e)}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;margin:6px 0}
+.key span{display:inline-flex;gap:5px;align-items:center}
+.key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.key .k i{background:var(--k)} .key .a i{background:var(--a)} .key .n i{background:var(--n)} .key .e i{background:var(--e)}
+.rw{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 16px;margin-bottom:12px}
+.rw h3{margin:0 0 4px}
+.rw .use{margin-top:8px;padding:8px 12px;background:var(--accent-soft);border-radius:8px;font-size:.93rem}
+.rw .use b{color:var(--accent)}
+ul.tips{list-style:none;padding:0;margin:0}
+ul.tips li{padding:10px 14px;margin-bottom:8px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;background:var(--surface)}
+ul.tips li b{color:var(--warn)}
+@media (max-width:640px){.tablist{position:static}}
+@media print{.tablist{display:none}[role=tabpanel][hidden]{display:block}.stp-ctl{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.stp{scroll-margin-top:70px}
+</style></head>
+<body><style id=site-crumbs>.lesson-crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 16px;font:500 13px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f1eee7;color:#5a6772;border-bottom:1px solid rgba(0,0,0,.08)}.lesson-crumbs a{color:#2b5d7c;text-decoration:none}.lesson-crumbs a:hover{text-decoration:underline}.lesson-crumbs i{font-style:normal;opacity:.5}.lesson-crumbs span{color:#2b3640;font-weight:600}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lesson-crumbs{background:#1a2128;color:#9aa8b2;border-color:rgba(255,255,255,.1)}:root:not([data-theme=light]) .lesson-crumbs a{color:#7fb6d6}:root:not([data-theme=light]) .lesson-crumbs span{color:#e6edf2}}:root[data-theme=dark] .lesson-crumbs{background:#1a2128;color:#9aa8b2;border-color:rgba(255,255,255,.1)}:root[data-theme=dark] .lesson-crumbs a{color:#7fb6d6}:root[data-theme=dark] .lesson-crumbs span{color:#e6edf2}@media print{.lesson-crumbs{display:none}}</style><nav class="lesson-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><i>/</i><a href="../../a-econ/">A-Level Economics</a><i>/</i><a href="../../a-econ/exam-prep/">Section 5: Exam preparation</a><i>/</i><a href="../../a-econ/exam-prep/writing-skills/">Writing clear answers</a><i>/</i><span>Marked Essays and Improvements</span></nav>
+<style>
+.qbox{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0 16px}
+.qbox .qt{font-weight:600;margin:4px 0}
+.mkgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.mkgrid{grid-template-columns:1fr}}
+.stu{border:1px dashed var(--line);background:var(--surface);padding:12px 16px;border-radius:8px}
+.stu b.h,.mkpanel b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.stu p{margin:0 0 .8em}
+.mkpanel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+@media(min-width:861px){.mkpanel{position:sticky;top:12px}}
+.mkpanel .score{font:700 1.6rem var(--serif);margin:0}
+.mkpanel h4{margin:14px 0 4px;font-size:.95rem}
+.mkpanel ul,.mkpanel ol{margin:0;padding-left:20px;font-size:.92rem}
+.mkpanel li{margin-bottom:5px}
+.mkpanel .tg{font:700 .7rem var(--sans);padding:1px 6px;border-radius:99px;color:#fff;margin-right:4px}
+.tg.K{background:var(--k)} .tg.A{background:var(--a)} .tg.N{background:var(--n)} .tg.E{background:var(--e)}
+mark.hl{padding:1px 3px;border-radius:3px;color:inherit;background:var(--bad-soft);border-bottom:2px solid var(--bad)}
+mark.hl[data-n]::after{content:attr(data-n);font:700 .64rem var(--sans);vertical-align:super;margin-left:2px;color:var(--bad)}
+.stu .mk{border-bottom-width:2px}
+.stu del{opacity:.6}
+.diagbox{border:1px dashed var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.95rem}
+table.tb{border-collapse:collapse;margin:10px 0;font-size:.95rem;width:100%}
+table.tb th,table.tb td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}
+table.tb th{background:var(--soft)}
+.legend2{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin:8px 0}
+.legend2 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend2 .miss i{background:var(--bad-soft);border-bottom:2px solid var(--bad)}
+.ans p{margin:0 0 .8em}
+</style>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Edexcel A-Level Economics A · 9EC0 · Exam preparation</div>
+  <h1>Marked Essays and Improvements</h1>
+  <p class="lead">Six real answers, typed up as written. For each one: the question, the answer with the marks it earned and missed highlighted beside a marking panel, then an improved version and an explanation of why each change earns more.</p>
+  <div class="key"><span class="k"><i></i>Knowledge (K)</span><span class="a"><i></i>Application (A)</span><span class="n"><i></i>Analysis (N)</span><span class="e"><i></i>Evaluation (E)</span></div>
+  <div class="legend2"><span class="miss"><i></i>Mark missed (the number matches the marking panel)</span></div>
+  <p class="note">Marks are estimates against the Edexcel level descriptors (knowledge, application and analysis, then evaluation) and are not official. The wording of the questions is paraphrased where a longer extract was used.</p>
+</header>
+
+<nav class="tablist" role="tablist" aria-label="Essays">
+  <button role="tab" data-p="e1">Supermarkets (12)</button>
+  <button role="tab" data-p="e2">Amazon (25)</button>
+  <button role="tab" data-p="e3">Rail track (12)</button>
+  <button role="tab" data-p="e4">Rail fares (15)</button>
+  <button role="tab" data-p="e5">Apple (25)</button>
+  <button role="tab" data-p="e6">Coffee shops (15)</button>
+</nav>
+
+<section id="e1" role="tabpanel" hidden>
+  <h2>Supermarket monopsony power</h2>
+  <div class="qbox"><span class="cmd">Discuss</span> <span class="mark">12 marks</span><p class="qt">With reference to Figure 2 and Extract A, discuss the possible impact of supermarket monopsony power on both food suppliers and consumers.</p><p class="note">2017 Paper 1, 6(b). Extract A describes a supermarket price war that pressures food suppliers (price-cutting, late payment, charges for packaging and promotions). Figure 2 shows the share of suppliers saying each supermarket fails the Groceries Code of Conduct.</p></div>
+
+  <h3>Her answer, marked</h3>
+  <div class="mkgrid">
+    <div class="stu"><b class="h">Student answer, typed as written</b><p><span class="mk k" data-t="K">Monopsony power of supermarkets (the big 4) is they can influence the price and term agreed with the food suppliers.</span> <span class="mk a" data-t="A">In terms of term agreed, the supermarket forced the supplier to pay excessive amount for packaging specified by supermarkets' requests and delay of payments.</span> <span class="mk a" data-t="A">The big 4 have high bargaining power, they practise price-cutting causing more than 50% of food supplier struggling.</span> Market equilibrium is at S=D, Qe and Pe. However, supermarkets aim at profit maximisation, <mark class="hl miss" data-n="1">equating MRP and MC</mark>, paying P1 which is lower than Pe. <span class="mk n" data-t="N">This reduces producer surplus for food supplier, creating Dead Weight Lost,</span> <span class="mk a" data-t="A">almost 90% of foods supplier is small, making them harder to negotiate with the supermarkets.</span> <span class="mk n" data-t="N">As they are selling at P1, lower than AC, making it hard to make normal profit. Some supplier leave the market.</span></p><p>However, <mark class="hl miss" data-n="2">the market structure is more like an oligopolistic one</mark>, <span class="mk e" data-t="E">supplier can switch buyers e.g. Aldi, who only fail to the Code with 6%, the lowest,</span> compare to Tesco with <mark class="hl miss" data-n="3">38%</mark>. <span class="mk e" data-t="E">Also, the big 4 may not exploit their monopsony power as if they are put pressure from the GCA, 1% of their annual sale will be deducted if they break the rule.</span></p><p><span class="mk n" data-t="N">Consumer may be beneficial from the monopsony power. Since the input cost is low at P1, they may pass on to consumer with low price,</span> <mark class="hl miss" data-n="4">achieving allocative efficiency where P=MC which increases consumer surplus.</mark> <span class="mk n" data-t="N">If the supermarket don't lower the price, they might allocate their supernormal profit to R&amp;D, achieving dynamic efficiency for improving services e.g. investing on self-checkout machine to increase efficiency which increases consumer welfare.</span> Also, supermarket may introduce more types of product which increases consumer's choice and satisfaction.</p><p>However, <mark class="hl miss" data-n="5">supermarkets having monopsony power usually aim at profit maximisation, from MC1=MR to MC2=MR but still charge P1, with profit of P1ADF.</mark> Therefore, even the cost decreases to AC2, supermarkets may not immediately decrease the price to P2 <mark class="hl miss" data-n="6">due to imperfect information about the MR and the supermarket only demand Q1 quantity of food from the supplier. Therefore, there is not enough supply of food to consume at Q2 to charge lower price at P2.</mark> As a result, consumer have less choice which decreases its welfare.</p><p><span class="mk e" data-t="E">However, it depends on the suppliers' PES. Usually food suppliers, farming, have inelastic in supplying, which means Q.S is not responsive to P because the factor of production can't be changed in short run. Therefore, in short run, consumer's choice may not decrease, and be able to consume at Q2.</span></p></div>
+    <aside class="mkpanel">
+      <b class="h">Marking</b>
+      <p class="score">7 / 12</p>
+      <p class="note">Knowledge, application and analysis about 5 / 8, evaluation about 2 / 4</p>
+      <h4>How the marks were earned</h4><ul><li><span class="tg K">K</span>Identifies monopsony power and what it lets the supermarkets do to the terms and price.</li><li><span class="tg A">A</span>Uses the extract well: packaging charges, late payment, price-cutting, over 50% of suppliers struggling, almost 90% small businesses.</li><li><span class="tg N">N</span>Sound chain for suppliers: price paid below the competitive price, below AC, no normal profit, exit.</li><li><span class="tg E">E</span>Counter-points with context: suppliers can switch buyers (Aldi), the Groceries Code Adjudicator&#x27;s 1% fine, and short-run supply being price inelastic in farming.</li></ul>
+      <h4>How marks were missed: in the text</h4><ol><li>Uses MRP and MC. A monopsony equates the marginal cost of the input (MCI, above the supply curve) with MRP.</li><li>Oligopoly describes sellers. For buyers the word is oligopsony.</li><li>Figure 2 shows Tesco just over 30%, not 38%. A figure misread costs application marks.</li><li>P = MC is the test for a seller&#x27;s price. It belongs to a different diagram and does not follow from a lower price paid to suppliers.</li><li>Switches to a monopoly profit diagram (MR, P1ADF) with no link back to monopsony or to consumers.</li><li>Two ideas (imperfect information about MR, not enough supply at Q2) appear without steps to get there, so the chain cannot be credited.</li></ol>
+      <h4>How marks were missed: not there at all</h4><ul><li>No weighing of the two sides: no final judgement on who is hurt or helped more.</li><li>The consumer downside is mentioned but not developed (less variety and quality if small suppliers exit).</li><li>Diagram labels are not clean enough to follow the exact shift without guessing.</li></ul>
+    </aside>
+  </div>
+
+  <h3>An improved version</h3>
+  <div class="diagbox"><b>Diagram to draw first.</b> A monopsony diagram: price/cost on the vertical axis, quantity on the horizontal axis. Draw S = AC sloping up, MCI above it, and D = MRP sloping down. Mark the competitive point (Pc, Qc) where S meets D. Mark Qm where MCI = MRP, then read the price Pm down on the S curve. Shade the lost producer surplus and the deadweight loss.</div>
+  <div class="ans"><p><span class="mk k" data-t="K">Monopsony power exists when one or a few large buyers dominate a market, so sellers have little choice over who to sell to.</span> <span class="mk a" data-t="A">The big four supermarkets buy most of what UK food suppliers produce, and Extract A says that during the price war they have cut prices, delayed payments and charged suppliers for packaging and promotions.</span> <span class="mk n" data-t="N">With few other buyers, a supplier is likely to accept these terms. The supermarket buys where the marginal cost of buying equals the value to it (MCI = MRP), which is a lower quantity than in a competitive market, and it pays only the price on the supply curve at that quantity, which is below the competitive price.</span> <span class="mk n" data-t="N">If that price falls below suppliers' average cost they earn losses. The extract says almost 90% of struggling suppliers are small and medium businesses, which have little cash to absorb these losses, so some may leave the market. Suppliers are therefore likely to be worse off.</span></p><p><span class="mk n" data-t="N">The same lower costs could benefit consumers. If retail is competitive, supermarkets are likely to pass some of the saving on as lower shelf prices, and the extract reports the price consumers pay for food falling by 1.7%.</span> <span class="mk a" data-t="A">Pressure from Aldi and Lidl, which are winning shoppers from the big four, makes this pass-through more likely.</span> <span class="mk n" data-t="N">Lower prices could raise consumer surplus, and supernormal profit kept by supermarkets could fund investment in services such as self-checkouts.</span></p><p><span class="mk e" data-t="E">However, the harm to suppliers may be smaller than it first appears if they can switch buyers. Figure 2 shows just over 30% of suppliers say Tesco fails the Groceries Code, but only around 6% say this of Aldi, so a supplier could look for a better buyer. The Groceries Code Adjudicator can fine a supermarket up to 1% of annual sales, which may deter the worst behaviour, although the extract says suppliers fear losing contracts if they complain.</span> <span class="mk e" data-t="E">The gain to consumers is also uncertain in the long run. If many suppliers leave, supply and variety could fall and prices could rise again. Because farm supply is price inelastic in the short run, the effect of exit may take time to appear.</span></p><p><span class="mk e" data-t="E">Overall, suppliers are more likely to be harmed than consumers are to gain, because the harm is concentrated and could be permanent, while consumer gains depend on how competitive retailing stays. The most significant factor is whether suppliers have alternative buyers, as this decides whether low prices lead to exit.</span></p></div>
+  <p class="note">An answer like this is aiming at about 10 to 12 / 12. Wording is hedged (could, may, likely) because the analysis is conditional.</p>
+
+  <h3>What changed, and why it earns more</h3>
+  <table class="tb"><tr><th>What changed</th><th>Why it earns more marks</th></tr><tr><td>Suppliers and consumers get a paragraph each, with one chain each.</td><td>The examiner can follow each chain, so analysis marks are earned for developed steps rather than lost in a pile-up.</td></tr><tr><td>The monopsony model is used throughout (MCI = MRP, price read off the supply curve).</td><td>The P = MC and monopoly-diagram detours are removed, so there is no wrong theory to lose marks on.</td></tr><tr><td>"Oligopolistic" is not used, and Figure 2 is read as just over 30% for Tesco and about 6% for Aldi.</td><td>Accurate use of data and terms secures application marks that were lost on a misread bar.</td></tr><tr><td>Evaluation tests links in the chain (switching buyers, Groceries Code, price elasticity of supply) and uses numbers.</td><td>Evaluation that is tied to the context and justified is what earns the AO4 marks.</td></tr><tr><td>The final paragraph says which side is more affected and names the most significant factor.</td><td>A judgement that weighs the sides is what separates the middle and top evaluation bands.</td></tr></table>
+</section>
+<section id="e2" role="tabpanel" hidden>
+  <h2>Amazon and book publishers</h2>
+  <div class="qbox"><span class="cmd">Evaluate</span> <span class="mark">25 marks</span><p class="qt">Evaluate the likely costs of a monopsony operating in a market such as book retailing.</p><p class="note">2020 Paper 1, Q8. The stem says Amazon uses its market power to push down the prices it pays publishers, and that a publisher that refuses may find Amazon delaying its delivery, raising its prices or steering customers to other publishers.</p></div>
+
+  <h3>Her answer, marked</h3>
+  <div class="mkgrid">
+    <div class="stu"><b class="h">Student answer, typed as written</b><p><span class="mk k" data-t="K">Amazon is the online retailer monopsony, having monopsony power. It can influence the price of book from the publishers due to high bargaining power.</span> <span class="mk n" data-t="N">In a competitive book market, the price is at Pe. However, profit maximising monopsonist, Amazon takes the price at P1 and demanded at Q1,</span> <mark class="hl miss" data-n="1">when MC = D</mark>. <span class="mk n" data-t="N">The publisher is forced to lower the selling price below AC, so no normal profit can be made.</span> <span class="mk a" data-t="A">If they refuse to decrease to price to P1, Amazon may delay their delivery</span> <mark class="hl miss" data-n="2">which decreases consumer satisfaction. The brand image would also decrease, which could lead to fall in demand.</mark> <span class="mk a" data-t="A">Also, Amazon may raise the price and steering consumers to other publishers.</span> <mark class="hl miss" data-n="3">As a result, total sale decreases, revenue decreases, making no normal profit may cause the publisher to leave the market.</mark></p><p><span class="mk e" data-t="E">However, the cost depends on the availability of alternative retailers. Publishers could choose to sell their physical book to physical book stores like Waterstones. In a physical book store, consumer can't be steered away. As there are more alternative retailers, Amazon's monopsony power decreases, therefore, publisher may negotiate to set the price near to Pe.</span> <span class="mk e" data-t="E">Also, publisher can be a monopoly e.g. Penguin, creating a bilateral monopoly.</span> <mark class="hl miss" data-n="4">Therefore, both Amazon and the publisher have equal power and the price maybe set at Pe and higher making the publisher making normal or supernormal profit.</mark></p><p><span class="mk n" data-t="N">The cost could also affect consumers. If publishers refuse to lower the price to P1, Amazon may increase the price and pass on to consumers. Due to imperfect information and high search costs, consumers may not be aware of cheaper substitute and paid a high price, transfering consumer surplus to Amazon's producer surplus.</span> <span class="mk n" data-t="N">Also, in the long run if most of the publisher exit the market due to the unbearable cost as AC &gt; P1, there would be less choice left for consumer which decreases consumer welfare.</span></p><p><mark class="hl miss" data-n="5">However, if the publishers agree to set the price at P1, the MC for Amazon decreases from MC1 to MC2 as the cost of every extra book paid decreases.</mark> <span class="mk n" data-t="N">Amazon may now charge at lower price of P2 with Q2 as the supernormal profit will be greater than charging P1 with Q1. Lower price increases consumer surplus.</span> <span class="mk e" data-t="E">The supernormal profit can be allocated to R&amp;D achieving dynamic efficiency e.g. improving service with shorter delivery time which increases consumer welfare.</span></p><p><mark class="hl miss" data-n="6">Overall, the extent of cost depends on time.</mark> <span class="mk e" data-t="E">In my opinion, in short run, publisher may suffer if it doesn't have equal bargaining power as Amazon, but, in long run, it may find alternative retailers which decreases the cost. For consumers, may enjoy some benefit of lower price in short run, but, in long run, if most publisher exit the market, choices for consumer may decrease.</span></p></div>
+    <aside class="mkpanel">
+      <b class="h">Marking</b>
+      <p class="score">14 / 25</p>
+      <p class="note">Knowledge, application and analysis about 9 / 16, evaluation about 5 / 9</p>
+      <h4>How the marks were earned</h4><ul><li><span class="tg K">K</span>Applies monopsony theory directly to Amazon and publishers.</li><li><span class="tg A">A</span>Uses the stem well: delivery delays, price rises and steering are all linked to what happens to the publisher.</li><li><span class="tg N">N</span>Developed chains on supplier profitability, consumer search costs and long-run choice.</li><li><span class="tg E">E</span>Sophisticated counter-points: alternative retailers such as Waterstones, bilateral monopoly with a large publisher, short run versus long run, and the benefit to consumers.</li></ul>
+      <h4>How marks were missed: in the text</h4><ol><li>The monopsony condition is MCI = MRP. &quot;MC = D&quot; mixes the labels and makes the diagram hard to credit.</li><li>Whose satisfaction, and whose brand image? The steps from delay to lower demand are missing, so the chain cannot be followed.</li><li>Four ideas joined by commas: sales fall, revenue falls, less than normal profit, exit. Each needs its own link, in order.</li><li>Bilateral monopoly is a good idea, but the sentence asserts equal power and a price without showing why the price lands there.</li><li>Switches to a seller&#x27;s (monopoly) diagram, with new curves, without saying so. It is unclear whose marginal cost is falling.</li><li>&quot;Depends on time&quot; is a caveat, not a judgement. It does not say which factor matters most.</li></ol>
+      <h4>How marks were missed: not there at all</h4><ul><li>The conclusion repeats short-run and long-run points rather than weighing them against each other.</li><li>The diagram labels and the equilibrium comparison are loose, so the model does not carry full credit.</li></ul>
+    </aside>
+  </div>
+
+  <h3>An improved version</h3>
+  <div class="diagbox"><b>Diagram to draw first.</b> The same monopsony diagram as for the supermarket question, with the publisher&#x27;s market: S = AC, MCI above S, D = MRP. Mark Pc, Qc where S meets D. Mark Q1 where MCI = MRP and read P1 off the S curve. State clearly that P1 is below AC for a publisher with high costs.</div>
+  <div class="ans"><p><span class="mk k" data-t="K">A monopsony is a market in which one dominant buyer purchases from many sellers, which gives it the power to influence the price it pays.</span> <span class="mk a" data-t="A">Amazon is the largest online book retailer, so publishers that want to reach online readers have few alternatives.</span> <span class="mk n" data-t="N">Amazon is likely to buy where its marginal cost of buying equals the value of the books to it (MCI = MRP). This is a lower quantity than in a competitive market, and it pays only the price on the supply curve at that quantity, P1, which is below the competitive price.</span></p><p><span class="mk n" data-t="N">If P1 is below a publisher's average cost, the publisher earns less than normal profit. Amazon can also punish a publisher that refuses its terms. The stem says it may delay delivery, raise prices or steer customers to other publishers.</span> <span class="mk n" data-t="N">Each of these cuts the number of that publisher's books sold, so revenue falls further below cost, and the publisher may leave the market.</span></p><p><span class="mk n" data-t="N">Consumers may bear costs too. If many publishers exit, there could be fewer titles and less variety, which could reduce consumer welfare in the long run. Consumers with imperfect information and high search costs may also not find cheaper alternatives if Amazon steers them away, and may pay more, which would transfer consumer surplus to Amazon.</span></p><p><span class="mk e" data-t="E">However, the cost to publishers depends on how many other routes to readers exist. Physical shops such as Waterstones and other online sellers mean a publisher can sell elsewhere, which makes Amazon's threats less credible. A large publisher such as Penguin has bargaining power of its own, giving something closer to a bilateral monopoly, in which the price could settle between the monopsony price and the competitive price.</span></p><p><span class="mk e" data-t="E">Consumers could also gain. Lower costs of buying books could be passed on as lower prices, which would raise consumer surplus, and supernormal profit could fund faster delivery and better service. This is more likely if online retailing is competitive.</span></p><p><span class="mk e" data-t="E">Overall, the costs of Amazon's monopsony are likely to be greatest for smaller publishers that depend on Amazon for most of their sales, and are likely to be most serious in the long run if publisher exit reduces variety. The most significant factor is how easily a publisher can reach readers through other retailers, because this decides whether Amazon's threat of delay is credible. This outweighs the short-run price benefit to consumers, which lasts only while publishers can afford to keep supplying. The judgement would change if large publishers could bargain on equal terms.</span></p></div>
+  <p class="note">An answer like this is aiming at about 20 to 22 / 25. Wording is hedged (could, may, likely) because the analysis is conditional.</p>
+
+  <h3>What changed, and why it earns more</h3>
+  <table class="tb"><tr><th>What changed</th><th>Why it earns more marks</th></tr><tr><td>One model throughout: MCI = MRP, price read off the supply curve.</td><td>The monopsony equilibrium is stated correctly, so the diagram and the words agree and analysis marks are secure.</td></tr><tr><td>The retaliation chain runs in order: delay or steering, fewer sales, revenue below cost, exit.</td><td>Each link is one step, so the examiner can credit a fully developed chain (AO3).</td></tr><tr><td>Each paragraph has one job: publishers, consumers, alternatives, consumer gains.</td><td>The essay keeps analysis and evaluation separate, with the evaluation attached to a specific link.</td></tr><tr><td>The bilateral monopoly point says where the price could settle and why.</td><td>A reasoned point earns more evaluation credit than an asserted one.</td></tr><tr><td>The conclusion names the most significant factor and says why it outweighs the short-run gain.</td><td>This is the justified overall judgement that the top evaluation band requires.</td></tr></table>
+</section>
+<section id="e3" role="tabpanel" hidden>
+  <h2>Is the rail network a natural monopoly?</h2>
+  <div class="qbox"><span class="cmd">Discuss</span> <span class="mark">12 marks</span><p class="qt">With reference to Extract A, paragraph 3, discuss whether the rail network can be considered to be a natural monopoly.</p><p class="note">Paragraph 3 of Extract A describes the rail network of about 2,500 stations and 32,000 km of track, and the Transport Secretary&#x27;s suggestion that the state Network Rail monopoly be removed so that companies can bid to build new lines.</p></div>
+
+  <h3>Her answer, marked</h3>
+  <div class="mkgrid">
+    <div class="stu"><b class="h">Student answer, typed as written</b><p>(d) <span class="mk k" data-t="K">The rail network can be a natural monopoly as it can enjoy the cost advantage due the high sunk cost to enter and massive economy of scale</span> <mark class="hl miss" data-n="1">from bulk buying and the increase in technology</mark>. <span class="mk k" data-t="K">One single firm can supply the rail network system to whole UK at a low LRAC than more competing firms.</span> <span class="mk a" data-t="A">Economy of scale is enjoyed because of large scale of production with high fixed cost of 2500 stations and 32,000 km of the rail, which is also the sunk cost for other firms to enter.</span> <span class="mk n" data-t="N">As the LRAC is constantly decreasing, the MC of having one more passenger is negligible, having more passengers also helps spreading the fixed costs which further decreasing the LRAC.</span> <mark class="hl miss" data-n="2">As a result, dynamic efficiency is achieved, as the firm constantly producing at lower cost.</mark></p><p>However, <mark class="hl miss" data-n="3">the firm may experience diseconomy of scale and lose the cost advantage, making it not to be a natural monopoly.</mark> Since as a nationalised natural monopoly, <span class="mk e" data-t="E">the firm may rely on government subsidy. Without the pressure of competing with other firms, firm may have X-inefficiency which it's not operating at the lowest point of the LRAC curve.</span></p><p><span class="mk e" data-t="E">Also, the Transport Secretary suggests that rail lines should be "bid to build", meaning the government is introducing competitions, rather than rely on one monopoly rail network firm.</span> <mark class="hl miss" data-n="4">While it could be a natural monopoly now, introducing more bidders would make the firms be oligopoly.</mark></p></div>
+    <aside class="mkpanel">
+      <b class="h">Marking</b>
+      <p class="score">8 / 12</p>
+      <p class="note">Knowledge, application and analysis about 6 / 8, evaluation about 2 / 4</p>
+      <h4>How the marks were earned</h4><ul><li><span class="tg K">K</span>States that one firm can supply the whole market at a lower LRAC than several firms, which is the core of a natural monopoly.</li><li><span class="tg A">A</span>Uses the extract&#x27;s 2,500 stations and 32,000 km of track as high fixed and sunk costs.</li><li><span class="tg N">N</span>Good cost logic: LRAC falls, the marginal cost of an extra passenger is low and fixed costs are spread.</li><li><span class="tg E">E</span>X-inefficiency without competitive pressure, and the &quot;bid to build&quot; proposal as a source of competition.</li></ul>
+      <h4>How marks were missed: in the text</h4><ol><li>Bulk buying and technology are general reasons for economies of scale. For rail track the reason is the huge fixed, sunk infrastructure, so the chain mixes reasons.</li><li>Dynamic efficiency means investment and innovation over time. Producing at a lower cost is closer to productive efficiency.</li><li>Diseconomies of scale push LRAC up at very large output. Saying this makes it &quot;not a natural monopoly&quot; contradicts the rest of the answer and is not explained.</li><li>Competition between bidders is competition for the market, not an oligopoly of rival track owners. The step to &quot;oligopoly&quot; is not explained.</li></ol>
+      <h4>How marks were missed: not there at all</h4><ul><li>No clear definition up front, and no distinction between the track (the network, a likely natural monopoly) and the train operating companies, where competition is possible.</li><li>No conclusion that weighs the two sides and answers &quot;can be considered&quot;.</li></ul>
+    </aside>
+  </div>
+
+  <h3>An improved version</h3>
+  <div class="diagbox"><b>Diagram to draw first.</b> An LRAC diagram for the network: LRAC falling continuously, with market demand (AR) cutting the LRAC curve while LRAC is still falling. Show the cost per passenger for one firm at Q, and the higher cost if two firms each supply half.</div>
+  <div class="ans"><p><span class="mk k" data-t="K">A natural monopoly exists when one firm can supply the whole market at a lower average cost than two or more firms could, because economies of scale continue across the whole range of market demand.</span> <span class="mk a" data-t="A">The rail network is a strong candidate. Extract A refers to about 2,500 stations and 32,000 km of track, which are very large fixed costs, and are also sunk, because track and stations cannot easily be sold for another use.</span></p><p><span class="mk n" data-t="N">With such high fixed costs, long-run average cost is likely to fall over the whole range of market demand, because the fixed cost is spread over more passengers and the marginal cost of carrying one more is low. A second firm building a duplicate network would double the fixed cost without adding passengers, so average cost per passenger would be higher. One firm is therefore likely to be the lowest-cost way to provide the track.</span> <span class="mk n" data-t="N">The high sunk cost is also a barrier to entry, so a new firm is unlikely to challenge the existing network owner.</span></p><p><span class="mk n" data-t="N">This argument fits the track and stations better than train services. Paragraph 3 describes private companies bidding for contracts to run trains in a region, which shows that competition between train operators can take place on the same track.</span></p><p><span class="mk e" data-t="E">However, the case is weaker if a single firm becomes X-inefficient. With state support and no rivals, it has little incentive to control costs, so actual average cost could be above the lowest possible level. The Transport Secretary's suggestion that companies bid to build new lines also shows that competition for the right to build may be possible, which challenges the view that only one firm is feasible. Diseconomies of scale could in theory push LRAC up at very large output, but this is less likely for fixed infrastructure.</span></p><p><span class="mk e" data-t="E">Overall, the rail track network is likely to be a natural monopoly, because duplicating sunk infrastructure would raise average cost. The most significant factor is that the fixed costs are huge compared with the number of passengers any one firm could carry. The case is weaker for train operations and for new lines, where bidding is possible.</span></p></div>
+  <p class="note">An answer like this is aiming at about 10 to 12 / 12. Wording is hedged (could, may, likely) because the analysis is conditional.</p>
+
+  <h3>What changed, and why it earns more</h3>
+  <table class="tb"><tr><th>What changed</th><th>Why it earns more marks</th></tr><tr><td>The definition comes first and uses the words "lower average cost than two or more firms".</td><td>Clear knowledge at the start gives the examiner the test the rest of the answer is measured against.</td></tr><tr><td>The reason for falling LRAC is the fixed, sunk infrastructure, not bulk buying.</td><td>Chain of reasoning is accurate and tied to the extract, so application and analysis both score.</td></tr><tr><td>Track (the network) is separated from train operators.</td><td>This is the distinction the extract invites, and it turns "it depends" into a specific point.</td></tr><tr><td>X-inefficiency, bidding and diseconomies are each used as a test of one link.</td><td>Evaluation targets a link in the chain, which is the way to earn AO4 marks.</td></tr><tr><td>The last paragraph gives a verdict (likely for track), names the most significant factor, and says where it is weaker.</td><td>The question asks whether it "can be considered" a natural monopoly, and a conclusion answers it directly.</td></tr></table>
+</section>
+<section id="e4" role="tabpanel" hidden>
+  <h2>Price discrimination and rail passengers</h2>
+  <div class="qbox"><span class="cmd">Discuss</span> <span class="mark">15 marks</span><p class="qt">Discuss the likely benefits of price discrimination to rail passengers. Use a diagram to support your answer.</p><p class="note">Figure 3 shows the price of a single off-peak journey from Edinburgh to Leeds: £105.30 for an adult and £69.50 with a Young Persons (16 to 25) Railcard.</p></div>
+
+  <h3>Her answer, marked</h3>
+  <div class="mkgrid">
+    <div class="stu"><b class="h">Student answer, typed as written</b><p><span class="mk k" data-t="K">Third-degree price discrimination is when a firm charges different prices to different group of consumer with different elasticity of demand.</span> <span class="mk n" data-t="N">The benefit of it is significant to consumers with elastic demand of a gain in consumer surplus.</span> <span class="mk a" data-t="A">Young person is charged</span> <mark class="hl miss" data-n="1">£69.8</mark> <span class="mk a" data-t="A">for a railcard compare to adult. As people in 16-25 are still in school or just start working with low disposable income, leading to more elastic PED,</span> <span class="mk n" data-t="N">shallow AR and MR. They can gain consumer surplus because they are charged lower than OE, the uniform price where MR=AC=MC at market (C).</span></p><p><span class="mk n" data-t="N">Also, 3rd price discrimination can benefit passenger as there are greater retained profit from market A and market B than market C, meaning the firms can reinvest and increase spending on R&amp;D to increase the quality of train service over time</span> <mark class="hl miss" data-n="2">achieving dynamic efficiency and shifting LRAC downward.</mark></p><p><span class="mk e" data-t="E">However, the benefit only apply to the group of consumer with elastic demand. For the market of adult, they are paying the price of OG (£105.3) which is much greater than OE, the uniform price. Therefore, they are facing a great lost of consumer surplus, much more than the consumer surplus gained by market (B). Having inelastic demand, as train service is a necessity for them to go to work.</span></p><p><span class="mk e" data-t="E">In addition, the cost of</span> <mark class="hl miss" data-n="3">769.5</mark> <span class="mk e" data-t="E">of the railcard may outweigh the true benefit young people can gain from it due to service quality and ticket restriction. UK's trains are often overcrowding and always get cancelled which reduce the marginal utility gain from it. Young people may look for substitute service like buses instead.</span></p></div>
+    <aside class="mkpanel">
+      <b class="h">Marking</b>
+      <p class="score">10 / 15</p>
+      <p class="note">Knowledge, application and analysis about 7 / 10, evaluation about 3 / 5</p>
+      <h4>How the marks were earned</h4><ul><li><span class="tg K">K</span>Defines third-degree price discrimination through different price elasticity of demand.</li><li><span class="tg A">A</span>Uses Figure 3: £105.30 for adults and the 16 to 25 fare, with low income and more elastic demand for young people.</li><li><span class="tg N">N</span>Good chain: lower price for the elastic group raises consumer surplus, and extra profit may be reinvested in R&amp;D.</li><li><span class="tg E">E</span>Practical evaluation: adults lose consumer surplus, overcrowding, cancellations, ticket restrictions and buses as a substitute.</li></ul>
+      <h4>How marks were missed: in the text</h4><ol><li>The fare is written as £69.8 here and 769.5 later. The figure is £69.50 and it is a fare, not the cost of a railcard, so the numbers should be checked.</li><li>The analysis ends on the firm (dynamic efficiency, LRAC) instead of on passenger outcomes such as lower future fares, better reliability or more capacity.</li><li>&quot;The cost of 769.5 of the railcard&quot; mixes up the fare and the cost of the railcard, and the quantity cannot be checked against Figure 3.</li></ol>
+      <h4>How marks were missed: not there at all</h4><ul><li>The diagram needs the two sub-markets and the total market labelled, with MC = MR shown in each sub-market, so that the examiner can follow each price.</li><li>There is no overall judgement on whether benefits to young passengers outweigh the losses to adults.</li><li>The evaluation compares adult losses and young gains but does not quantify or weigh them.</li></ul>
+    </aside>
+  </div>
+
+  <h3>An improved version</h3>
+  <div class="diagbox"><b>Diagram to draw first.</b> Three panels side by side. Market A (adults): steep AR and MR, MC = AC horizontal, profit-maximising quantity R where MC = MR, price OG read off AR. Market B (young persons): flatter AR and MR, quantity S, price OH. Market C (total, AR and MR summed): quantity T, uniform price OE. Label every axis and shade the profit in each market.</div>
+  <div class="ans"><p><span class="mk k" data-t="K">Third-degree price discrimination means charging different prices to different groups of consumers for the same product, when the groups have different price elasticity of demand and the firm can stop resale.</span> <span class="mk a" data-t="A">Figure 3 shows an adult single costing £105.30 and a 16 to 25 Railcard fare costing £69.50. Young people have lower incomes, so their demand is likely to be more price elastic than that of adult commuters, whose demand is likely to be inelastic because they need to travel to work.</span></p><p><span class="mk n" data-t="N">In the diagram the firm sets MC = MR separately in each sub-market. Adults have a steep AR and MR, so the profit-maximising price (OG) is high. Young people have a flatter AR and MR, so the price (OH) is lower. A lower fare for the elastic group raises their quantity demanded, and their consumer surplus rises because they pay less than they would at a single uniform price (OE).</span></p><p><span class="mk n" data-t="N">Young passengers who could not afford to travel at the higher price may now be able to, so more of them have access to rail. The extra profit from charging two prices, compared with one uniform price, may also be reinvested in more services, extra capacity or better reliability, which could benefit all passengers over time.</span></p><p><span class="mk e" data-t="E">However, the benefits are not shared equally. Adult passengers pay £105.30, which is more than the uniform price, so they lose consumer surplus, and because they cannot easily switch if they need to travel for work, the loss could be larger than the gain to young passengers. The gain to young people is also reduced if trains are overcrowded or cancelled and if ticket restrictions apply, and some may use buses instead.</span></p><p><span class="mk e" data-t="E">The benefit to passengers also depends on what happens to the extra profit. If it is reinvested in services, passengers are likely to gain, but if it goes to shareholders, they may not.</span></p><p><span class="mk e" data-t="E">Overall, price discrimination is likely to benefit young passengers more than passengers as a whole. The most significant factor is how the extra profit is used: if it is reinvested in service quality, all passengers may gain, but if it is not, adult passengers are likely to lose more than young passengers gain.</span></p></div>
+  <p class="note">An answer like this is aiming at about 13 to 15 / 15. Wording is hedged (could, may, likely) because the analysis is conditional.</p>
+
+  <h3>What changed, and why it earns more</h3>
+  <table class="tb"><tr><th>What changed</th><th>Why it earns more marks</th></tr><tr><td>The diagram is described step by step (MC = MR in each sub-market, prices OG, OH and OE).</td><td>Using the labels in the words turns the diagram into analysis, which earns application and analysis marks.</td></tr><tr><td>Retained profit is linked to passenger outcomes (services, capacity, reliability).</td><td>The question asks about benefits to passengers, so each chain must end there.</td></tr><tr><td>The fare is stated as £69.50 and compared with £105.30.</td><td>Accurate figures show data was read from the source, which is application.</td></tr><tr><td>The evaluation tests two links: who loses (adults), and what happens to the profit.</td><td>Each evaluative point has a reason attached, which earns more than listing problems.</td></tr><tr><td>The conclusion says who benefits more and what it depends on.</td><td>This is the decisive answer the evaluation marks look for.</td></tr></table>
+</section>
+<section id="e5" role="tabpanel" hidden>
+  <h2>Apple and the consumer interest</h2>
+  <div class="qbox"><span class="cmd">Evaluate</span> <span class="mark">25 marks</span><p class="qt">In July 2016 Apple&#x27;s share of the UK market for smartphones was 38%. Evaluate whether such a high market share for one company is in the consumer interest. Use appropriate diagrammatic analysis in your answer.</p><p class="note">2018 Paper 1, Q8. There is no extract; the answer relies on the 38% figure and the student&#x27;s own knowledge of the market.</p></div>
+
+  <h3>Her answer, marked</h3>
+  <div class="mkgrid">
+    <div class="stu"><b class="h">Student answer, typed as written</b><p><mark class="hl miss" data-n="1">Apple has 38% of market share which is a legal monopoly.</mark> <span class="mk n" data-t="N">It can benefit to consumer because of Apple's large scale of production, it could exploit economies of scale, e.g. bulk-buying components e.g. chips, spreading fixed cost of producing iphones. Therefore, there would be a downward movement along the LRAC curve. As the cost of production decreases, Apple may price their iphone lower, as a result, consumer surplus increases.</span> <span class="mk n" data-t="N">As the costs decrease due to economies of scale, Apple can earn the supernormal profit of (ABCD). The retained profit can be invested on R&amp;D and innovation, e.g. LRAC shift downwards, achieving dynamic efficiency,</span> <span class="mk a" data-t="A">e.g. upgrading iphone 17 pro camera and innovating new products like Apple Vision.</span> It increases consumer utility and satisfaction.</p><p><span class="mk e" data-t="E">However, this potential interest depends on the assumption that Apple channels the supernormal profit into R&amp;D. Apple could raise the CEO's salaries or paying higher dividends to shareholders. Even when LRAC falls, Apple may choose to maintain its luxury branding rather than decreasing the price for consumer.</span> <mark class="hl miss" data-n="2">Additionally, Apple as a monopolist, it drives out many phone producers which actually decreasing consumer choice and utility.</mark></p><p><span class="mk n" data-t="N">Since Apple have 38% of market share and huge demand, it can easily have the data of consumer's PED which enable it to group the consumer and practise 3rd degree price discrimination. Consumer group with more elastic demand will be benefited e.g. aged 16-25, high responsiveness to the change in price due to less income.</span></p><p><span class="mk n" data-t="N">For consumers with elastic demand, they are charged with price OH which is lower than OE, the uniform price, could be due to student discount. They increase their consumer surplus, even consumer with lower income or a student can enjoy the service of Apple products.</span></p><p><span class="mk e" data-t="E">However, the benefit only apply to the consumer group with elastic demand. The main consumer of Apple products could actually the group with inelastic demand, as they may have more stable monthly salary, meaning the proportion of the cost of an iphone is small to their income. They are charged with price OG which is much higher then OE, resulting a great lost in consumer surplus transferred to producer surplus, as OG&gt;MC causing allocative inefficiency, severity a deadweight loss.</span></p><p>Overall, <span class="mk e" data-t="E">whether a high market share firm can benefit the consumer depends on how the company uses its supernormal profit and the consumer's PED.</span> <mark class="hl miss" data-n="3">In my opinion, benefit outweighs cost as Apple is more likely to use the retained profit for R&amp;D to attract even more consumer. Therefore, its market share can grow to 40% to be a dominant monopoly.</mark></p></div>
+    <aside class="mkpanel">
+      <b class="h">Marking</b>
+      <p class="score">17 / 25</p>
+      <p class="note">Knowledge, application and analysis about 12 / 16, evaluation about 5 / 9</p>
+      <h4>How the marks were earned</h4><ul><li><span class="tg K">K</span>Economies of scale, LRAC, supernormal profit and dynamic efficiency are defined and used correctly.</li><li><span class="tg A">A</span>Applied to Apple: bulk buying chips, camera upgrades, new products such as Apple Vision.</li><li><span class="tg N">N</span>Strong chains from scale to lower cost to lower price to consumer surplus, and from profit to R&amp;D to innovation. Price discrimination and deadweight loss are linked in well.</li><li><span class="tg E">E</span>Questions whether profit goes to R&amp;D, dividends or executive pay, notes luxury pricing, and shows the group with inelastic demand loses.</li></ul>
+      <h4>How marks were missed: in the text</h4><ol><li>A legal monopoly is one created by law. 38% is significant market power, not a monopoly, and calling Apple a monopolist weakens the analysis.</li><li>Asserts that Apple drives out producers without a chain, and ignores competition from Samsung and other Android makers, which is the main check on Apple&#x27;s power.</li><li>The conclusion says benefit outweighs cost, but does not weigh it against the loss to the inelastic group the answer has just described, and ends on market share growth rather than on consumers.</li></ol>
+      <h4>How marks were missed: not there at all</h4><ul><li>Diagrams need to be self-contained and fully labelled, with one for each analytical point, rather than relying on labels across pages.</li><li>No analysis of how competition affects the outcome: if rivals can compete, supernormal profit and high prices are more limited.</li><li>The judgement is one-sided, with no condition under which the answer would change.</li></ul>
+    </aside>
+  </div>
+
+  <h3>An improved version</h3>
+  <div class="diagbox"><b>Diagram to draw first.</b> Two diagrams. (1) Economies of scale: a falling LRAC with a movement down it, labelled with output and unit cost. (2) Monopoly profit: AR, MR, MC and AC, with Q at MC = MR, price read off AR, supernormal profit shaded, and the P above MC gap marked as the allocative inefficiency. Draw a third diagram for third-degree price discrimination only if time allows.</div>
+  <div class="ans"><p><span class="mk k" data-t="K">A share of 38% gives Apple significant market power, but it is not a legal monopoly, which is one created by law, and it is not a pure monopoly. The question is therefore whether a firm with market power and a strong brand serves consumers well.</span></p><p><span class="mk a" data-t="A">Apple builds very large numbers of phones and buys chips and screens in bulk.</span> <span class="mk n" data-t="N">Bulk buying earns discounts, so cost per unit falls, and spreading fixed costs such as design and R&amp;D over more phones lowers average cost further. This is a movement down its LRAC curve. If Apple passes some of the saving on as lower prices, consumer surplus may rise.</span></p><p><span class="mk n" data-t="N">Market power also allows supernormal profit, shown by the gap between price and AC at the profit-maximising output where MC = MR. If it is reinvested in R&amp;D, better cameras and new products could be developed, which is dynamic efficiency and may shift LRAC down. This could improve consumer choice and utility.</span></p><p><span class="mk n" data-t="N">With data on its customers, Apple could practise third-degree price discrimination, such as student discounts. Groups with more elastic demand pay a lower price, so their consumer surplus may rise.</span></p><p><span class="mk e" data-t="E">However, these benefits depend on how Apple uses its position. Supernormal profit could go to dividends and executive pay rather than R&amp;D, and Apple could keep the cost savings as profit because its luxury branding lets it hold prices high. At a price above MC the outcome is allocatively inefficient, and there is a deadweight loss. Customers with inelastic demand, who may be the main buyers, pay the higher price and lose consumer surplus.</span></p><p><span class="mk e" data-t="E">Competition limits these risks. Samsung and other Android makers sell close substitutes, so a price rise could send customers elsewhere, which makes it more likely that Apple passes on savings and keeps innovating. With 38% of the market, 62% is held by rivals. If rivals left the market, this pressure would fall.</span></p><p><span class="mk e" data-t="E">Overall, a 38% share is more likely to be in the consumer interest than against it while strong rivals remain, because scale economies and the pressure to innovate can benefit consumers, and competition limits the risk of high prices. The most significant factor is the strength of competition from rivals such as Samsung, as this decides whether profits are reinvested or kept. The judgement would change if Apple's share grew towards dominance and rivals could no longer compete.</span></p></div>
+  <p class="note">An answer like this is aiming at about 21 to 23 / 25. Wording is hedged (could, may, likely) because the analysis is conditional.</p>
+
+  <h3>What changed, and why it earns more</h3>
+  <table class="tb"><tr><th>What changed</th><th>Why it earns more marks</th></tr><tr><td>"Legal monopoly" is replaced with "significant market power".</td><td>Precise terms protect analysis marks. A wrong term can make the examiner doubt the rest.</td></tr><tr><td>Each analytical point is a short chain with a labelled diagram: scale economies, then profit and R&amp;D.</td><td>The examiner can follow each point without searching across pages, which is how diagrams earn marks.</td></tr><tr><td>A competition paragraph is added (Samsung and Android).</td><td>This is the key evaluation of whether market power matters, so it raises both context and evaluation.</td></tr><tr><td>The inelastic group's loss is brought into the final judgement.</td><td>The conclusion has to weigh what the answer found, not ignore it.</td></tr><tr><td>The conclusion names the most significant factor and when the answer would change.</td><td>A nuanced, justified judgement is what the top evaluation band requires.</td></tr></table>
+</section>
+<section id="e6" role="tabpanel" hidden>
+  <h2>Is the coffee shop market contestable?</h2>
+  <div class="qbox"><span class="cmd">Discuss</span> <span class="mark">15 marks</span><p class="qt">With reference to the information provided, discuss whether the coffee shop market is contestable.</p><p class="note">Extract A: UK coffee shop chains face slow growth and rising costs (including a 6.2% rise in the minimum wage for over-25s), consumers rank coffee quality above convenient location, independent shops run on profit as low as 2% of revenue, and Coca-Cola completed a £3.9 billion takeover of Costa Coffee. Extract B: Greggs plans to increase its coffee shop market share with better machines, Wi-Fi and seating.</p></div>
+
+  <h3>Her answer, marked</h3>
+  <div class="mkgrid">
+    <div class="stu"><b class="h">Student answer, typed as written</b><p><span class="mk k" data-t="K">A contestable market is where there is a strong threat of potential entry, regardless of the actual number of firms. It has low barrier to entry and exit and sunk costs.</span> Coffee shop market can be a contestable market. <span class="mk a" data-t="A">The start up cost and sunk costs are relatively low, new firms just need to purchase some equipment eg. coffee machine.</span> For example, <mark class="hl miss" data-n="1">Greggs can easily enter the market</mark> by investing on better coffee machines and adding seats. Low sunk costs make the barrier to enter low. Also, firms engage in hit and run competition due to low sunk cost, <mark class="hl miss" data-n="2">reducing the risk of hit and run entry.</mark> <span class="mk n" data-t="N">When existing firms earn supernormal profit at P1 with Q1, new firms will be attracted to join the market.</span> <mark class="hl miss" data-n="3">As supply increased, price falls to P2 with Q2, AR=AC, only earning normal profit,</mark> <span class="mk a" data-t="A">as "as low as 2%" of revenue.</span> Therefore, some firms may exit the market.</p><p>However, this market may not be fully contestable, following by Coca-Cola's £3.9B take over of Costa Coffee. <span class="mk n" data-t="N">Firstly, its massive scale of production allows it to enjoy purchasing economies of scale. Its average cost to decreased significantly compare to smaller rivals, creating a higher cost barrier for new firms.</span> <mark class="hl miss" data-n="4">Secondly, it builds strong loyalty with advertisement, creating larger sunk cost.</mark> <span class="mk e" data-t="E">However, the significant of this barrier is limited as consumer placed coffee quality "over the brand size or degree of advertisment".</span> <mark class="hl miss" data-n="5">Also, contestable market assumes firms sell homogeneous goods, but Greggs sells differentiated good eg. vegan, gluten-free options, making new firms harder to entry with just selling normal coffee without "unique experience", leading demand to be more price inelastic as there is limited substitute goods and may not be willing to consume homogeneous coffee shop service. Therefore, other new firms can't attract consumers. As a result, hit and run competition can't be done, making the market less contestable.</mark> <del>Moreover, Coca-Cola aims at "maximise long-term returns" by limiting price lower than P2, driving out other firms as small firms can't bear long-term lost. Also, rising wages for baristas due to shortage and increased of minimum wage by 6.2% increased sunk cost for new firms to join.</del></p></div>
+    <aside class="mkpanel">
+      <b class="h">Marking</b>
+      <p class="score">8 / 15 (estimate)</p>
+      <p class="note">Knowledge, application and analysis about 6 / 10, evaluation about 2 / 5. There was no marker feedback on this one, so this is my estimate.</p>
+      <h4>How the marks were earned</h4><ul><li><span class="tg K">K</span>A clear definition of a contestable market, including potential entry and low sunk costs.</li><li><span class="tg A">A</span>Uses the extract: equipment as the main start-up cost, profit as low as 2% of revenue, and Coca-Cola&#x27;s takeover of Costa.</li><li><span class="tg N">N</span>A well-developed chain on purchasing economies of scale creating a cost barrier for new firms.</li><li><span class="tg E">E</span>Notes that the extract puts quality ahead of brand, so the advertising barrier may be limited.</li></ul>
+      <h4>How marks were missed: in the text</h4><ol><li>Greggs is already in the market (Extract B says it wants to raise its share). It is an existing firm expanding, not a new entrant.</li><li>Hit-and-run entry is made easier by low sunk costs, so low sunk costs raise, not reduce, the risk of it.</li><li>&quot;Supply increased&quot; is a perfect-competition shift. In a contestable market it is the threat of entry that holds price near AC.</li><li>A good point (advertising is a sunk cost that creates loyalty) but it is a single sentence, with no step from loyalty to why a new entrant would struggle.</li><li>Three further arguments (product differentiation, elasticity, hit and run) are packed in one paragraph, and the chain changes model without a new point.</li></ol>
+      <h4>How marks were missed: not there at all</h4><ul><li>No conclusion at all: the question says &quot;discuss whether&quot;, so the answer needs a judgement on how contestable the market is.</li><li>The paragraph that was crossed out contained a useful point (Costa could cut prices to deter entry) that deserved a paragraph of its own.</li><li>Rising wages are a running cost, not a sunk cost, so the crossed-out argument needed fixing anyway.</li></ul>
+    </aside>
+  </div>
+
+  <h3>An improved version</h3>
+  <div class="diagbox"><b>Diagram to draw first.</b> An incumbent in the coffee shop market: AR, MR, MC and AC, with the profit-maximising price above AC and supernormal profit shaded. Then show price falling towards AC as the threat of entry grows, with only normal profit where AR = AC. Label each curve and each equilibrium.</div>
+  <div class="ans"><p><span class="mk k" data-t="K">A contestable market has low barriers to entry and exit and low sunk costs, so the threat of entry can hold price close to average cost even when there are few firms.</span> <span class="mk a" data-t="A">The start-up cost of a coffee shop is mainly equipment and a lease, and Extract A says independent shops keep appearing as new chains arrive. Greggs is already a food-to-go chain and Extract B describes it moving into coffee by upgrading its machines and seating, which suggests firms can move into the market at low cost.</span></p><p><span class="mk n" data-t="N">If existing firms earned supernormal profit, new firms would be attracted. Entry would push price back towards AC, so incumbents may keep price low to avoid attracting entrants. Extract A reports independent profit as low as 2% of revenue, which is consistent with this.</span></p><p><span class="mk n" data-t="N">However, Coca-Cola's takeover of Costa may make the market less contestable. A very large owner can buy beans and equipment in bulk, so its average cost per cup falls. A new entrant buys in smaller amounts, so its average cost is higher. The incumbent could set a price below the entrant's average cost and still cover its own, so a new entrant would expect losses and is less likely to enter.</span></p><p><span class="mk e" data-t="E">This barrier may be weaker than it looks. Extract A says consumers rank coffee quality above convenient location, and a new shop that offers good coffee could win customers without matching Costa's price. That keeps some threat of entry.</span></p><p><span class="mk e" data-t="E">Rising costs, such as the 6.2% rise in the minimum wage and higher rents, also make it harder for a new shop to earn normal profit. These are running costs, not sunk costs, so they reduce profitability but do not stop a firm leaving, and so have a smaller effect on contestability.</span></p><p><span class="mk e" data-t="E">Overall, the coffee shop market is likely to be reasonably contestable, because start-up costs are low and customers choose on quality, so a good new entrant could win customers. The most significant factor is how low the sunk costs are, because that decides whether entry is a real threat. Coca-Cola's scale makes entry harder, but this is likely to be outweighed by consumers' preference for quality. The judgement would change if Costa's owner used price cuts to drive new entrants out.</span></p></div>
+  <p class="note">An answer like this is aiming at about 12 to 14 / 15. Wording is hedged (could, may, likely) because the analysis is conditional.</p>
+
+  <h3>What changed, and why it earns more</h3>
+  <table class="tb"><tr><th>What changed</th><th>Why it earns more marks</th></tr><tr><td>Greggs is used as an existing firm diversifying, not as a new entrant.</td><td>Correct application of the extract earns application marks that wrong application loses.</td></tr><tr><td>One argument, fully developed: economies of scale, then the cost barrier, then entry deterred.</td><td>One developed chain scores more than several undeveloped arguments.</td></tr><tr><td>The evaluation is a separate paragraph that tests one link (quality over brand).</td><td>Evaluation attached to a specific link, with evidence from the extract, scores AO4 marks.</td></tr><tr><td>Rising wages are treated as running costs, not sunk costs.</td><td>Correct economic terms keep the analysis accurate.</td></tr><tr><td>A conclusion is added that gives a view, names the most significant factor and says what would change it.</td><td>The question asks whether the market is contestable, and only a conclusion answers it. This is where the missing evaluation marks come from.</td></tr></table>
+</section>
+</div>
+
+<script>
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmtN = (n, d = 2) => (Math.round(n * 10 ** d) / 10 ** d).toString();
+
+/* ---------- tabs ---------- */
+function initTabs() {
+  const list = $(".tablist"), tabs = $$("[role=tab]", list), panels = tabs.map((t) => $("#" + t.dataset.p));
+  const show = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    if (focus) tabs[i].focus();
+    try { history.replaceState(null, "", "#" + tabs[i].dataset.p); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { show(i); window.scrollTo(0, 0); });
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show((i + 1) % tabs.length, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show((i + tabs.length - 1) % tabs.length, true); }
+    });
+  });
+  const start = tabs.findIndex((t) => "#" + t.dataset.p === location.hash);
+  show(start < 0 ? 0 : start);
+}
+
+/* ---------- svg string helpers ---------- */
+const at = (o) => Object.entries(o || {}).map(([k, v]) => ` ${k}="${v}"`).join("");
+const SV = {
+  line: (x1, y1, x2, y2, c = "ax", o) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"${at(o)}/>`,
+  text: (x, y, t, c = "lbl", o) => `<text x="${x}" y="${y}" class="${c}"${at(o)}>${t}</text>`,
+  circle: (x, y, r, c = "dot1", o) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"${at(o)}/>`,
+  rect: (x, y, w, h, c = "f1", o) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" class="${c}"${at(o)}/>`,
+  path: (d, c = "c1", o) => `<path d="${d}" class="${c}"${at(o)}/>`,
+  poly: (pts, c = "f1", o) => `<polygon points="${pts.map((p) => p.join(",")).join(" ")}" class="${c}"${at(o)}/>`,
+  arrowHead: (x, y, dir, c = "dot1") => { const s = 7; const p = { r: [[x, y], [x - s * 1.6, y - s], [x - s * 1.6, y + s]], l: [[x, y], [x + s * 1.6, y - s], [x + s * 1.6, y + s]], u: [[x, y], [x - s, y + s * 1.6], [x + s, y + s * 1.6]], d: [[x, y], [x - s, y - s * 1.6], [x + s, y - s * 1.6]] }[dir]; return `<polygon points="${p.map((q) => q.join(",")).join(" ")}" class="${c}"/>`; },
+};
+const ptsPath = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+
+/* ---------- animated stepper ---------- */
+function stepper(el, cfg) {
+  const W = cfg.w || 760, H = cfg.h || 400, steps = cfg.steps;
+  el.innerHTML = `<div class="stp"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cfg.label || "Animated diagram")}"></svg>
+    <div class="stp-cap" aria-live="polite"></div>
+    <div class="stp-ctl"><button class="b" data-a="back">◀ Back</button><button class="b pri" data-a="play">▶ Play</button><button class="b" data-a="next">Next ▶</button><button class="b" data-a="restart" aria-label="Restart">↻</button><span class="stp-dots"></span></div></div>`;
+  const svg = $("svg", el), cap = $(".stp-cap", el), dots = $(".stp-dots", el), playBtn = $("[data-a=play]", el);
+  let cur = 0, drawn = { ...cfg.base, ...steps[0].s }, raf = 0, timer = 0, playing = false;
+  steps.forEach((_, i) => { const d = document.createElement("button"); d.textContent = i + 1; d.setAttribute("aria-label", "Step " + (i + 1)); d.onclick = () => { stop(); go(i); }; dots.appendChild(d); });
+  const interp = (a, b, t) => { const o = {}; for (const k in b) o[k] = typeof b[k] === "number" && typeof a[k] === "number" ? a[k] + (b[k] - a[k]) * t : t > 0.5 ? b[k] : a[k] !== undefined ? a[k] : b[k]; return o; };
+  const paint = (s) => { drawn = s; svg.innerHTML = cfg.draw(s); };
+  function go(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    cap.innerHTML = steps[cur].cap;
+    $$("button", dots).forEach((d, k) => { d.classList.toggle("on", k === cur); d.classList.toggle("done", k < cur); });
+    const from = drawn, to = { ...cfg.base, ...steps[cur].s }, t0 = performance.now(), dur = reduced ? 0 : cfg.tween || 900;
+    cancelAnimationFrame(raf);
+    const tick = (now) => { const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; paint(interp(from, to, e)); if (t < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; clearTimeout(timer); playBtn.textContent = "▶ Play"; }
+  function advance() { if (!playing) return; if (cur >= steps.length - 1) return stop(); go(cur + 1); timer = setTimeout(advance, cfg.dwell || 4800); }
+  playBtn.onclick = () => { if (playing) return stop(); if (cur >= steps.length - 1) go(0); playing = true; playBtn.textContent = "❚❚ Pause"; timer = setTimeout(advance, cfg.dwell ? Math.min(cfg.dwell, 3000) : 2500); };
+  $("[data-a=back]", el).onclick = () => { stop(); go(cur - 1); };
+  $("[data-a=next]", el).onclick = () => { stop(); go(cur + 1); };
+  $("[data-a=restart]", el).onclick = () => { stop(); go(0); };
+  paint(drawn); go(0);
+}
+
+/* ---------- slider ---------- */
+function slider(el, o) {
+  const id = o.id;
+  el.innerHTML = `<div class="sl"><label for="${id}">${o.label}<output id="${id}o"></output></label><input type="range" id="${id}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${o.value}"></div>`;
+  const i = $("#" + id, el), out = $("#" + id + "o", el);
+  const upd = () => { out.textContent = (o.fmt || ((v) => v))(+i.value); o.onInput && o.onInput(+i.value); };
+  i.addEventListener("input", upd); upd();
+  return { get: () => +i.value, set: (v) => { i.value = v; upd(); } };
+}
+
+/* ---------- classify (also powers match) ---------- */
+function classify(el, o) {
+  const items = o.items.map((x, i) => ({ ...x, id: i })), cap = o.cap || 99;
+  el.classList.add("cls"); if (o.match) el.classList.add("match");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<div class="pool" data-b="pool" aria-label="Items to place"></div>
+    <div class="buckets">${o.buckets.map((b, i) => `<div class="bk" data-b="${i}"><h4>${b.label}</h4><div class="slot"></div></div>`).join("")}</div>
+    <div class="row"><button class="b pri" data-a="check">Check</button><button class="b" data-a="reset">Reset</button></div><div class="msg" aria-live="polite"></div>`;
+  const pool = $(".pool", el), msg = $(".msg", el);
+  let sel = null;
+  const chip = (it) => { const c = document.createElement("button"); c.className = "chip"; c.type = "button"; c.draggable = true; c.textContent = it.text; c.dataset.id = it.id;
+    c.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", it.id); sel = c; });
+    c.addEventListener("click", (e) => { e.stopPropagation(); if (sel === c) { c.classList.remove("sel"); sel = null; } else { sel && sel.classList.remove("sel"); sel = c; c.classList.add("sel"); } });
+    return c; };
+  const place = (c, zone) => {
+    const slot = zone === pool ? pool : $(".slot", zone);
+    if (zone !== pool && slot.children.length >= cap) { const old = slot.firstElementChild; pool.appendChild(old); }
+    slot.appendChild(c); c.classList.remove("sel", "ok", "no"); sel = null; msg.textContent = "";
+  };
+  const fill = () => { pool.innerHTML = ""; $$(".slot", el).forEach((s) => (s.innerHTML = "")); (o.noShuffle ? items : shuffle(items)).forEach((it) => pool.appendChild(chip(it))); msg.textContent = ""; };
+  [pool, ...$$(".bk", el)].forEach((z) => {
+    z.addEventListener("dragover", (e) => { e.preventDefault(); z.classList.add("over"); });
+    z.addEventListener("dragleave", () => z.classList.remove("over"));
+    z.addEventListener("drop", (e) => { e.preventDefault(); z.classList.remove("over"); const c = $(`[data-id="${e.dataTransfer.getData("text/plain")}"]`, el); c && place(c, z); });
+    z.addEventListener("click", () => { if (sel) place(sel, z); });
+  });
+  $("[data-a=check]", el).onclick = () => {
+    let ok = 0;
+    $$(".bk", el).forEach((b) => $$(".chip", b).forEach((c) => { const good = items[+c.dataset.id].b === +b.dataset.b; c.classList.toggle("ok", good); c.classList.toggle("no", !good); if (good) ok++; }));
+    const left = $$(".chip", pool).length;
+    msg.textContent = left ? `${left} still to place. ${ok} correct so far.` : ok === items.length ? "All correct. " + (o.done || "") : `${ok} of ${items.length} correct. Red ones are in the wrong place; move them and check again.`;
+  };
+  $("[data-a=reset]", el).onclick = fill;
+  fill();
+}
+function match(el, o) {
+  classify(el, { match: true, cap: 1, prompt: o.prompt, buckets: o.pairs.map((p) => ({ label: p[0] })), items: o.pairs.map((p, i) => ({ text: p[1], b: i })), done: o.done });
+}
+
+/* ---------- ordering ---------- */
+function order(el, o) {
+  el.classList.add("ord");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<ol></ol><div class="row"><button class="b pri" data-a="check">Check order</button><button class="b" data-a="reset">Shuffle again</button></div><div class="msg" aria-live="polite"></div>`;
+  const ol = $("ol", el), msg = $(".msg", el);
+  let dragEl = null;
+  const make = (t, id) => { const li = document.createElement("li"); li.draggable = true; li.dataset.id = id; li.innerHTML = `<span>${t}</span><button class="b" type="button" aria-label="Move up">↑</button><button class="b" type="button" aria-label="Move down">↓</button>`;
+    li.addEventListener("dragstart", () => { dragEl = li; li.classList.add("drag"); });
+    li.addEventListener("dragend", () => { li.classList.remove("drag"); dragEl = null; });
+    li.addEventListener("dragover", (e) => { e.preventDefault(); if (!dragEl || dragEl === li) return; const r = li.getBoundingClientRect(); ol.insertBefore(dragEl, e.clientY < r.top + r.height / 2 ? li : li.nextSibling); });
+    $$("button", li)[0].onclick = () => { li.previousElementSibling && ol.insertBefore(li, li.previousElementSibling); };
+    $$("button", li)[1].onclick = () => { li.nextElementSibling && ol.insertBefore(li.nextElementSibling, li); };
+    return li; };
+  const fill = () => { ol.innerHTML = ""; let s; do { s = shuffle(o.items.map((t, i) => [t, i])); } while (o.items.length > 1 && s.every((x, i) => x[1] === i)); s.forEach(([t, i]) => ol.appendChild(make(t, i))); msg.textContent = ""; };
+  $("[data-a=check]", el).onclick = () => { let ok = 0; $$("li", ol).forEach((li, i) => { const g = +li.dataset.id === i; li.classList.toggle("ok", g); li.classList.toggle("no", !g); if (g) ok++; }); msg.textContent = ok === o.items.length ? "Correct order. " + (o.done || "") : `${ok} of ${o.items.length} in the right place.`; };
+  $("[data-a=reset]", el).onclick = fill; fill();
+}
+
+/* ---------- multiple choice ---------- */
+function quiz(el, o) {
+  el.classList.add("qz");
+  let score = 0, answered = 0;
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p class="qt">${i + 1}. ${q.q}</p>${q.opts.map((t, k) => `<button class="opt" data-k="${k}">${String.fromCharCode(65 + k)}. ${t}</button>`).join("")}<div class="why"><b>${"Answer: " + String.fromCharCode(65 + q.a)}.</b> ${q.why}</div></div>`).join("") + `<div class="score" aria-live="polite"></div><button class="b" data-a="again">Try again</button>`;
+  const sc = $(".score", el);
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i];
+    $$(".opt", box).forEach((b) => b.addEventListener("click", () => { if (box.classList.contains("done")) return; box.classList.add("done"); answered++; const k = +b.dataset.k; if (k === q.a) score++; b.classList.add(k === q.a ? "ok" : "no"); $$(".opt", box)[q.a].classList.add("ok"); sc.textContent = `Score: ${score} / ${answered} answered (of ${o.qs.length})`; })); });
+  $("[data-a=again]", el).onclick = () => { score = answered = 0; sc.textContent = ""; $$(".q", el).forEach((b) => { b.classList.remove("done"); $$(".opt", b).forEach((x) => x.classList.remove("ok", "no")); }); };
+}
+
+/* ---------- calculations ---------- */
+function calc(el, o) {
+  el.classList.add("calc");
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p>${i + 1}. ${q.q}</p>
+    <div class="row"><input type="text" inputmode="decimal" aria-label="Answer ${i + 1}" placeholder="${q.ph || "answer"}">${q.unit ? `<span>${q.unit}</span>` : ""}<button class="b pri" data-a="c">Check</button><button class="b" data-a="h">Hint</button><button class="b" data-a="s">Show working</button><span class="fb" aria-live="polite"></span></div>
+    <div class="sol" data-s="h">${q.hint || "Write the formula first, then substitute."}</div><div class="sol" data-s="s">${q.sol}</div></div>`).join("");
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i], inp = $("input", box), fb = $(".fb", box);
+    const check = () => { const v = parseFloat(inp.value.replace(/[,$%\s−]/g, (m) => (m === "−" ? "-" : ""))); const good = !isNaN(v) && Math.abs(v - q.a) <= (q.tol ?? 0.01); fb.textContent = good ? "✓ Correct" : "✗ Not quite"; fb.className = "fb " + (good ? "ok" : "no"); };
+    $("[data-a=c]", box).onclick = check; inp.addEventListener("keydown", (e) => e.key === "Enter" && check());
+    $("[data-a=h]", box).onclick = () => $("[data-s=h]", box).classList.toggle("show");
+    $("[data-a=s]", box).onclick = () => $("[data-s=s]", box).classList.toggle("show"); });
+}
+
+/* ---------- flashcards ---------- */
+function cards(el, o) {
+  let deck = o.cards.map((c) => c), i = 0, back = false, known = new Set();
+  el.classList.add("fc");
+  el.innerHTML = `<div class="face" tabindex="0" role="button" aria-label="Flip card"></div><div class="row" style="margin-top:10px"><button class="b" data-a="p">◀</button><button class="b" data-a="f">Flip</button><button class="b" data-a="n">▶</button><button class="b" data-a="s">Shuffle</button><button class="b pri" data-a="k">I know this</button><span class="note" data-c></span></div>`;
+  const face = $(".face", el), cnt = $("[data-c]", el);
+  const paint = () => { const c = deck[i]; face.className = "face" + (back ? " back" : ""); face.innerHTML = `<div><small>${back ? "Definition" : "Term"}</small>${back ? c[1] : "<b>" + c[0] + "</b>"}</div>`; cnt.textContent = `${i + 1} / ${deck.length} · known ${known.size}`; };
+  const flip = () => { back = !back; paint(); };
+  face.onclick = flip; face.onkeydown = (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), flip());
+  $("[data-a=f]", el).onclick = flip;
+  $("[data-a=n]", el).onclick = () => { i = (i + 1) % deck.length; back = false; paint(); };
+  $("[data-a=p]", el).onclick = () => { i = (i + deck.length - 1) % deck.length; back = false; paint(); };
+  $("[data-a=s]", el).onclick = () => { deck = shuffle(deck); i = 0; back = false; paint(); };
+  $("[data-a=k]", el).onclick = () => { known.add(deck[i][0]); i = (i + 1) % deck.length; back = false; paint(); };
+  paint();
+}
+
+window.Lib = { initTabs, SV, ptsPath, stepper, slider, classify, match, order, quiz, calc, cards, fmtN, esc };
+
+/* Generic axes-and-curves helper for micro diagrams. Plot({xmax,ymax,xl,yl}) returns mapping and drawing functions that build SVG strings. */
+function Plot(o) {
+  const W = o.W || 760, H = o.H || 400, l = o.l || 66, r = o.r || 36, t = o.t || 26, b = o.b || 50;
+  const X = (x) => l + (x / o.xmax) * (W - l - r), Y = (y) => H - b - (y / o.ymax) * (H - t - b);
+  const P = { W, H, X, Y };
+  P.axes = () => SV.line(X(0), Y(o.ymax), X(0), Y(0)) + SV.line(X(0), Y(0), X(o.xmax), Y(0))
+    + SV.text(X(0) + 8, t - 6, o.yl || "Price / costs (£)", "sm") + SV.text(X(o.xmax), Y(0) + 34, o.xl || "Quantity", "sm", { "text-anchor": "end" });
+  P.curve = (f, cls = "c1", x0 = 0, x1 = o.xmax, extra) => {
+    const pts = [];
+    for (let i = 0; i <= 80; i++) { const x = x0 + (x1 - x0) * i / 80, y = f(x); if (isFinite(y) && y >= -0.001 && y <= o.ymax) pts.push([X(x), Y(y)]); }
+    return pts.length > 1 ? SV.path(ptsPath(pts), cls, extra) : "";
+  };
+  P.seg = (xa, ya, xb, yb, cls = "c1", extra) => SV.line(X(xa), Y(ya), X(xb), Y(yb), cls, extra);
+  P.label = (x, y, txt, cls = "lbl bd t1", anchor = "start") => SV.text(X(x) + 4, Y(y) + 4, txt, cls, { "text-anchor": anchor });
+  P.guide = (x, y, extra) => SV.line(X(0), Y(y), X(x), Y(y), "gr", extra) + SV.line(X(x), Y(y), X(x), Y(0), "gr", extra);
+  P.dot = (x, y, cls = "dot1", r = 6, extra) => SV.circle(X(x), Y(y), r, cls, extra);
+  P.tx = (x, txt, cls = "sm") => SV.text(X(x), Y(0) + 18, txt, cls, { "text-anchor": "middle" });
+  P.ty = (y, txt, cls = "sm") => SV.text(X(0) - 8, Y(y) + 4, txt, cls, { "text-anchor": "end" });
+  P.rect = (xa, ya, xb, yb, cls = "f1", extra) => SV.rect(X(xa), Y(yb), X(xb) - X(xa), Y(ya) - Y(yb), cls, extra);
+  return P;
+}
+
+
+Lib.initTabs();
+</script>
+<style id=site-pill>.site-pill{position:fixed;right:12px;bottom:12px;opacity:.8;z-index:2147483000;display:flex;gap:2px;font:600 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:rgba(20,24,28,.88);border-radius:999px;padding:4px;box-shadow:0 2px 10px rgba(0,0,0,.25)}.site-pill a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap}.site-pill a:hover,.site-pill button:hover{background:rgba(255,255,255,.18)}.site-pill button{font:inherit;color:#fff;background:transparent;border:0;border-left:1px solid rgba(255,255,255,.25);border-radius:0 999px 999px 0;padding:8px 12px;cursor:pointer}.site-pill button.is-done{color:#7be0a0}@media print{.site-pill{display:none}}.site-pill .pill-more{display:none}@media(max-width:700px){body{padding-bottom:64px}.site-pill{right:8px;bottom:8px;opacity:.6;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 16px)}.site-pill>*:not(.pill-more){display:none}.site-pill.open{opacity:.95}.site-pill.open>*:not(.pill-more):not([hidden]){display:inline-block}.site-pill .pill-more{display:block;border:0;border-radius:999px;width:36px;height:36px;padding:0;text-align:center;font-size:18px}.site-pill.open .pill-more{border-left:0}}</style><div class="site-pill"><button type="button" class="pill-more" aria-label="Menu" onclick="this.parentNode.classList.toggle(&#39;open&#39;)">☰</button><a href="../../a-econ/exam-prep/writing-skills/#res">← Writing clear answers</a><a href="../../">Home</a><button type="button" title="Light / dark" onclick="var r=document.documentElement,d=(r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('site.theme',d)}catch(e){}">◐</button><button data-done-slug="marked-essays" hidden></button><button data-role-toggle="marked-essays" hidden></button><button data-role-delete="marked-essays" hidden></button><button data-role-restore="marked-essays" hidden></button></div><script src="../../assets/config.js?v=1796198863"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../../assets/app.js?v=1796198863"></script><script src="../../assets/gate.js?v=1796198863" data-courses="a-econ"></script><script>document.addEventListener('click',function(e){var t=e.target.closest('[role=tab],.tab,.tabbar button,.tabs button,.section-tabs button,[data-tab],[data-panel-tab]');if(!t)return;var n=t,s=false;while(n&&n!==document.body){var p=getComputedStyle(n).position;if(p==='sticky'||p==='fixed'){s=true;break}n=n.parentElement}if(s)setTimeout(function(){window.scrollTo(0,0)},30)});</script><script>document.addEventListener('click',function(e){var p=document.querySelector('.site-pill.open');if(p&&!p.contains(e.target))p.classList.remove('open')});addEventListener('scroll',function(){var p=document.querySelector('.site-pill.open');if(p)p.classList.remove('open')},{passive:true});</script></body></html>

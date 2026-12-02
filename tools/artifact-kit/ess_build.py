@@ -1,0 +1,98 @@
+"""Writes ess.body.html and ess.js from ess_data.py. Then: python3 assemble.py ess "Marked Essays and Improvements" marked-essays"""
+import re, html, pathlib
+from ess_data import ESSAYS
+d = pathlib.Path(__file__).parent
+TAGS = {"k": "K", "a": "A", "n": "N", "e": "E"}
+
+def conv(text):
+    t = html.escape(text.strip(), quote=False)
+    t = re.sub(r"\{(k|a|n|e):(.*?)\}", lambda m: f'<span class="mk {m[1]}" data-t="{TAGS[m[1]]}">{m[2]}</span>', t, flags=re.S)
+    t = re.sub(r"\{x(\d+):(.*?)\}", lambda m: f'<mark class="hl miss" data-n="{m[1]}">{m[2]}</mark>', t, flags=re.S)
+    t = re.sub(r"\{del:(.*?)\}", lambda m: f"<del>{m[1]}</del>", t, flags=re.S)
+    return "".join(f"<p>{p.strip()}</p>" for p in t.split("\n\n") if p.strip())
+
+e = html.escape
+CSS = """<style>
+.qbox{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0 16px}
+.qbox .qt{font-weight:600;margin:4px 0}
+.mkgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.mkgrid{grid-template-columns:1fr}}
+.stu{border:1px dashed var(--line);background:var(--surface);padding:12px 16px;border-radius:8px}
+.stu b.h,.mkpanel b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.stu p{margin:0 0 .8em}
+.mkpanel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+@media(min-width:861px){.mkpanel{position:sticky;top:12px}}
+.mkpanel .score{font:700 1.6rem var(--serif);margin:0}
+.mkpanel h4{margin:14px 0 4px;font-size:.95rem}
+.mkpanel ul,.mkpanel ol{margin:0;padding-left:20px;font-size:.92rem}
+.mkpanel li{margin-bottom:5px}
+.mkpanel .tg{font:700 .7rem var(--sans);padding:1px 6px;border-radius:99px;color:#fff;margin-right:4px}
+.tg.K{background:var(--k)} .tg.A{background:var(--a)} .tg.N{background:var(--n)} .tg.E{background:var(--e)}
+mark.hl{padding:1px 3px;border-radius:3px;color:inherit;background:var(--bad-soft);border-bottom:2px solid var(--bad)}
+mark.hl[data-n]::after{content:attr(data-n);font:700 .64rem var(--sans);vertical-align:super;margin-left:2px;color:var(--bad)}
+.stu .mk{border-bottom-width:2px}
+.stu del{opacity:.6}
+.diagbox{border:1px dashed var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.95rem}
+table.tb{border-collapse:collapse;margin:10px 0;font-size:.95rem;width:100%}
+table.tb th,table.tb td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}
+table.tb th{background:var(--soft)}
+.legend2{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin:8px 0}
+.legend2 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend2 .miss i{background:var(--bad-soft);border-bottom:2px solid var(--bad)}
+.ans p{margin:0 0 .8em}
+</style>"""
+
+tabs = "\n".join(f'  <button role="tab" data-p="{x["id"]}">{e(x["tab"])}</button>' for x in ESSAYS)
+secs = []
+for x in ESSAYS:
+    earned = "".join(f'<li><span class="tg {t}">{t}</span>{e(s)}</li>' for t, s in x["earned"])
+    missed = "".join(f"<li>{e(s)}</li>" for s in x["missed"])
+    omitted = "".join(f"<li>{e(s)}</li>" for s in x["omitted"])
+    rows = "".join(f"<tr><td>{conv(a)[3:-4]}</td><td>{conv(b)[3:-4]}</td></tr>" for a, b in x["changes"])
+    secs.append(f"""
+<section id="{x['id']}" role="tabpanel" hidden>
+  <h2>{e(x['title'])}</h2>
+  <div class="qbox"><span class="cmd">{e(x['cmd'])}</span> <span class="mark">{e(x['marks'])}</span><p class="qt">{e(x['q'])}</p><p class="note">{e(x['ctx'])}</p></div>
+
+  <h3>Her answer, marked</h3>
+  <div class="mkgrid">
+    <div class="stu"><b class="h">Student answer, typed as written</b>{conv(x['essay'])}</div>
+    <aside class="mkpanel">
+      <b class="h">Marking</b>
+      <p class="score">{e(x['score'])}</p>
+      <p class="note">{e(x['split'])}</p>
+      <h4>How the marks were earned</h4><ul>{earned}</ul>
+      <h4>How marks were missed: in the text</h4><ol>{missed}</ol>
+      <h4>How marks were missed: not there at all</h4><ul>{omitted}</ul>
+    </aside>
+  </div>
+
+  <h3>An improved version</h3>
+  <div class="diagbox"><b>Diagram to draw first.</b> {e(x['diagram'])}</div>
+  <div class="ans">{conv(x['improved'])}</div>
+  <p class="note">An answer like this is aiming at about {e(x['band'])}. Wording is hedged (could, may, likely) because the analysis is conditional.</p>
+
+  <h3>What changed, and why it earns more</h3>
+  <table class="tb"><tr><th>What changed</th><th>Why it earns more marks</th></tr>{rows}</table>
+</section>""")
+
+body = f"""{CSS}
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Edexcel A-Level Economics A · 9EC0 · Exam preparation</div>
+  <h1>Marked Essays and Improvements</h1>
+  <p class="lead">Six real answers, typed up as written. For each one: the question, the answer with the marks it earned and missed highlighted beside a marking panel, then an improved version and an explanation of why each change earns more.</p>
+  <div class="key"><span class="k"><i></i>Knowledge (K)</span><span class="a"><i></i>Application (A)</span><span class="n"><i></i>Analysis (N)</span><span class="e"><i></i>Evaluation (E)</span></div>
+  <div class="legend2"><span class="miss"><i></i>Mark missed (the number matches the marking panel)</span></div>
+  <p class="note">Marks are estimates against the Edexcel level descriptors (knowledge, application and analysis, then evaluation) and are not official. The wording of the questions is paraphrased where a longer extract was used.</p>
+</header>
+
+<nav class="tablist" role="tablist" aria-label="Essays">
+{tabs}
+</nav>
+{''.join(secs)}
+</div>
+"""
+(d / "ess.body.html").write_text(body, encoding="utf-8")
+(d / "ess.js").write_text("", encoding="utf-8")
+print(len(body) // 1024, "KB")
