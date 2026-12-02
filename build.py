@@ -407,12 +407,31 @@ TAB_SCROLL = ("<script>document.addEventListener('click',function(e){var t=e.tar
               "if(s)setTimeout(function(){window.scrollTo(0,0)},30)});</script>")
 
 
-def inject_pill(text, back_href, back_label, home_href, slug, courses, review=True):
+CRUMB_CSS = ("<style id=site-crumbs>.lesson-crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 16px;"
+             "font:500 13px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f1eee7;color:#5a6772;border-bottom:1px solid rgba(0,0,0,.08)}"
+             ".lesson-crumbs a{color:#2b5d7c;text-decoration:none}.lesson-crumbs a:hover{text-decoration:underline}.lesson-crumbs i{font-style:normal;opacity:.5}"
+             ".lesson-crumbs span{color:#2b3640;font-weight:600}"
+             "@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lesson-crumbs{background:#1a2128;color:#9aa8b2;border-color:rgba(255,255,255,.1)}"
+             ":root:not([data-theme=light]) .lesson-crumbs a{color:#7fb6d6}:root:not([data-theme=light]) .lesson-crumbs span{color:#e6edf2}}"
+             ":root[data-theme=dark] .lesson-crumbs{background:#1a2128;color:#9aa8b2;border-color:rgba(255,255,255,.1)}:root[data-theme=dark] .lesson-crumbs a{color:#7fb6d6}:root[data-theme=dark] .lesson-crumbs span{color:#e6edf2}"
+             "@media print{.lesson-crumbs{display:none}}</style>")
+
+
+def crumb_bar(crumbs, root):
+    parts = [f'<a href="{root}{h}">{esc(l)}</a>' if h is not None else f"<span>{esc(l)}</span>" for l, h in crumbs]
+    return f'{CRUMB_CSS}<nav class="lesson-crumbs" aria-label="Breadcrumb">{"<i>/</i>".join(parts)}</nav>'
+
+
+def inject_pill(text, back_href, back_label, home_href, slug, courses, review=True, crumbs=None):
     done_btn = f'<button data-done-slug="{slug}" hidden></button><button data-role-toggle="{slug}" hidden></button><button data-role-delete="{slug}" hidden></button><button data-role-restore="{slug}" hidden></button>'
     pill = (f'{PILL_CSS}<div class="site-pill"><button type="button" class="pill-more" aria-label="Menu" onclick="this.parentNode.classList.toggle(&#39;open&#39;)">☰</button><a href="{back_href}">← {esc(back_label)}</a>'
             f'<a href="{home_href}">Home</a><button type="button" title="Light / dark" onclick="{THEME_CLICK}">◐</button>{done_btn}</div>'
             f'{auth_scripts(home_href, courses)}{TAB_SCROLL}{PILL_JS}')
     text = text.replace("<head>", "<head>" + THEME_HEAD + GATE_HEAD, 1) if "<head>" in text else THEME_HEAD + GATE_HEAD + text
+    if crumbs:
+        m = re.search(r"<body[^>]*>", text)
+        bar = crumb_bar(crumbs, home_href)
+        text = text[:m.end()] + bar + text[m.end():] if m else bar + text
     if "</body>" in text:
         i = text.rfind("</body>")
         return text[:i] + pill + text[i:]
@@ -428,13 +447,16 @@ def build_artifacts():
         depth_root = "../../"
         back = depth_root + info["path"] + ("" if is_review(a) else "#res")
         label = f"Chapter {ch['label']}" if ch["n"] else ch["title"]
+        c = COURSES[first[0]]
+        ch_label = f"{ch['label']}: {ch['title']}" if ch["n"] else ch["title"]
+        crumbs = [("Home", ""), (c["title"], f"{first[0]}/")] + list(info["parents"]) + [(ch_label, info["path"]), (a["title"], None)]
         for f in src.rglob("*"):
             if f.is_dir():
                 continue
             target = dest / f.relative_to(src)
             target.parent.mkdir(parents=True, exist_ok=True)
             if f.suffix == ".html":
-                target.write_text(bust(inject_pill(f.read_text(encoding="utf-8"), back, label, depth_root, a["slug"], sorted({c for c, _ in a["places"] if c in COURSES}), is_review(a))), encoding="utf-8")
+                target.write_text(bust(inject_pill(f.read_text(encoding="utf-8"), back, label, depth_root, a["slug"], sorted({c for c, _ in a["places"] if c in COURSES}), is_review(a), crumbs)), encoding="utf-8")
             else:
                 shutil.copy2(f, target)
 
