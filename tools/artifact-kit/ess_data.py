@@ -267,4 +267,58 @@ However, this market may not be fully contestable, following by Coca-Cola's £3.
           ("Rising wages are treated as running costs, not sunk costs.","Correct economic terms keep the analysis accurate."),
           ("A conclusion is added that gives a view, names the most significant factor and says what would change it.","The question asks whether the market is contestable, and only a conclusion answers it. This is where the missing evaluation marks come from.")],
  band="12 to 14 / 15"),
+dict(
+ id="e7", tab="Fragrance (25)", title="Contestability of the fragrance industry", cmd="Evaluate", marks="25 marks",
+ q="Evaluate the level of contestability in the fragrance industry or another industry of your choice.",
+ ctx="2024 Paper 1, Q8. The stem says Bytedance, which owns TikTok, has launched its own fragrance, Emotif, and has already entered food and drink markets.",
+ score="15 / 25 (estimate)", split="Knowledge, application and analysis about 10 / 16, evaluation about 5 / 9. There was no marker feedback on this one, so this is my estimate.",
+ essay="""{x1:A contestable market is where there is freedom to entry to fragrance industry and the cost of entry and exiting is low.} {a:For Bytedance, the cost of entry to the fragrance industry is relatively low in China, making it more contestable because "Emotif" can be sold through platform like TikTok, reducing cost for renting a physical store. Also, it doesn't to build its own factory and hire perfumer to develop its products. It could contract out to specialist companies, who have formulated scent, bottle which keeps the cost of entry low.}
+
+{e:However, the fragrance market could be less contestable due to brand loyalty of consumer to other global brand e.g. Jo Malone as it is a luxury good with unique layering of scents, which could not be done by just contracting out to have formulated scent. For Bytedance to attract consumers, they need to invest on R&D to make the scent more differentiated. This hugely increased the sunk cost as there's uncertainty if the investment can be 'recovered' which increases the barrier to entry higher.}
+
+{n:The fragrance market can be contestible as Jo Malone charges high price for each bottle of perfume and the retail price is greater than AC at P1, attracting new entrant to join e.g. Bytedance because of the supernormal profit (P1P2AB). For incumbents, to deter competition, they may do seasonal promotion, lowering the price closer to the AC at nearly P2, at the same time not lowering the brand image by too much.} {x2:(Bytedance could do hit and run competition to capture some of the profit from other brands.)} {x3:(As P is closer to AC, productive efficiency can be achieved, which is a result of a contestable market)}
+
+However, {x4:it's really unlikely that brands like Jo Malone would decrease the price equal MC.} {a:It is under the company Estée Lauder which has great market share.} {x5:This makes the fragrance company less contestable.} {n:It can input factor of production (raw material) in bulks, enjoying purchasing economies of scale, having cost advantage and LRAC will fall. Small, niche perfume brand may not be easy to enter as the AC is not as low. Therefore, barrier of entry increases.}
+
+{e:Overall, the contestability of fragrance highly depend on consumer loyalty, access to online platform and the cost of entry and leave.} In my opinion, the contestability of the fragrance industry is low because {x6:consumer may value the quality more, formulated scent may decrease the cost of entry but it may not attract consumer as it doesn't provide unique experience. Making the barrier to entry high and potentially high sunk cost for R&D.}""",
+ earned=[("A","Strong use of the stem: TikTok as a sales channel instead of shops, and contracting out production to specialist scent and bottle makers."),
+         ("A","Real brands used well: Jo Malone as a luxury incumbent owned by Estée Lauder."),
+         ("N","Good chains: R&D spending is a sunk cost that raises the risk of entry; bulk buying lowers LRAC and gives incumbents a cost advantage."),
+         ("N","Limit pricing is linked to the diagram: price lowered from P1 towards AC (P2) to deter entry."),
+         ("E","Arguments on both sides, and a clear verdict in the conclusion (contestability is low).")],
+ missed=["The definition misses the two ideas that define contestability: low sunk costs, and the threat of entry keeping incumbents' prices near AC, whatever the number of firms.",
+         "Hit-and-run entry contradicts the paragraph before, which says Bytedance would face high sunk R&D costs. Hit and run is only possible if sunk costs are low.",
+         "P close to AC means normal profit. Productive efficiency means producing at the lowest point of AC, which is a separate claim and is not shown.",
+         "The threat of entry pushes price towards AC, not MC. The chain drifts to a different benchmark (allocative efficiency).",
+         "Market share on its own does not reduce contestability. The reason is the cost advantage, which comes in the next sentence, so the claim comes before its cause.",
+         "The conclusion crams three reasons into one long sentence and does not say which one matters most, or why it outweighs the low entry costs from the first paragraph."],
+ omitted=["Advertising and brand-building, the biggest sunk cost in luxury fragrance, is not named as a barrier.",
+          "The diagram is on the back page and is not referred to by its labels until the third paragraph. Label AC and the profit area and refer to them where they are used.",
+          "No distinction between parts of the market (luxury versus mass market), which would turn \"it depends\" into a specific judgement.",
+          "The stem point that Bytedance has already entered food and drink is not used."],
+ diagram="Two diagrams. (1) A contestable market: AR, MR and MC = AC, with an incumbent's profit-maximising price P1 above AC and supernormal profit shaded, then price P2 = AC under the threat of entry. (2) Economies of scale: LRAC falling, with a large group at a lower cost per bottle than a small niche brand.",
+ improved="""{k:A contestable market is one where barriers to entry and exit are low and sunk costs are small, so the threat of entry can keep incumbents' prices close to average cost, whatever the number of firms.}
+
+{a:Bytedance can sell its fragrance, Emotif, directly through TikTok, so it does not need to rent shops.} {n:It can also contract out production to specialist firms that already formulate scents and make bottles. It therefore does not need to build a factory or employ its own perfumers. Most of its entry costs can be stopped if it leaves, so few of them are sunk. If Emotif fails, Bytedance can leave without losing much.} {a:The stem says Bytedance has already entered food and drink, which suggests a firm with its own sales platform can move between consumer markets quickly.}
+
+{n:Established brands such as Jo Malone charge high prices, so price is above average cost and they earn supernormal profit. That profit attracts entrants such as Bytedance. To reduce the incentive to enter, incumbents may lower prices towards average cost, for example through seasonal promotions. Price then moves towards AC and supernormal profit falls. This is the outcome a contestable market predicts.}
+
+[[dg:contestF]]
+
+{n:However, the fragrance market may be less contestable than this suggests. Buyers of luxury fragrance are often loyal to established brands. To win them over, an entrant would need to spend heavily on advertising and product development. That spending cannot be recovered if the entrant leaves, so it is a sunk cost. High sunk costs make entry riskier, so the threat of entry is weaker.}
+
+{a:Jo Malone is owned by Estée Lauder, one of the largest beauty groups.} {n:A large group can buy raw materials and packaging in bulk, so its average cost per bottle is lower. A small niche brand buys in smaller amounts, so its average cost is higher. The incumbent can price below the entrant's average cost and still cover its own. Entry is therefore less attractive.}
+
+[[dg:lracF]]
+
+{e:How strong these barriers are depends on the entrant. Bytedance already reaches millions of users and holds data on them, so its cost of building a brand is lower than a small independent brand's, and brand loyalty is less of a barrier for it. Hit-and-run entry is still unlikely, because once an entrant has spent on building a brand it cannot leave without losing that spending.}
+
+{e:Overall, the fragrance industry is likely to have low contestability at the luxury end and higher contestability in the mass market. The most significant factor is the sunk cost of building a brand, because luxury buyers pay for the brand and the experience rather than the scent alone. This outweighs the low cost of contracting out production. The judgement would change if social-media selling keeps reducing the cost of reaching consumers, which would make entry easier for firms like Bytedance.}""",
+ changes=[("The definition includes low sunk costs and the threat of entry, not just \"freedom to enter\".","The rest of the essay is measured against the definition, so precise knowledge at the start supports every later chain."),
+          ("Hit and run is used only where sunk costs are low, and evaluated where they are high.","The answer no longer contradicts itself, so both the analysis and the evaluation can be credited."),
+          ("Price moves towards AC (normal profit), not MC, and the productive efficiency claim is removed.","The chain stays on one benchmark, so it reaches its target without drifting into a different model."),
+          ("Advertising and brand-building are named as the main sunk cost.","This is the key barrier in luxury fragrance, so it adds strong application and analysis."),
+          ("Each barrier has its own paragraph and diagram, then the evaluation tests who the entrant is.","Evaluation tied to a specific link (the size of sunk costs for different entrants) earns AO4 marks."),
+          ("The conclusion splits luxury from mass market and names the most significant factor.","A justified, weighed judgement is what separates the top evaluation band from the middle.")],
+ band="20 to 22 / 25"),
 ]

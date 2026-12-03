@@ -57,8 +57,8 @@ function discrim(el, o) {
 }
 
 /* Economies of scale: LRAC = 6 + 0.00045 (Q - 150)^2 shaped as a U, movement down it. */
-function lrac(el) {
-  const P = Plot({ xmax: 300, ymax: 16, xl: "Output (phones)", yl: "Cost per unit (£)", W: 640, H: 340 });
+function lrac(el, o = {}) {
+  const P = Plot({ xmax: 300, ymax: 16, xl: o.xl || "Output (phones)", yl: "Cost per unit (£)", W: 640, H: 340 });
   const f = (q) => 6 + 0.0004 * (q - 190) * (q - 190);
   let s = P.axes() + P.curve(f, "c3", 20, 290) + P.label(288, f(288) - 0.6, "LRAC", "lbl bd t3", "end");
   s += P.seg(70, 0, 70, f(70), "gr") + P.seg(0, f(70), 70, f(70), "gr") + P.seg(150, 0, 150, f(150), "gr") + P.seg(0, f(150), 150, f(150), "gr");
@@ -87,8 +87,8 @@ function monopoly(el) {
 }
 
 /* Contestable market: AR = 24 - 0.1Q, MR = 24 - 0.2Q, MC = AC = 8. Profit-maximising price 16 at Q = 80; limit price = AC at Q = 160. */
-function contest(el) {
-  const P = Plot({ xmax: 250, ymax: 26, xl: "Quantity of coffees", yl: "Price / cost (£)", W: 640, H: 360 });
+function contest(el, o = {}) {
+  const P = Plot({ xmax: 250, ymax: 26, xl: o.xl || "Quantity of coffees", yl: "Price / cost (£)", W: 640, H: 360 });
   const AR = (q) => 24 - 0.1 * q, MR = (q) => 24 - 0.2 * q;
   let s = P.axes() + P.rect(0, 8, 80, 16, "f3");
   s += P.curve(AR, "c1", 0, 240) + P.label(238, AR(238) + 1, "AR = D", "lbl bd t1", "end");
@@ -107,6 +107,8 @@ const DG = {
   mono2: (el) => monopsony(el, { d: "D = MRP", s: "S = AC of supply", xl: "Quantity of books bought", yl: "Price paid to publishers (£)", ac: 10.6, acl: "Publisher's AC" }),
   nat: natural,
   pd: (el) => discrim(el, { a: "Adults (A): inelastic", b: "Young persons (B): elastic", c: "Total market (C): one price" }),
-  lrac, monopoly, contest,
+  lrac: (el) => lrac(el), monopoly, contest: (el) => contest(el),
+  contestF: (el) => contest(el, { xl: "Quantity of perfume (bottles)" }),
+  lracF: (el) => lrac(el, { xl: "Output (bottles)" }),
 };
 document.querySelectorAll("[data-dg]").forEach((el) => DG[el.dataset.dg](el));
