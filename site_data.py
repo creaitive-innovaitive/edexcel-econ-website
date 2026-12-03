@@ -188,7 +188,7 @@ ARTIFACTS = [
      "desc": "Turn what you know into a short, connected chain: point, target, steps, link back. Before-and-after rewrites, practice and a checklist.",
      "places": [(A, "writing-skills")]},
     {"src": "marked-essays", "title": "Marked Essays and Improvements", "kind": "Exam technique",
-     "desc": "Seven typed-up student answers with the marks earned and missed highlighted, then an improved version and why each change earns more.",
+     "desc": "Eight typed-up student answers with the marks earned and missed highlighted, then an improved version and why each change earns more.",
      "places": [(A, "writing-skills")]},
     {"src": "technique-25-mark-essays", "title": "25-Mark Essay Structure", "kind": "Exam technique",
      "desc": "Planning, paragraph structure and timing for the 25-mark extended response.",

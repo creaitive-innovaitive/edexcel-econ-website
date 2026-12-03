@@ -10,12 +10,12 @@ function monopsony(el, o) {
   s += SV.poly([[P.X(Qm), P.Y(Mm)], [P.X(Qm), P.Y(Pm)], [P.X(80), P.Y(12)]], "f2");
   s += P.curve(MRP, "c1", 0, 160) + P.label(158, MRP(158) + 2.6, o.d, "lbl bd t1", "end");
   s += P.curve(S, "c3", 0, 160) + P.label(152, S(152) + 1.6, o.s, "lbl bd t3", "end");
-  s += P.curve(MCI, "c4", 0, 80) + P.label(79, MCI(79) - 1.6, "MCI", "lbl bd t4", "end");
+  s += P.curve(MCI, "c4", 0, 80) + P.label(79, MCI(79) - 1.6, o.mci || "MCI", "lbl bd t4", "end");
   if (o.ac) s += P.seg(0, o.ac, 160, o.ac, "c2", { "stroke-dasharray": "6 5" }) + P.label(158, o.ac + 0.9, o.acl, "lbl bd t2", "end");
   s += P.seg(Qm, 0, Qm, Mm, "gr") + P.seg(0, Pm, Qm, Pm, "gr") + P.seg(0, 12, 80, 12, "gr") + P.seg(80, 0, 80, 12, "gr");
   s += P.dot(Qm, Mm, "dot4", 5) + P.dot(Qm, Pm, "dot3", 5) + P.dot(80, 12, "dot1", 5);
-  s += P.ty(Pm, "P₁") + P.ty(12, "Pc") + P.tx(Qm, "Q₁") + P.tx(80, "Qc");
-  s += SV.text(P.X(Qm) - 10, P.Y(Mm) + 4, "MCI = MRP", "sm bd t4", { "text-anchor": "end" }) + SV.text(P.X(Qm) + 24, P.Y(Pm) + 26, "DWL", "sm bd t2");
+  s += P.ty(Pm, o.p1 || "P₁") + P.ty(12, o.pc || "Pc") + P.tx(Qm, o.q1 || "Q₁") + P.tx(80, o.qc || "Qc");
+  s += SV.text(P.X(Qm) - 10, P.Y(Mm) + 4, (o.mci || "MCI") + " = " + (o.dshort || "MRP"), "sm bd t4", { "text-anchor": "end" }) + SV.text(P.X(Qm) + 24, P.Y(Pm) + 26, "DWL", "sm bd t2");
   el.innerHTML = svgWrap(P, s);
 }
 
@@ -69,19 +69,20 @@ function lrac(el, o = {}) {
 }
 
 /* Monopoly profit: AR = 24 - 0.1Q, MR = 24 - 0.2Q, MC = 4 + 0.05Q, AC = 4 + 0.025Q + 560/Q. MC = MR at Q = 80, P = 16, AC = 13. */
-function monopoly(el) {
-  const P = Plot({ xmax: 250, ymax: 26, xl: "Quantity of phones", yl: "Price / costs (£)", W: 640, H: 380 });
+function monopoly(el, o = {}) {
+  const P = Plot({ xmax: 250, ymax: 26, xl: o.xl || "Quantity of phones", yl: "Price / costs (£)", W: 640, H: 380 });
   const AR = (q) => 24 - 0.1 * q, MR = (q) => 24 - 0.2 * q, MC = (q) => 4 + 0.05 * q, AC = (q) => 4 + 0.025 * q + 560 / q;
   let s = P.axes() + P.rect(0, AC(80), 80, AR(80), "f3");
   s += P.curve(AR, "c1", 0, 240) + P.label(238, AR(238) + 1, "AR = D", "lbl bd t1", "end");
   s += P.curve(MR, "c2", 0, 120) + P.label(118, 1.2, "MR", "lbl bd t2", "end");
   s += P.curve(MC, "c4", 0, 248) + P.label(248, MC(248) + 1.6, "MC", "lbl bd t4", "end");
-  s += P.curve(AC, "c3", 40, 248) + P.label(248, AC(248) - 2, "AC", "lbl bd t3", "end");
+  s += P.curve(AC, "c3", 40, 248) + P.label(248, AC(248) - 2, o.acl || "AC", "lbl bd t3", "end");
   s += P.seg(80, 0, 80, AR(80), "gr") + P.seg(0, AR(80), 80, AR(80), "gr") + P.seg(0, AC(80), 80, AC(80), "gr") + P.seg(0, MC(80), 80, MC(80), "gr");
   s += P.dot(80, MC(80), "dot4", 5) + P.dot(80, AR(80), "dot1", 6) + P.dot(80, AC(80), "dot3", 5);
   s += P.ty(AR(80), "P") + P.ty(AC(80), "AC") + P.ty(MC(80), "MC") + P.tx(80, "Q");
   s += SV.text(P.X(3), P.Y(AR(80)) + 15, "Supernormal", "sm bd t3") + SV.text(P.X(3), P.Y(AR(80)) + 28, "profit", "sm bd t3");
-  s += SV.text(P.X(3), P.Y(11.6), "P above MC:", "sm bd t2") + SV.text(P.X(3), P.Y(11.6) + 14, "allocatively inefficient", "sm bd t2");
+  if (o.p2) { const q2 = 123.8, p2 = AR(q2); s += P.seg(q2, 0, q2, p2, "gr") + P.seg(0, p2, q2, p2, "gr") + P.dot(q2, p2, "dot2", 6) + P.ty(p2, "P₂") + P.tx(q2, "Q₂") + SV.text(P.X(q2) + 10, P.Y(p2) - 10, "AR = AC: normal profit", "sm bd t2"); }
+  if (!o.noPMC) s += SV.text(P.X(3), P.Y(11.6), "P above MC:", "sm bd t2") + SV.text(P.X(3), P.Y(11.6) + 14, "allocatively inefficient", "sm bd t2");
   s += SV.text(P.X(80), P.Y(0) + 34, "(MC = MR)", "sm bd t4", { "text-anchor": "middle" });
   el.innerHTML = svgWrap(P, s);
 }
@@ -90,15 +91,40 @@ function monopoly(el) {
 function contest(el, o = {}) {
   const P = Plot({ xmax: 250, ymax: 26, xl: o.xl || "Quantity of coffees", yl: "Price / cost (£)", W: 640, H: 360 });
   const AR = (q) => 24 - 0.1 * q, MR = (q) => 24 - 0.2 * q;
-  let s = P.axes() + P.rect(0, 8, 80, 16, "f3");
+  let s = P.axes() + (o.her ? "" : P.rect(0, 8, 80, 16, "f3"));
   s += P.curve(AR, "c1", 0, 240) + P.label(238, AR(238) + 1, "AR = D", "lbl bd t1", "end");
   s += P.curve(MR, "c2", 0, 120) + P.label(118, 1.2, "MR", "lbl bd t2", "end");
   s += P.seg(0, 8, 250, 8, "c4") + P.label(249, 9.4, "MC = AC", "lbl bd t4", "end");
   s += P.seg(80, 0, 80, 16, "gr") + P.seg(0, 16, 80, 16, "gr") + P.seg(160, 0, 160, 8, "gr");
   s += P.dot(80, 16, "dot1", 6) + P.dot(160, 8, "dot3", 6);
   s += P.ty(16, "P₁") + P.ty(8, "P₂ = AC") + P.tx(80, "Q₁") + P.tx(160, "Q₂");
+  if (o.her) { s += SV.text(P.X(80) + 8, P.Y(16) - 6, "A", "lbl bd") + SV.text(P.X(80) + 8, P.Y(8) + 18, "B", "lbl bd"); el.innerHTML = svgWrap(P, s); return; }
   s += SV.text(P.X(3), P.Y(16) + 16, "Supernormal", "sm bd t3") + SV.text(P.X(3), P.Y(16) + 29, "profit", "sm bd t3");
   s += SV.text(P.X(160) + 10, P.Y(8) - 50, "Threat of entry pushes price to P₂:", "sm bd t3") + SV.text(P.X(160) + 10, P.Y(8) - 36, "only normal profit", "sm bd t3");
+  el.innerHTML = svgWrap(P, s);
+}
+
+/* Her second diagram: AR, MR and a fall in MC = AC from 12 to 6. Q1 = 60, P1 = 18; Q2 = 90, P2 = 15. */
+function costfall(el) {
+  const P = Plot({ xmax: 250, ymax: 26, xl: "Quantity", yl: "Price / cost (£)", W: 640, H: 360 });
+  const AR = (q) => 24 - 0.1 * q, MR = (q) => 24 - 0.2 * q;
+  let s = P.axes() + P.curve(AR, "c1", 0, 240) + P.label(238, AR(238) + 1, "AR", "lbl bd t1", "end") + P.curve(MR, "c2", 0, 120) + P.label(118, 1.2, "MR", "lbl bd t2", "end");
+  s += P.seg(0, 12, 250, 12, "c4") + P.label(249, 13, "MC₁ = AC₁", "lbl bd t4", "end") + P.seg(0, 6, 250, 6, "c3") + P.label(249, 7, "MC₂ = AC₂", "lbl bd t3", "end");
+  s += P.seg(60, 0, 60, 18, "gr") + P.seg(0, 18, 60, 18, "gr") + P.seg(90, 0, 90, 15, "gr") + P.seg(0, 15, 90, 15, "gr");
+  s += P.dot(60, 18, "dot1", 5) + P.dot(90, 15, "dot1", 5) + P.ty(18, "P₁") + P.ty(15, "P₂") + P.tx(60, "Q₁") + P.tx(90, "Q₂");
+  el.innerHTML = svgWrap(P, s);
+}
+
+/* Kinked demand: elastic AR = 18 - 0.03Q above the kink, inelastic AR = 25 - 0.1Q below. Kink at Q = 100, P = 15. MR gap 12 to 5; MC = 2 + 0.07Q crosses the gap at 9. */
+function kinked(el) {
+  const P = Plot({ xmax: 200, ymax: 20, xl: "Quantity", yl: "Price (£)", W: 640, H: 360 });
+  const A1 = (q) => 18 - 0.03 * q, A2 = (q) => 25 - 0.1 * q, M1 = (q) => 18 - 0.06 * q, M2 = (q) => 25 - 0.2 * q, MC = (q) => 2 + 0.07 * q;
+  let s = P.axes() + P.curve(A1, "c1", 0, 100) + P.curve(A2, "c1", 100, 200) + P.label(198, A2(198) + 1, "AR", "lbl bd t1", "end");
+  s += P.curve(M1, "c2", 0, 100) + P.seg(100, 12, 100, 5, "c2", { "stroke-dasharray": "4 4" }) + P.curve(M2, "c2", 100, 125) + P.label(124, 1.2, "MR", "lbl bd t2", "end");
+  s += P.curve(MC, "c4", 0, 200) + P.label(196, MC(196) - 1.4, "MC", "lbl bd t4", "end");
+  s += P.seg(0, 15, 100, 15, "gr") + P.seg(100, 0, 100, 15, "gr") + P.dot(100, 15, "dot1", 6) + P.ty(15, "P*") + P.tx(100, "Q*");
+  s += SV.text(P.X(8), P.Y(19.3), "Price rise: rivals do not follow (elastic)", "sm bd t1") + SV.text(P.X(128), P.Y(3.4), "Price cut: rivals match (inelastic)", "sm bd t1");
+  s += SV.text(P.X(128), P.Y(1.8), "MR gap: MC can shift, P* stays", "sm bd t2");
   el.innerHTML = svgWrap(P, s);
 }
 
@@ -109,6 +135,13 @@ const DG = {
   pd: (el) => discrim(el, { a: "Adults (A): inelastic", b: "Young persons (B): elastic", c: "Total market (C): one price" }),
   lrac: (el) => lrac(el), monopoly, contest: (el) => contest(el),
   contestF: (el) => contest(el, { xl: "Quantity of perfume (bottles)" }),
+  herMonopsony: (el) => monopsony(el, { d: "D = MRP", s: "S = AC", mci: "MC", dshort: "MRP", p1: "P₁", pc: "Pe", q1: "Q₁", qc: "Qe", xl: "Quantity", yl: "Price (£)" }),
+  herMonopsony2: (el) => monopsony(el, { d: "D", s: "S = AC", mci: "MC", dshort: "D", p1: "P₁", pc: "Pe", q1: "Q₁", qc: "Qe", xl: "Quantity of books", yl: "Price (£)" }),
+  herCostfall: costfall,
+  herMonopolyApple: (el) => monopoly(el, { acl: "LRAC", noPMC: true }),
+  herCoffee: (el) => monopoly(el, { xl: "Quantity", p2: true, noPMC: true }),
+  herFrag: (el) => contest(el, { xl: "Quantity", her: true }),
+  kinked,
   lracF: (el) => lrac(el, { xl: "Output (bottles)" }),
 };
 document.querySelectorAll("[data-dg]").forEach((el) => DG[el.dataset.dg](el));
