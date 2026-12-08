@@ -385,4 +385,67 @@ However, {x6:predatory pricing acts as a distortion of price signal, causing exc
           ("Terms are used precisely: income elastic demand for luxuries, AVC rather than TVC.","Accurate terminology avoids losing knowledge marks."),
           ("The conclusion compares price and non-price competition and names the most significant factor.","A judgement that weighs the two strategies earns the evaluation marks.")],
  band="10 to 12 / 12"),
+dict(
+ id="e9", tab="Labour supply (25)", title="Factors influencing the supply of labour", cmd="Evaluate", marks="25 marks",
+ q="Evaluate the factors that might influence the supply of labour in an occupation of your choice.",
+ ctx="June 2022 Paper 1, Q8. The stem says some UK occupations face large labour shortages, with hard-to-fill vacancies for qualified chefs, software engineers, construction workers and nurses. She chose software engineers.",
+ score="16 / 25 (estimate)", split="Knowledge, application and analysis about 11 / 16, evaluation about 5 / 9. Estimated against the June 2022 mark scheme.",
+ essay="""{a:The difficulty of getting the qualification for labour to be a software engineers is high, as a long time training of advance knowlegde of maths and computer science, which makes the barrier to entry be a software engineers high.} {n:The long time and high skill training makes the supply of software engineers inelastic. Even a large increase MRP (MRP1 to MRP2) resulting large increase in wage from W1 to W2, the increase in quantity supplied only increase by a small amount (Q1 to Q2) since the quantity supply of labour is unresponsive to the change in wage causing large labour shortages and vacancies in short run.}
+
+However, in the long run, government policy may influence the supply of software engineers the most. {x1:For example, China's 15th five year plans from 2026-2030, focusing on increasing software engineering supply and technological advancement.} {n:Goverment could achieve through subsidy on train program, so more labour recive education and training which increase supply of software engineers. It could also give subsidy to university to provide more STEM subjects. As a result, SL could shift right to SL2 and quantity supplied rise to Q3.}
+
+Income and substitution effect may influence the supply of software engineers. {x2:Even it's a highly paid job, giving up this job increases the opportunity cost for leisure which is the substitute effect.} Workers may still perfer supplying less thier labour force, {k:causing income effect greater than substitution effect,} could be due to long working hours, stress heavy workload. {x3:So even, wage rate increases from W1 to W2, quality of labour supplied may drop to Q2 from Q1 as the willingness of workers substitute work for leisure.} Therefore, their working hours decreases and quantity supplied of software engineers decreased (since they've already earning high salaries, working less may not affect their standard of living significantly).
+
+However, {del:it highly depends on} the availability of labours from other industries also influence the supply of software engineers. {a:Workers from other industry like a data analyst may have transferable skill and got attracted by the high wage rate of W2 of being a software engineering.} {x4:As a result, they may join this industry, causing the supply curve {del:upwards} shift right. Therefore, at W2, the supplied of labour may increase to Q3.}
+
+{e:Overall, extent of qualification, government policy, income and substitution effect influence the supply of the software engineers. In my opinion, government subsidisation influences it the most because increasing STEM subjects in university, increasing the number of qualified labour,} {x5:also, it is easier for students to learn the most advance technology than a worker from other industries to self-learn.} {e:However, in short run, the supply of labour still won't change much as it takes a few years to finish a degree.}""",
+ earned=[("A","Keeps to one occupation, software engineers, all the way through. The mark scheme requires this for Level 4."),
+         ("N","Strongest chain: long, difficult training makes supply wage inelastic, so a rise in MRP raises the wage a lot and employment only a little."),
+         ("N","Government subsidies for training and university STEM places shift the supply curve right in the long run."),
+         ("K","Knows the backward-bending supply curve and gives a sensible reason (long hours and stress) and a reason high earners can afford more leisure."),
+         ("A","Transferable skills from data analysts is a good, specific source of extra supply."),
+         ("E","Separates the short run from the long run, and picks government policy as the most important factor with a reason.")],
+ missed=["China's plan is about a different country's targets. It is not developed or linked back, so it adds little. The stem is about the UK.",
+         "The substitution effect is the wrong way round. A higher wage raises the opportunity cost of leisure, so the worker works more. It is the cost of leisure that rises, not the cost of giving up the job.",
+         "The backward-bending curve shows the hours one worker supplies. It does not show the number of software engineers in the occupation, which is what the question and the shortage are about. \"Quality\" should be \"quantity\".",
+         "Switching from other occupations is caused here by the higher wage, which is a movement along the supply curve. The curve only shifts if something other than this wage changes, such as skills becoming easier to transfer.",
+         "This compares ways of learning but does not say why policy has a bigger effect on supply than the other factors."],
+ omitted=["Net migration and visa rules, which is one of the quickest ways to raise supply and is in the mark scheme.",
+          "Non-monetary factors that draw people in (remote working, job satisfaction, flexibility) and the wage relative to other occupations or countries.",
+          "Evaluation of the government policy itself: time lags, cost, and whether the trained workers stay in the UK or in the occupation.",
+          "Evaluation inside the first chain: elasticity of supply differs over time, and employers could train their own staff or recruit from abroad."],
+ her=["herLabour", "herBackward"],
+ dgnotes=[("ok","First diagram is well chosen: steep supply curves show inelasticity, and the shift to SL2 supports the policy paragraph."),
+          ("miss","The first diagram does two jobs at once. W1 is used for both the starting wage and the wage after supply shifts, and there is no label for the shortage."),
+          ("miss","The second diagram shifts the whole backward-bending curve to SL2, but nothing in the income and substitution paragraph causes a shift."),
+          ("miss","Quantity on the second diagram should be labelled hours worked, because it shows one worker's choice.")],
+ diagram="Two diagrams for the market for software engineers, wage on the vertical axis and number of engineers on the horizontal. (1) Inelastic supply: MRP shifts right from MRP1 to MRP2, the wage rises sharply from W1 to W2 and employment barely rises from Q1 to Q2. (2) Supply shifting right from S1 to S2 with demand unchanged, so the wage falls and employment rises.",
+ improved="""{k:The supply of labour to an occupation is the number of workers willing and able to work in it at each wage rate.} {a:For software engineers in the UK, where vacancies are hard to fill, it may depend on training, pay and conditions compared with other jobs, migration and government policy.}
+
+{a:Software engineering usually needs a strong grounding in maths and computer science, often a degree.} {n:Training takes several years, so few people can enter quickly when the wage rises. Supply is therefore wage inelastic in the short run. If demand for software raises the marginal revenue product of engineers, firms compete for a nearly fixed pool of workers. The wage rises sharply but employment rises only a little. At the old wage there is a shortage, which shows up as unfilled vacancies.}
+
+[[dg:labInelastic]]
+
+{e:How much training limits supply depends on the route in. Coding bootcamps, apprenticeships and data analysts with transferable skills can fill some junior roles within months, so supply may be more elastic there than for senior engineers who need years of experience.}
+
+{a:Pay and conditions relative to other occupations also matter.} {n:If software firms offer remote working and flexible hours, the non-monetary rewards of the job rise. More people are then willing to work as engineers at each wage. Workers in related jobs may retrain and switch. Supply shifts to the right.}
+
+{e:However, long hours and stress may work the other way. For a highly paid engineer, a further wage rise may lead them to work fewer hours or retire early, because the income effect outweighs the substitution effect. This affects the hours supplied more than the number of people in the occupation, so it is likely to be a smaller influence on the shortage.}
+
+{a:Migration is another factor, as software skills transfer easily between countries.} {n:If the UK makes skilled worker visas easier or cheaper to obtain, engineers trained abroad can fill vacancies. The UK does not have to wait for new graduates. Supply shifts to the right within a shorter time. The shortage narrows and upward pressure on the wage falls.}
+
+[[dg:labShift]]
+
+{a:Government policy, such as funding more university computing places and digital apprenticeships, may raise the number of qualified workers.} {n:The cost of training falls for students, so more choose computing. In a few years more of them enter the labour market. Supply shifts right and vacancies are easier to fill.}
+
+{e:This takes time and money, and it has an opportunity cost. Some graduates may move abroad or into other careers, and fast changes in technology such as AI could mean that the skills taught are out of date by the time students qualify.}
+
+{e:Overall, training is likely to be the most significant influence in the short run, because it limits how fast anyone can enter however high the wage goes. Migration is probably the quickest way to relax that limit, while training policy is likely to matter more in the long run. The judgement depends on the level of the job: for senior roles, experience is hard to replace, so supply is likely to stay inelastic for much longer.}""",
+ changes=[("Substitution and income effects are the right way round and applied to hours worked, not the number of engineers.","Accurate theory earns knowledge marks, and using it only where it applies lets it count as evaluation."),
+          ("Switching occupation is caused by working conditions, so supply shifts. A higher wage alone would move along the curve.","Shift and movement are kept separate, so the chain and the diagram agree."),
+          ("Migration and non-monetary factors are added.","A wider range of factors is needed for the top level of analysis, and migration is in the mark scheme."),
+          ("China's plan is replaced by UK policy, with its costs and time lag.","Application stays on the occupation in the stem, and the policy is evaluated rather than just described."),
+          ("Each factor is followed by its own evaluation.","Evaluation spread through the answer and tied to a specific link is more likely to reach Level 3 than a single ending."),
+          ("The conclusion ranks the factors by time period and level of job.","An informed judgement with a stated condition is what the top evaluation band asks for.")],
+ band="22 to 24 / 25"),
 ]

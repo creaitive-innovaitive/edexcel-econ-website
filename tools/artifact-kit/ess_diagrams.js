@@ -128,7 +128,58 @@ function kinked(el) {
   el.innerHTML = svgWrap(P, s);
 }
 
+/* Labour market. Supply W = 3Q - 100 (steep), MRP1 = 110 - Q, MRP2 = 170 - Q. */
+function labInelastic(el) {
+  const P = Plot({ xmax: 150, ymax: 150, xl: "Number of software engineers", yl: "Wage", W: 640, H: 360 });
+  const S = (q) => 3 * q - 100, D1 = (q) => 110 - q, D2 = (q) => 170 - q;
+  const Q1 = 52.5, W1 = D1(Q1), Q2 = 67.5, W2 = D2(Q2), Qd = 170 - W1;
+  let s = P.axes() + P.curve(S, "c3", 37, 82) + P.label(83, 146, "S", "lbl bd t3", "start");
+  s += P.curve(D1, "c1", 0, 110) + P.label(108, 8, "MRP₁", "lbl bd t1", "start") + P.curve(D2, "c4", 25, 150) + P.label(140, 18, "MRP₂", "lbl bd t4", "end");
+  s += P.seg(0, W1, Qd, W1, "gr") + P.seg(Qd, 0, Qd, W1, "gr") + P.seg(0, W2, Q2, W2, "gr") + P.seg(Q1, 0, Q1, W1, "gr") + P.seg(Q2, 0, Q2, W2, "gr");
+  s += P.dot(Q1, W1, "dot1", 5) + P.dot(Q2, W2, "dot4", 5) + P.dot(Qd, W1, "dot2", 5);
+  s += P.ty(W1, "W₁") + P.ty(W2, "W₂") + P.tx(Q1, "Q₁") + P.tx(Q2, "Q₂") + P.tx(Qd, "Qd");
+  s += SV.text(P.X(70), P.Y(W1) + 16, "Shortage at W₁", "sm bd t2");
+  el.innerHTML = svgWrap(P, s);
+}
+
+/* S1 W = Q, S2 W = Q - 40, D = 140 - Q. */
+function labShift(el) {
+  const P = Plot({ xmax: 150, ymax: 150, xl: "Number of software engineers", yl: "Wage", W: 640, H: 360 });
+  let s = P.axes() + P.curve((q) => 140 - q, "c1", 0, 140) + P.label(6, 140, "D = MRP", "lbl bd t1", "start");
+  s += P.curve((q) => q, "c3", 10, 130) + P.label(128, 134, "S₁", "lbl bd t3", "end") + P.curve((q) => q - 40, "c4", 50, 150) + P.label(148, 114, "S₂", "lbl bd t4", "end");
+  s += P.seg(0, 70, 70, 70, "gr") + P.seg(70, 0, 70, 70, "gr") + P.seg(0, 50, 90, 50, "gr") + P.seg(90, 0, 90, 50, "gr");
+  s += P.dot(70, 70, "dot1", 5) + P.dot(90, 50, "dot4", 5) + P.ty(70, "W₁") + P.ty(50, "W₂") + P.tx(70, "Q₁") + P.tx(90, "Q₂");
+  el.innerHTML = svgWrap(P, s);
+}
+
+/* Her first diagram: two steep supply curves, two MRP curves. */
+function herLabour(el) {
+  const P = Plot({ xmax: 150, ymax: 150, xl: "Q", yl: "Wage", W: 640, H: 360 });
+  const S1 = (q) => 8 * q - 320, S2 = (q) => 8 * q - 640, D1 = (q) => 130 - q, D2 = (q) => 175 - q;
+  const Q1 = 50, Q2 = 55, Q3 = 85, W1 = 80, W2 = 120;
+  let s = P.axes() + P.curve(S1, "c3", 41, 58) + P.label(58, 146, "SL1", "lbl bd t3", "start") + P.curve(S2, "c3", 81, 98) + P.label(98, 146, "SL2", "lbl bd t3", "start");
+  s += P.curve(D1, "c1", 15, 125) + P.label(126, 6, "MRP1", "lbl bd t1", "start") + P.curve(D2, "c4", 30, 145) + P.label(140, 18, "MRP2", "lbl bd t4", "end");
+  s += P.seg(0, W1, Q3 + 5, W1, "gr") + P.seg(0, W2, Q2, W2, "gr") + P.seg(Q1, 0, Q1, W1, "gr") + P.seg(Q2, 0, Q2, W2, "gr") + P.seg(Q3 + 5, 0, Q3 + 5, W1, "gr");
+  s += P.ty(W1, "W1") + P.ty(W2, "W2") + P.tx(Q1 - 3, "Q1") + P.tx(Q2 + 3, "Q2") + P.tx(Q3 + 5, "Q3");
+  el.innerHTML = svgWrap(P, s);
+}
+
+/* Her second diagram: two backward-bending curves, Q = qmax - k (W - 80)^2. */
+function herBackward(el) {
+  const P = Plot({ xmax: 150, ymax: 150, xl: "Q", yl: "Wage", W: 640, H: 360 });
+  const bend = (qmax, c) => SV.path(ptsPath(Array.from({ length: 61 }, (_, i) => { const w = 15 + i * 2; return [P.X(qmax - 0.012 * (w - 75) ** 2), P.Y(w)]; })), c);
+  const q = (qmax, w) => qmax - 0.012 * (w - 75) ** 2;
+  const W1 = 65, W2 = 110, Q1 = q(80, W1), Q2 = q(80, W2), Q3 = q(120, W2);
+  let s = P.axes() + bend(80, "c3") + bend(120, "c4") + P.label(36, 138, "SL1", "lbl bd t3", "start") + P.label(76, 138, "SL2", "lbl bd t4", "start");
+  s += P.seg(0, W1, Q1, W1, "gr") + P.seg(0, W2, Q3, W2, "gr") + P.seg(Q1, 0, Q1, W1, "gr") + P.seg(Q2, 0, Q2, W2, "gr") + P.seg(Q3, 0, Q3, W2, "gr");
+  s += P.ty(W1, "W1") + P.ty(W2, "W2") + P.tx(Q2 - 2, "Q2") + P.tx(Q1 + 3, "Q1") + P.tx(Q3, "Q3");
+  s += SV.text(P.X(8), P.Y(100), "income effect >", "sm bd") + SV.text(P.X(8), P.Y(92), "substitution effect", "sm bd");
+  s += SV.text(P.X(8), P.Y(52), "substitution effect >", "sm bd") + SV.text(P.X(8), P.Y(44), "income effect", "sm bd");
+  el.innerHTML = svgWrap(P, s);
+}
+
 const DG = {
+  labInelastic, labShift, herLabour, herBackward,
   mono1: (el) => monopsony(el, { d: "D = MRP", s: "S = AC of supply", xl: "Quantity of food supplied", yl: "Price paid to suppliers (£)" }),
   mono2: (el) => monopsony(el, { d: "D = MRP", s: "S = AC of supply", xl: "Quantity of books bought", yl: "Price paid to publishers (£)", ac: 10.6, acl: "Publisher's AC" }),
   nat: natural,

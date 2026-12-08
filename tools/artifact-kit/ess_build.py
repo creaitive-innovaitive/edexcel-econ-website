@@ -4,7 +4,11 @@ from ess_data import ESSAYS
 d = pathlib.Path(__file__).parent
 TAGS = {"k": "K", "a": "A", "n": "N", "e": "E"}
 
-DGCAP = {"mono1": "Monopsony: the supermarket buys where MCI = MRP (Q₁) and pays P₁ from the supply curve, below the competitive price Pc. The red triangle is the deadweight loss.",
+DGCAP = {"herLabour": "Her first diagram, redrawn with her labels: steep supply curves SL1 and SL2, with MRP1 shifting to MRP2.",
+         "herBackward": "Her second diagram, redrawn with her labels: backward-bending supply curves SL1 and SL2.",
+         "labInelastic": "Wage inelastic supply: a rise in MRP raises the wage sharply (W₁ to W₂) but employment only a little (Q₁ to Q₂). At W₁ firms now want Qd engineers, so the shortage is Q₁ to Qd.",
+         "labShift": "Migration or training shifts supply from S₁ to S₂: the wage falls from W₁ to W₂ and employment rises from Q₁ to Q₂.",
+         "mono1": "Monopsony: the supermarket buys where MCI = MRP (Q₁) and pays P₁ from the supply curve, below the competitive price Pc. The red triangle is the deadweight loss.",
          "mono2": "Monopsony in the book market: Amazon buys Q₁ where MCI = MRP and pays P₁ from the supply curve. P₁ is below the publisher's average cost (dashed line), so the publisher earns less than normal profit.",
          "nat": "Natural monopoly: market demand cuts LRAC while LRAC is still falling. One firm producing 194 has a lower average cost than two firms producing 97 each, so duplicating the network raises cost.",
          "pd": "Third-degree price discrimination: MC = MR in each sub-market gives price G for inelastic adults (A), price H for elastic young people (B), and a single price E if the markets are combined (C). Green rectangles show profit.",
@@ -160,7 +164,7 @@ body = f"""{CSS}
 <header class="top">
   <div class="eyebrow">Edexcel A-Level Economics A · 9EC0 · Exam preparation</div>
   <h1>Marked Essays and Improvements</h1>
-  <p class="lead">Eight real answers, typed up as written. For each one: the question, her answer beside an improved version broken into its chain of steps, then the marking and an explanation of why each change earns more.</p>
+  <p class="lead">Nine real answers, typed up as written. For each one: the question, her answer beside an improved version broken into its chain of steps, then the marking and an explanation of why each change earns more.</p>
   <div class="legend2"><span class="miss"><i></i>Mark missed in her answer (the number matches the marking below)</span></div>
   <div class="key"><span class="k"><i></i>Knowledge (K)</span><span class="a"><i></i>Application (A)</span><span class="n"><i></i>Analysis (N)</span><span class="e"><i></i>Evaluation (E)</span><span class="note">(step colours in the improved versions)</span></div>
   <p class="note">Marks are estimates against the Edexcel level descriptors (knowledge, application and analysis, then evaluation) and are not official. The wording of the questions is paraphrased where a longer extract was used.</p>
