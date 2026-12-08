@@ -389,7 +389,7 @@ dict(
  id="e9", tab="Labour supply (25)", title="Factors influencing the supply of labour", cmd="Evaluate", marks="25 marks",
  q="Evaluate the factors that might influence the supply of labour in an occupation of your choice.",
  ctx="June 2022 Paper 1, Q8. The stem says some UK occupations face large labour shortages, with hard-to-fill vacancies for qualified chefs, software engineers, construction workers and nurses. She chose software engineers.",
- score="16 / 25 (estimate)", split="Knowledge, application and analysis about 11 / 16, evaluation about 5 / 9. Estimated against the June 2022 mark scheme.",
+ score="17 / 25 (estimate)", split="Knowledge, application and analysis about 11 / 16, evaluation about 6 / 9 (top of Level 2). Estimated against the June 2022 mark scheme.",
  essay="""{a:The difficulty of getting the qualification for labour to be a software engineers is high, as a long time training of advance knowlegde of maths and computer science, which makes the barrier to entry be a software engineers high.} {n:The long time and high skill training makes the supply of software engineers inelastic. Even a large increase MRP (MRP1 to MRP2) resulting large increase in wage from W1 to W2, the increase in quantity supplied only increase by a small amount (Q1 to Q2) since the quantity supply of labour is unresponsive to the change in wage causing large labour shortages and vacancies in short run.}
 
 However, in the long run, government policy may influence the supply of software engineers the most. {x1:For example, China's 15th five year plans from 2026-2030, focusing on increasing software engineering supply and technological advancement.} {n:Goverment could achieve through subsidy on train program, so more labour recive education and training which increase supply of software engineers. It could also give subsidy to university to provide more STEM subjects. As a result, SL could shift right to SL2 and quantity supplied rise to Q3.}
@@ -404,7 +404,9 @@ However, {del:it highly depends on} the availability of labours from other indus
          ("N","Government subsidies for training and university STEM places shift the supply curve right in the long run."),
          ("K","Knows the backward-bending supply curve and gives a sensible reason (long hours and stress) and a reason high earners can afford more leisure."),
          ("A","Transferable skills from data analysts is a good, specific source of extra supply."),
-         ("E","Separates the short run from the long run, and picks government policy as the most important factor with a reason.")],
+         ("E","First \"However\": challenges the inelastic supply argument, because in the long run government subsidies can shift supply right."),
+         ("E","Second \"However\": sets workers switching from other industries against the fall in hours from the income effect."),
+         ("E","Picks government policy as the most important factor with a reason, and notes it will not change supply much in the short run.")],
  missed=["China's plan is about a different country's targets. It is not developed or linked back, so it adds little. The stem is about the UK.",
          "The substitution effect is the wrong way round. A higher wage raises the opportunity cost of leisure, so the worker works more. It is the cost of leisure that rises, not the cost of giving up the job.",
          "The backward-bending curve shows the hours one worker supplies. It does not show the number of software engineers in the occupation, which is what the question and the shortage are about. \"Quality\" should be \"quantity\".",
@@ -413,7 +415,7 @@ However, {del:it highly depends on} the availability of labours from other indus
  omitted=["Net migration and visa rules, which is one of the quickest ways to raise supply and is in the mark scheme.",
           "Non-monetary factors that draw people in (remote working, job satisfaction, flexibility) and the wage relative to other occupations or countries.",
           "Evaluation of the government policy itself: time lags, cost, and whether the trained workers stay in the UK or in the occupation.",
-          "Evaluation inside the first chain: elasticity of supply differs over time, and employers could train their own staff or recruit from abroad."],
+          "A weighing up inside each \"However\": how big, how quick or how likely the counter-argument is compared with the point it challenges. The second one brings in a new factor but never says whether switchers would outweigh the lost hours."],
  her=["herLabour", "herBackward"],
  dgnotes=[("ok","First diagram is well chosen: steep supply curves show inelasticity, and the shift to SL2 supports the policy paragraph."),
           ("miss","The first diagram does two jobs at once. W1 is used for both the starting wage and the wage after supply shifts, and there is no label for the shortage."),
@@ -445,7 +447,7 @@ However, {del:it highly depends on} the availability of labours from other indus
           ("Switching occupation is caused by working conditions, so supply shifts. A higher wage alone would move along the curve.","Shift and movement are kept separate, so the chain and the diagram agree."),
           ("Migration and non-monetary factors are added.","A wider range of factors is needed for the top level of analysis, and migration is in the mark scheme."),
           ("China's plan is replaced by UK policy, with its costs and time lag.","Application stays on the occupation in the stem, and the policy is evaluated rather than just described."),
-          ("Each factor is followed by its own evaluation.","Evaluation spread through the answer and tied to a specific link is more likely to reach Level 3 than a single ending."),
+          ("Her two \"However\" paragraphs already evaluate. The new evaluation also says how much each point matters and what it depends on.","Level 3 asks for criticism of the assumptions and an informed judgement. Setting one factor against another without weighing them tends to stay in Level 2."),
           ("The conclusion ranks the factors by time period and level of job.","An informed judgement with a stated condition is what the top evaluation band asks for.")],
  band="22 to 24 / 25"),
 ]
