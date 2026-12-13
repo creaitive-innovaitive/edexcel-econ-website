@@ -1,0 +1,203 @@
+{
+ "slug": "employment-and-unemployment",
+ "title": "Employment and Unemployment: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "Which of these is counted as unemployed on the ILO measure?",
+   "opts": [
+    "A student not looking for work",
+    "A person who sought work last week and can start now",
+    "A part-time worker wanting more hours",
+    "A person who has given up searching"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Measuring unemployment",
+   "ok": "Correct: They are without work, actively seeking and available.",
+   "fb": "They are without work, actively seeking and available. Review the Learn tab.",
+   "model": "A person who sought work last week and can start now"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "q": "The claimant count measures:",
+   "opts": [
+    "Everyone without a job",
+    "People claiming out-of-work benefits",
+    "People wanting more hours",
+    "The inactive"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Measuring unemployment",
+   "ok": "Correct: It is taken from benefit records.",
+   "fb": "It is taken from benefit records. Review the Learn tab.",
+   "model": "People claiming out-of-work benefits"
+  },
+  {
+   "id": "q3",
+   "type": "num",
+   "q": "24 million are employed and 1 million are unemployed. What is the unemployment rate (%)?",
+   "ans": 4,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 1 divided by 25, times 100.",
+   "fb": "1 divided by 25, times 100. Check the worked examples.",
+   "model": "4"
+  },
+  {
+   "id": "q4",
+   "type": "num",
+   "q": "The working-age population is 50 million and 38 million are employed. What is the employment rate (%)?",
+   "ans": 76,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 38 divided by 50, times 100.",
+   "fb": "38 divided by 50, times 100. Check the worked examples.",
+   "model": "76"
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "q": "A graduate working in a job that needs no qualifications is:",
+   "opts": [
+    "Unemployed",
+    "Inactive",
+    "Under-employed",
+    "Seasonally unemployed"
+   ],
+   "ans": "2",
+   "marks": 1,
+   "topic": "Under-employment",
+   "ok": "Correct: They are in work but their skills are under-used.",
+   "fb": "They are in work but their skills are under-used. Review the Learn tab.",
+   "model": "Under-employed"
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "q": "Unemployment falls because jobseekers give up searching. Inactivity is likely to:",
+   "opts": [
+    "Rise",
+    "Fall",
+    "Stay the same",
+    "Become zero"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Inactivity",
+   "ok": "Correct: They move from unemployed to inactive.",
+   "fb": "They move from unemployed to inactive. Review the Learn tab.",
+   "model": "Rise"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "Workers in a closed steelworks lack the skills for new local jobs. This is:",
+   "opts": [
+    "Frictional",
+    "Structural",
+    "Seasonal",
+    "Demand-deficient"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Causes",
+   "ok": "Correct: It is a mismatch after long-run change.",
+   "fb": "It is a mismatch after long-run change. Review the Learn tab.",
+   "model": "Structural"
+  },
+  {
+   "id": "q8",
+   "type": "mcq",
+   "q": "Demand-deficient unemployment is caused mainly by:",
+   "opts": [
+    "A lack of aggregate demand",
+    "Time spent between jobs",
+    "The time of year",
+    "Higher skills"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Causes",
+   "ok": "Correct: Demand for labour is derived from demand for output.",
+   "fb": "Demand for labour is derived from demand for output. Review the Learn tab.",
+   "model": "A lack of aggregate demand"
+  },
+  {
+   "id": "q9",
+   "type": "mcq",
+   "q": "In a competitive labour market a real wage held above equilibrium is likely to cause:",
+   "opts": [
+    "A shortage of workers",
+    "An excess supply of labour",
+    "Higher employment",
+    "No change"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Causes",
+   "ok": "Correct: More want to work than firms wish to hire.",
+   "fb": "More want to work than firms wish to hire. Review the Learn tab.",
+   "model": "An excess supply of labour"
+  },
+  {
+   "id": "q10",
+   "type": "mcq",
+   "q": "Net inward migration of working-age people is most likely to:",
+   "opts": [
+    "Reduce the labour force",
+    "Increase the labour force and potential output",
+    "Fix the number of jobs",
+    "Cut aggregate demand"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Migration and skills",
+   "ok": "Correct: It adds to labour supply and spending.",
+   "fb": "It adds to labour supply and spending. Review the Learn tab.",
+   "model": "Increase the labour force and potential output"
+  },
+  {
+   "id": "q11",
+   "type": "mcq",
+   "q": "Improving transferable skills is most likely to reduce:",
+   "opts": [
+    "Occupational immobility",
+    "Seasonal weather",
+    "The claimant rules",
+    "The retirement age"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Migration and skills",
+   "ok": "Correct: Workers can move between jobs more easily.",
+   "fb": "Workers can move between jobs more easily. Review the Learn tab.",
+   "model": "Occupational immobility"
+  },
+  {
+   "id": "q12",
+   "type": "mcq",
+   "q": "A likely effect of high unemployment on the government is:",
+   "opts": [
+    "Higher income tax revenue",
+    "A larger budget deficit",
+    "Lower benefit spending",
+    "Higher potential output"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Effects",
+   "ok": "Correct: Revenue falls while benefit spending rises.",
+   "fb": "Revenue falls while benefit spending rises. Review the Learn tab.",
+   "model": "A larger budget deficit"
+  }
+ ]
+}
