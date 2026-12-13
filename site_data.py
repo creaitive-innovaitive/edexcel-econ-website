@@ -100,6 +100,9 @@ ARTIFACTS = [
     {"src": "employment-and-unemployment", "role": "review", "at": "2.1.3", "title": "Employment and Unemployment", "kind": "Interactive",
      "desc": "Spec 2.1.3: ILO and claimant count measures, under-employment, inactivity, the causes of unemployment, migration and skills, and its effects.",
      "places": [(A, "2-1")]},
+    {"src": "balance-of-payments", "role": "review", "at": "2.1.4", "title": "Balance of Payments", "kind": "Interactive",
+     "desc": "Spec 2.1.4: the current account and its components, deficits and surpluses, links with other macroeconomic objectives and interconnectedness through trade.",
+     "places": [(A, "2-1")]},
 
     {"src": "business-objectives", "role": "review", "at": "3.2", "title": "Business Objectives", "kind": "Interactive",
      "desc": "Spec 3.2: profit, revenue and sales maximisation on one diagram, satisficing, and why managers and owners may want different things.",

@@ -1,0 +1,199 @@
+{
+ "slug": "balance-of-payments",
+ "title": "Balance of Payments: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "Which of these is part of the current account?",
+   "opts": [
+    "A foreign takeover of a UK firm",
+    "Interest received from assets abroad",
+    "A bank loan from overseas",
+    "A purchase of shares abroad"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Components",
+   "ok": "Correct: Investment income is primary income.",
+   "fb": "Investment income is primary income. Review the Learn tab.",
+   "model": "Interest received from assets abroad"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "q": "A German tourist paying for a London hotel is recorded by the UK as:",
+   "opts": [
+    "An import of goods",
+    "An export of services",
+    "A secondary income debit",
+    "A financial account outflow"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Components",
+   "ok": "Correct: Money flows in for a service.",
+   "fb": "Money flows in for a service. Review the Learn tab.",
+   "model": "An export of services"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "q": "Overseas aid paid by the UK government is:",
+   "opts": [
+    "Primary income",
+    "Secondary income",
+    "Trade in services",
+    "Trade in goods"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Components",
+   "ok": "Correct: It is a transfer with nothing in return.",
+   "fb": "It is a transfer with nothing in return. Review the Learn tab.",
+   "model": "Secondary income"
+  },
+  {
+   "id": "q4",
+   "type": "num",
+   "q": "Exports are £700bn and imports £740bn. What is the balance of trade in £bn? Use a minus sign for a deficit.",
+   "ans": -40,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 700 minus 740.",
+   "fb": "700 minus 740. Check the worked examples.",
+   "model": "-40"
+  },
+  {
+   "id": "q5",
+   "type": "num",
+   "q": "Goods -100, services +80, primary income -10, secondary income -20 (all £bn). What is the current account balance?",
+   "ans": -50,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: Add the four balances.",
+   "fb": "Add the four balances. Check the worked examples.",
+   "model": "-50"
+  },
+  {
+   "id": "q6",
+   "type": "num",
+   "q": "A deficit of £45bn with GDP of £1,500bn is what percentage of GDP?",
+   "ans": 3,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 45 divided by 1500, times 100.",
+   "fb": "45 divided by 1500, times 100. Check the worked examples.",
+   "model": "3"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "A current account deficit means:",
+   "opts": [
+    "The government spends more than it taxes",
+    "Current account debits exceed credits",
+    "Imports are zero",
+    "The currency must rise"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Deficits and surpluses",
+   "ok": "Correct: It concerns flows with the rest of the world.",
+   "fb": "It concerns flows with the rest of the world. Review the Learn tab.",
+   "model": "Current account debits exceed credits"
+  },
+  {
+   "id": "q8",
+   "type": "mcq",
+   "q": "Which is most likely to widen a current account deficit?",
+   "opts": [
+    "A recession at home",
+    "A strong rise in consumer spending",
+    "Higher productivity",
+    "A fall in the exchange rate with elastic demand"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Deficits and surpluses",
+   "ok": "Correct: More income raises imports.",
+   "fb": "More income raises imports. Review the Learn tab.",
+   "model": "A strong rise in consumer spending"
+  },
+  {
+   "id": "q9",
+   "type": "mcq",
+   "q": "A surplus may be a sign of weakness if it results from:",
+   "opts": [
+    "High quality exports",
+    "Very low domestic spending",
+    "Large investment income",
+    "New oil fields"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Deficits and surpluses",
+   "ok": "Correct: Imports are low because demand is depressed.",
+   "fb": "Imports are low because demand is depressed. Review the Learn tab.",
+   "model": "Very low domestic spending"
+  },
+  {
+   "id": "q10",
+   "type": "mcq",
+   "q": "Other things equal, a fall in net exports is likely to:",
+   "opts": [
+    "Shift AD right",
+    "Shift AD left",
+    "Raise employment",
+    "Raise real GDP"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Macroeconomic objectives",
+   "ok": "Correct: Net exports are part of AD.",
+   "fb": "Net exports are part of AD. Review the Learn tab.",
+   "model": "Shift AD left"
+  },
+  {
+   "id": "q11",
+   "type": "mcq",
+   "q": "Cutting AD to reduce a deficit is likely to risk:",
+   "opts": [
+    "Higher unemployment",
+    "Faster growth",
+    "Higher imports",
+    "Higher demand-pull inflation"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Macroeconomic objectives",
+   "ok": "Correct: Output and jobs may fall.",
+   "fb": "Output and jobs may fall. Review the Learn tab.",
+   "model": "Higher unemployment"
+  },
+  {
+   "id": "q12",
+   "type": "mcq",
+   "q": "A recession in a major trading partner is likely to:",
+   "opts": [
+    "Raise a country's exports",
+    "Reduce a country's exports",
+    "Have no effect",
+    "Raise world demand"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Interconnectedness",
+   "ok": "Correct: The partner buys fewer imports.",
+   "fb": "The partner buys fewer imports. Review the Learn tab.",
+   "model": "Reduce a country's exports"
+  }
+ ]
+}
