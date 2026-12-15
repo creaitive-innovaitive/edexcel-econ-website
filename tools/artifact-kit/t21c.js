@@ -15,7 +15,7 @@ function adPic(shift) {
   let o = PA.axes() + PA.seg(50, 0, 50, 100, "c3") + PA.label(50, 104, "LRAS", "lbl bd t3", "middle") + PA.curve(SRAS, "c3") + PA.label(96, SRAS(96) + 7, "SRAS", "lbl bd t3", "end")
     + PA.curve(AD(0), "c1") + PA.label(96, AD(0)(96) + 7, "AD1", "lbl bd t1") + PA.guide(50, 50) + PA.dot(50, 50) + PA.tx(50, "Yfe") + PA.ty(50, "P1");
   if (shift < -3) o += PA.curve(AD(shift), "c4") + PA.label(10, AD(shift)(10) - 7, "AD2", "lbl bd t4") + PA.guide(y, p) + PA.dot(y, p, "dot4") + PA.tx(y, "Y2") + PA.ty(p, "P2")
-    + PA.seg(y, 5, 50, 5, "c2") + PA.label((y + 50) / 2, 11, "output gap", "lbl bd t2", "middle");
+    + PA.seg(y, 5, 50, 5, "c2") + PA.label(Math.min((y + 50) / 2, 43), 11, "output gap", "lbl bd t2", "middle");
   return o;
 }
 $("#adStatic").innerHTML = adPic(-28);

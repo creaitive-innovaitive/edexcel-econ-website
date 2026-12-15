@@ -686,7 +686,7 @@ function stADraw(s) {
   o += `<g opacity="${s.move}">` + PP.guide(40, yOn(40)) + PP.guide(80, yOn(80)) + pt(40, yOn(40), "A") + pt(80, yOn(80), "B") + "</g>";
   o += pt(45, 40, "C: idle resources", "dot4", s.inside) + pt(105, 85, "D", "dot2", s.outside);
   o += ppf(145, 142, "c3", { opacity: s.out }) + SV.text(PP.X(130), PP.Y(75), "growth", "lbl bd t3", { opacity: s.out });
-  o += ppf(70, 70, "c2", { opacity: s.in }) + SV.text(PP.X(30), PP.Y(55), "decline", "lbl bd t2", { opacity: s.in });
+  o += ppf(70, 70, "c2", { opacity: s.in }) + SV.text(PP.X(12), PP.Y(50), "decline", "lbl bd t2", { opacity: s.in });
   return o;
 }
 Lib.stepper($("#stA"), { w: 760, h: 400, label: "Building a production possibility frontier", base: { ends: 0, curve: 0, move: 0, inside: 0, outside: 0, out: 0, in: 0 }, tween: 700, draw: stADraw, steps: [

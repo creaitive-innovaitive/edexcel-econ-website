@@ -3,8 +3,8 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* ---------- 1. concentration ratio bars ---------- */
 const SHARES = [["A", 30], ["B", 25], ["C", 15], ["D", 10], ["E", 8], ["F", 5], ["G", 4], ["H", 3]];
 function crDraw(s) {
-  const W = 760, base = 300, sc = 7.5, bw = 62, gap = 28, x0 = 60;
-  let o = SV.line(40, base, 740, base, "ax");
+  const W = 760, base = 300, sc = 7.5, bw = 62, gap = 28, x0 = 44;
+  let o = SV.line(30, base, 746, base, "ax");
   const n = Math.round(s.n);
   SHARES.forEach(([nm, v], i) => {
     const x = x0 + i * (bw + gap), h = v * sc, on = i < s.n ? 1 : i < s.n + 0.999 ? s.n - Math.floor(s.n) : 0, op = 0.3 + 0.7 * clamp(s.n - i, 0, 1);

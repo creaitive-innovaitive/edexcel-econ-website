@@ -5,7 +5,7 @@ const ARf = (q) => 24 - 0.1 * q, MRf = (q) => 24 - 0.2 * q, MCf = (q) => 4 + 0.0
 const QM = 80, PMn = ARf(QM), ACM = ACf(QM), MCM = MCf(QM), QMIN = Math.sqrt(560 / 0.025);
 function monoDraw(s) {
   let o = PM.axes();
-  o += PM.curve(ARf, "c1", 0, 240, op(s.ar)) + SV.text(PM.X(238), PM.Y(ARf(238)) - 8, "AR = D", "lbl bd t1", { "text-anchor": "end", style: "opacity:" + s.ar });
+  o += PM.curve(ARf, "c1", 0, 240, op(s.ar)) + SV.text(PM.X(224), PM.Y(ARf(224)) - 8, "AR = D", "lbl bd t1", { style: "opacity:" + s.ar });
   o += PM.curve(MRf, "c2", 0, 120, op(s.mr)) + SV.text(PM.X(118), PM.Y(MRf(118)) + 18, "MR", "lbl bd t2", { "text-anchor": "end", style: "opacity:" + s.mr });
   o += PM.curve(MCf, "c4", 0, 248, op(s.mc)) + SV.text(PM.X(248), PM.Y(MCf(248)) - 8, "MC", "lbl bd t4", { "text-anchor": "end", style: "opacity:" + s.mc });
   o += PM.curve(ACf, "c3", 40, 248, op(s.ac)) + SV.text(PM.X(248), PM.Y(ACf(248)) + 18, "AC", "lbl bd t3", { "text-anchor": "end", style: "opacity:" + s.ac });

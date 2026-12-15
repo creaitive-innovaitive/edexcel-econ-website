@@ -10,7 +10,7 @@ const qFor = (p) => (p < 4.34 ? 0 : (2 + Math.sqrt(Math.max(0, 4 - 0.6 * (11 - p
 /* ---------- 1. cost curves ---------- */
 function costDraw(s) {
   let o = PC.axes();
-  o += PC.curve(MCf, "c4", 0, 24, op(s.mc)) + SV.text(PC.X(17.6), PC.Y(MCf(17.6)) - 6, "MC", "lbl bd t4", { "text-anchor": "end", style: "opacity:" + s.mc });
+  o += PC.curve(MCf, "c4", 0, 24, op(s.mc)) + SV.text(PC.X(17.1), PC.Y(MCf(17.6)) - 6, "MC", "lbl bd t4", { "text-anchor": "end", style: "opacity:" + s.mc });
   o += PC.curve(AVCf, "c3", 0, 24, op(s.avc)) + SV.text(PC.X(23.5), PC.Y(AVCf(23.5)) + 20, "AVC", "lbl bd t3", { "text-anchor": "end", style: "opacity:" + s.avc });
   o += PC.curve(AFCf, "c1", 3, 24, op(s.afc)) + SV.text(PC.X(8), PC.Y(AFCf(8)) - 8, "AFC", "lbl bd t1", { style: "opacity:" + s.afc });
   o += PC.curve(ACf, "c2", 4, 24, op(s.ac)) + SV.text(PC.X(23.5), PC.Y(ACf(23.5)) - 8, "AC", "lbl bd t2", { "text-anchor": "end", style: "opacity:" + s.ac });
@@ -32,10 +32,10 @@ const srac = (k) => (q) => SR[k][1] + SR[k][2] * (q - SR[k][0]) ** 2;
 const lrac = (q) => Math.min(...SR.map((_, k) => srac(k)(q)));
 function lrDraw(s) {
   let o = PLr.axes();
-  SR.forEach((_, k) => { o += PLr.curve(srac(k), "c1", Math.max(0, SR[k][0] - 18), SR[k][0] + 18, op(clamp01(s.k - k) * 0.7)); });
+  SR.forEach((_, k) => { o += PLr.curve(srac(k), "c1", Math.max(0, SR[k][0] - 18), Math.min(60, SR[k][0] + 18), op(clamp01(s.k - k) * 0.7)); });
   o += PLr.curve(lrac, "c2", 0, 60, { style: "opacity:" + s.l, "stroke-width": 5 });
   o += SV.text(PLr.X(13), PLr.Y(15.5), "SRAC curves (each one fixed scale)", "sm", { style: "opacity:" + clamp01(s.k) });
-  o += `<g style="opacity:${s.m}">` + PLr.dot(46, 7, "dot2", 7) + PLr.tx(46, "MES", "sm bd t2") + PLr.ty(7, "£7", "sm bd t2") + SV.text(PLr.X(10), PLr.Y(6.2), "Economies of scale", "lbl bd t3", { "text-anchor": "middle" }) + SV.text(PLr.X(56), PLr.Y(9.2), "Diseconomies", "lbl bd t2", { "text-anchor": "middle" }) + "</g>";
+  o += `<g style="opacity:${s.m}">` + PLr.guide(46, 7) + PLr.dot(46, 7, "dot2", 7) + PLr.tx(46, "MES", "sm bd t2") + PLr.ty(7, "£7", "sm bd t2") + SV.text(PLr.X(10), PLr.Y(6.2), "Economies of scale", "lbl bd t3", { "text-anchor": "middle" }) + SV.text(PLr.X(56), PLr.Y(9.2), "Diseconomies", "lbl bd t2", { "text-anchor": "middle" }) + "</g>";
   o += SV.text(PLr.X(59), PLr.Y(lrac(59)) - 10, "LRAC", "lbl bd t2", { "text-anchor": "end", style: "opacity:" + s.l });
   return o;
 }
@@ -52,8 +52,8 @@ Lib.stepper($("#stB"), { w: 760, h: 400, label: "Long-run average cost", base: {
 function sdDraw(s) {
   const p = s.p, q = qFor(p), c = ACf(Math.max(q, 0.1)), v = AVCf(q);
   let o = PC.axes() + PC.curve(MCf, "c4", 0, 24) + PC.curve(AVCf, "c3", 0, 24) + PC.curve(ACf, "c2", 4, 24)
-    + PC.label(17.6, MCf(17.6) + 0.7, "MC", "lbl bd t4", "end") + PC.label(23.5, AVCf(23.5) - 1.6, "AVC", "lbl bd t3", "end") + PC.label(23.5, ACf(23.5) + 0.8, "AC", "lbl bd t2", "end");
-  o += PC.seg(0, p, 24, p, "c1") + PC.label(24, p + 0.8, "AR = MR = P", "lbl bd t1", "end");
+    + PC.label(17.1, MCf(17.6) + 0.7, "MC", "lbl bd t4", "end") + PC.label(23.5, AVCf(23.5) - 1.6, "AVC", "lbl bd t3", "end") + PC.label(23.5, ACf(23.5) + 0.8, "AC", "lbl bd t2", "end");
+  o += PC.seg(0, p, 24, p, "c1") + (p >= 12 && p < 16 ? PC.label(0.6, p + 0.8, "AR = MR = P", "lbl bd t1") : PC.label(24, p + 0.8, "AR = MR = P", "lbl bd t1", "end"));
   if (p >= 6 && q > 0) {
     o += PC.rect(0, Math.min(p, c), q, Math.max(p, c), p >= c ? "f3" : "f2", { style: "opacity:.3" }) + PC.guide(q, p) + PC.dot(q, p) + PC.tx(q, Lib.fmtN(q, 1)) + PC.ty(p, "£" + Lib.fmtN(p, 2));
     o += SV.text(PC.X(1), PC.Y(23), p >= c - 0.02 ? (p > c + 0.02 ? "Supernormal profit" : "Normal profit") : "Loss, but AR ≥ AVC: keep producing", "lbl bd " + (p >= c - 0.02 ? "t3" : "t2"), { style: "font-size:16px" });
@@ -91,7 +91,7 @@ function lab2() {
   const c2 = shut ? 0 : q;
   $("#lab2").innerHTML = PC.axes() + PC.curve(MCf, "c4", 0, 24) + PC.curve(AVCf, "c3", 0, 24) + PC.curve(ACf, "c2", 4, 24) + PC.seg(0, p, 24, p, "c1") + PC.label(24, p + 0.8, "P", "lbl bd t1", "end")
     + (shut ? "" : PC.rect(0, Math.min(p, c), c2, Math.max(p, c), p >= c ? "f3" : "f2", { style: "opacity:.3" }) + PC.guide(c2, p) + PC.dot(c2, p) + PC.tx(c2, Lib.fmtN(c2, 1)))
-    + PC.label(17.6, MCf(17.6) + 0.7, "MC", "lbl bd t4", "end") + PC.label(23.5, AVCf(23.5) - 1.6, "AVC", "lbl bd t3", "end") + PC.label(23.5, ACf(23.5) + 0.8, "AC", "lbl bd t2", "end");
+    + PC.label(17.1, MCf(17.6) + 0.7, "MC", "lbl bd t4", "end") + PC.label(23.5, AVCf(23.5) - 1.6, "AVC", "lbl bd t3", "end") + PC.label(23.5, ACf(23.5) + 0.8, "AC", "lbl bd t2", "end");
 }
 Lib.slider($("#g2"), { id: "lp", label: "Price (£)", min: 3, max: 14, step: 0.25, value: 9, fmt: (v) => "£" + v.toFixed(2), onInput: lab2 });
 

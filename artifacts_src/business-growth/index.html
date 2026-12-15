@@ -43,6 +43,8 @@ header.top{padding:6px 0 14px}
 .card h3:first-child{margin-top:0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .grid2>.card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+.grid3>.card{margin:0}
 .formula{font:600 1.05rem var(--mono);background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;overflow-x:auto}
 .kw{font-weight:700;color:var(--accent)}
 table.t{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
@@ -636,13 +638,13 @@ Lib.stepper($("#stA"), { w: 760, h: 330, label: "Four directions of integration"
 /* ---------- principal-agent ---------- */
 function paDraw(s) {
   let o = "";
-  const b = (x, y, w, h, t1, t2, cls, op) => SV.rect(x, y, w, h, cls, { rx: 10, opacity: op }) + SV.text(x + w / 2, y + 28, t1, "lbl bd", { "text-anchor": "middle", opacity: op }) + SV.text(x + w / 2, y + 50, t2, "sm", { "text-anchor": "middle", opacity: op });
+  const b = (x, y, w, h, t1, t2, cls, op) => SV.rect(x, y, w, h, cls, { rx: 10, style: "opacity:" + 0.2 * op }) + SV.text(x + w / 2, y + 28, t1, "lbl bd", { "text-anchor": "middle", opacity: op }) + SV.text(x + w / 2, y + 50, t2, "sm", { "text-anchor": "middle", opacity: op });
   o += b(40, 40, 220, 80, "Shareholders", "PRINCIPALS: the owners", "f1", 1);
   o += b(500, 40, 220, 80, "Managers", "AGENTS: run the firm", "f4", 1);
   o += SV.line(260, 80, 500, 80, "c1") + SV.arrowHead(500, 80, "r", "dot1") + SV.text(380, 70, "hire and pay", "sm", { "text-anchor": "middle" });
   o += SV.text(40, 150, "Owners want:", "lbl bd t1", { opacity: s.a }) + SV.text(40, 172, "profit and a rising share price", "lbl", { opacity: s.a });
   o += SV.text(720, 150, "Managers may want:", "lbl bd t4", { "text-anchor": "end", opacity: s.b }) + SV.text(720, 172, "pay, status, job security, a bigger firm", "lbl", { "text-anchor": "end", opacity: s.b });
-  o += SV.rect(250, 190, 260, 60, "f2", { rx: 10, opacity: s.c }) + SV.text(380, 215, "Information gap", "lbl bd t2", { "text-anchor": "middle", opacity: s.c }) + SV.text(380, 236, "managers know more than owners", "sm", { "text-anchor": "middle", opacity: s.c });
+  o += SV.rect(250, 190, 260, 60, "f2", { rx: 10, style: "opacity:" + 0.2 * s.c }) + SV.text(380, 215, "Information gap", "lbl bd t2", { "text-anchor": "middle", opacity: s.c }) + SV.text(380, 236, "managers know more than owners", "sm", { "text-anchor": "middle", opacity: s.c });
   o += SV.text(380, 285, "Result: revenue or sales maximisation instead of profit", "lbl bd t2", { "text-anchor": "middle", opacity: s.d });
   o += SV.text(380, 325, "Fix: bonuses, share options, non-executive directors, audits, takeover threat", "lbl bd t3", { "text-anchor": "middle", opacity: s.e });
   return o;

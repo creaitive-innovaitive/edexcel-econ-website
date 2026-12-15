@@ -13,8 +13,8 @@ function pcDraw(s) {
   o += PL.seg(0, p, 24, p, "c1") + PL.label(24, p + 0.5, "AR = MR = P", "lbl bd t1", "end");
   o += PL.guide(q, p) + PL.dot(q, p, "dot1") + PL.dot(q, c, "dot2", 5);
   o += PL.ty(p, "£" + Lib.fmtN(p, 2)) + PL.tx(q, Lib.fmtN(q, 1)) + PL.ty(c, "£" + Lib.fmtN(c, 2));
-  if (s.pr > 0.5 && prof > 0.5) o += SV.text(PL.X(q / 2), PL.Y((p + c) / 2) + 5, "Supernormal profit", "lbl bd t3", { "text-anchor": "middle" });
-  if (s.pr > 0.5 && Math.abs(prof) < 0.5) o += SV.text(PL.X(q) + 6, PL.Y(c) - 30, "Normal profit: P = MC = min AC", "lbl bd t3");
+  if (s.pr > 0.5 && prof > 0.5) o += SV.text(PL.X(5), PL.Y(2.6), "Shaded = supernormal profit", "lbl bd t3", { "text-anchor": "middle" });
+  if (s.pr > 0.5 && Math.abs(prof) < 0.5) o += SV.text(PL.X(q) + 10, PL.Y(3), "Normal profit: P = MC = min AC", "lbl bd t3");
   return o;
 }
 Lib.stepper($("#stA"), { w: 760, h: 400, label: "Perfect competition, short run to long run", base: { p: 9, pr: 0 }, tween: 1300, draw: pcDraw, steps: [
@@ -34,7 +34,7 @@ function mcDraw(s) {
   o += PL.rect(0, c, q, p, "f3", { style: "opacity:" + 0.2 * s.pr * (prof > 0.3 ? 1 : 0) });
   o += PL.curve(AR, "c1", 0, 24) + PL.curve(MR, "c3", 0, 24) + PL.label(Math.min(22, 2 * a - 1), AR(Math.min(22, 2 * a - 1)) + 0.7, "AR", "lbl bd t1", "end") + PL.label(Math.min(a - 1.5, 22), 0.8, "MR", "lbl bd t3", "end");
   o += PL.guide(q, p) + PL.dot(q, p, "dot1") + PL.dot(q, c, "dot2", 5) + PL.ty(p, "£" + Lib.fmtN(p, 2)) + PL.ty(c, "£" + Lib.fmtN(c, 2)) + PL.tx(q, Lib.fmtN(q, 1));
-  if (s.pr > 0.5 && prof > 0.3) o += SV.text(PL.X(q / 2), PL.Y((p + c) / 2) + 5, "Supernormal profit", "lbl bd t3", { "text-anchor": "middle" });
+  if (s.pr > 0.5 && prof > 0.3) o += SV.text(PL.X(5), PL.Y(2.6), "Shaded = supernormal profit", "lbl bd t3", { "text-anchor": "middle" });
   if (a < 10) o += SV.text(PL.X(q) + 12, PL.Y(c) - 16, "AR tangent to AC", "lbl bd t3");
   return o;
 }

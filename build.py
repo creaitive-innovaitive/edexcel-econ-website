@@ -7,6 +7,7 @@ import html
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 
 from site_data import ARTIFACTS, COURSES, SITE_TAGLINE, SITE_TITLE
@@ -14,6 +15,9 @@ from site_data import ARTIFACTS, COURSES, SITE_TAGLINE, SITE_TITLE
 ROOT = Path(__file__).parent
 OUT = ROOT / "docs"
 SRC = ROOT / "artifacts_src"
+
+sys.path.insert(0, str(ROOT / "tools"))
+import declutter  # noqa: E402
 
 NAV = [
     ("home", "Home", ""),
@@ -456,7 +460,7 @@ def build_artifacts():
             target = dest / f.relative_to(src)
             target.parent.mkdir(parents=True, exist_ok=True)
             if f.suffix == ".html":
-                target.write_text(bust(inject_pill(f.read_text(encoding="utf-8"), back, label, depth_root, a["slug"], sorted({c for c, _ in a["places"] if c in COURSES}), is_review(a), crumbs)), encoding="utf-8")
+                target.write_text(bust(inject_pill(declutter.apply(f.read_text(encoding="utf-8")), back, label, depth_root, a["slug"], sorted({c for c, _ in a["places"] if c in COURSES}), is_review(a), crumbs)), encoding="utf-8")
             else:
                 shutil.copy2(f, target)
 

@@ -6,12 +6,12 @@ const eqm = (d, s) => { const q = (80 + d + s) / 1.6; return { q, p: 10 - s + 0.
 const qd = (p, d) => Math.max(0, (90 + d - p) / 0.8), qs = (p, s) => Math.max(0, (p - 10 + s) / 0.8);
 const mark = (q, p, name, cls = "dot1", op = 1) => `<g opacity="${op}">` + PM.guide(q, p) + PM.dot(q, p, cls) + SV.text(PM.X(q) + 10, PM.Y(p) + 4, name, "lbl bd") + "</g>";
 /* horizontal price line with the gap between quantity demanded and supplied */
-function gap(p, d, s, op = 1) {
+function gap(p, d, s, op = 1, below) {
   const a = qd(p, d), b = qs(p, s);
   if (Math.abs(a - b) < 1) return "";
   const label = b > a ? "excess supply" : "excess demand";
   return `<g opacity="${op}">` + PM.seg(0, p, Math.max(a, b), p, "gr") + PM.seg(Math.min(a, b), p, Math.max(a, b), p, "c2") + PM.dot(a, p, "dot2", 5) + PM.dot(b, p, "dot2", 5)
-    + SV.text(PM.X((a + b) / 2), PM.Y(p) - 10, label, "lbl bd t2", { "text-anchor": "middle" }) + PM.ty(Math.round(p), "£" + Math.round(p)) + "</g>";
+    + SV.text(PM.X((a + b) / 2) + (below ? 54 : 0), PM.Y(p) + (below ? 20 : -10), label, "lbl bd t2", { "text-anchor": "middle" }) + PM.ty(Math.round(p), "£" + Math.round(p)) + "</g>";
 }
 const names = () => PM.label(104, 90 - 0.8 * 104 + 8, "D") + PM.label(104, 10 + 0.8 * 104 - 8, "S", "lbl bd t3");
 
@@ -34,7 +34,7 @@ Lib.stepper($("#stA"), { w: 760, h: 400, label: "Excess supply and excess demand
 function stBDraw(s) {
   const n = eqm(32, 0);
   return PM.axes() + dCurve(0) + sCurve(0) + names() + `<g opacity="${s.shift}">` + dCurve(32, "c4") + PM.label(104, 122 - 0.8 * 104 + 6, "D1", "lbl bd t4") + "</g>"
-    + mark(50, 50, "E") + gap(50, 32, 0, s.gap) + mark(n.q, n.p, "E1", "dot4", s.new);
+    + mark(50, 50, "E") + gap(50, 32, 0, s.gap, true) + mark(n.q, n.p, "E1", "dot4", s.new);
 }
 Lib.stepper($("#stB"), { w: 760, h: 400, label: "Signalling, incentive and rationing", base: { shift: 0, gap: 0, new: 0 }, draw: stBDraw, steps: [
   { cap: "The market starts at equilibrium E.", s: {} },

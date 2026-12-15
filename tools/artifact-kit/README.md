@@ -7,3 +7,4 @@ Shared components for the chapter reviews (stepper animations, sliders, drag-and
 - `assemble.py <name> "<title>" <slug>` writes `artifacts_src/<slug>/index.html`. Then run `python3 build.py` from the repo root.
 - `../mkassess.py` writes `assessments/<slug>.json` from a compact list of MCQ and numeric questions. `build.py` turns them into `supabase/assessments_seed.sql`.
 - `../port_old.py` was a one-off that ported pages from the old eunice-economics site (exam technique pages, 3.2 and 3.3 notes) into standalone artifacts.
+- `node tools/artifact-kit/chkall.mjs [slug ...]` scans diagrams for crossed, overlapping or cut-off labels (run it after changing any diagram). `../declutter.js` is added to every SVG page at build time to tidy labels.
