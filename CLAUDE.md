@@ -21,6 +21,8 @@ Theme 3 reviews are written (3.1, 3.2, 3.3, 3.4 in four parts, 3.5, 3.6), all in
 
 Exam preparation has a third card, Writing clear answers (`wca` in the kit, slug `writing-clear-answers`, chapter `writing-skills`): point, target, steps, link back, with rewrites based on common student errors. Second resource `marked-essays` (kit `ess`, content in `tools/artifact-kit/ess_data.py`, build with `ess_build.py` then `assemble.py ess ...`): typed-up student answers (one tab each), anonymous, with marking and improved versions. Source scans live in /Users/garybyatt/Documents/Tutoring/Eunice/ (numbered dated subfolders); add a new tab by appending to ESSAYS.
 
+Exam questions and model answers (all topic reviews) are full-mark exemplars written at about 1.2 minutes a mark, with mark-coloured paragraphs, short extracts on 8+ mark questions and hedged judgements. `tools/exam.py <file.txt>` rewrites a kit page's whole exam block from a text file (format in the script), then assemble and build. The kit `body.html` files are the source of truth.
+
 ## Past paper index
 
 `tools/pastpapers_data.py` holds 77 Theme 1 and 89 Theme 3 questions from Papers 1 and 3 (2017 to 2025; a few shared questions appear under both): session, paper, question ref, marks, command word, spec ref, a plain-words summary, and examiner feedback where a 2020 report exists. `python3 tools/pastpapers.py` writes `artifacts_src/past-papers-*` (one per chapter plus a full index per theme). Descriptions are paraphrased on purpose: the papers are Pearson's and `Resources/` stays out of the repo. 1-mark multiple choice is excluded. Add 2026 papers by appending rows, rerunning the script and `python3 build.py`.
