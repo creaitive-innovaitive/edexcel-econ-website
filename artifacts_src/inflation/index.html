@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inflation</title>
+<style>:root{
+  --bg:#f5f3ee; --surface:#fff; --ink:#17212b; --muted:#566573; --line:#d9d4c7; --soft:#eef2f5;
+  --accent:#2b5d7c; --accent-ink:#fff; --accent-soft:#e0ecf3;
+  --good:#1d7a4c; --good-soft:#dff2e7; --bad:#b3372f; --bad-soft:#f9e2df; --warn:#a85d00; --warn-soft:#fbead2;
+  --k:#1f5fa8; --a:#1d7a4c; --n:#7a3fa0; --e:#b25a00;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 90px}
+h1,h2,h3{font-family:var(--serif);line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:-.015em}
+h2{font-size:1.45rem;margin:26px 0 10px}
+h3{font-size:1.12rem;margin:18px 0 6px}
+p{margin:0 0 .8em}
+.eyebrow{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:68ch;margin-top:8px}
+header.top{padding:6px 0 14px}
+.tablist{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;padding-top:8px}
+.tablist button{font:600 .9rem var(--sans);padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tablist button:hover{color:var(--ink)}
+.tablist button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tablist button:focus-visible,.b:focus-visible,summary:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[role=tabpanel][hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.card.big{background:var(--accent-soft);border-color:var(--accent)}
+.card h3:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid2>.card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+.grid3>.card{margin:0}
+.formula{font:600 1.05rem var(--mono);background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;overflow-x:auto}
+.kw{font-weight:700;color:var(--accent)}
+table.t{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+table.t th,table.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.tw{overflow-x:auto}
+.b{font:700 .9rem var(--sans);padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.b:hover{background:var(--soft)}
+.b.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.b:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:.88rem;color:var(--muted)}
+.pill{display:inline-block;font:700 .72rem var(--sans);padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);vertical-align:middle}
+.tip{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.tip b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.warn{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+/* stepper */
+.stp{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0 14px}
+.stp svg{display:block;width:100%;height:auto;background:var(--surface)}
+.stp-cap{padding:12px 16px;background:var(--ink);color:var(--bg);font-size:1.02rem;min-height:3.6em}
+.stp-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px}
+.stp-dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.stp-dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font:700 .72rem var(--sans);cursor:pointer;padding:0}
+.stp-dots button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stp-dots button.done{border-color:var(--accent);color:var(--accent)}
+/* svg theme classes */
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .ax{stroke:var(--ink);stroke-width:2;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;fill:none}
+svg .lbl{font-size:13px}
+svg .sm{font-size:11.5px;fill:var(--muted)}
+svg .bd{font-weight:700}
+svg .c1{stroke:var(--accent);stroke-width:3.5;fill:none}
+svg .c2{stroke:var(--bad);stroke-width:3.5;fill:none}
+svg .c3{stroke:var(--good);stroke-width:3.5;fill:none}
+svg .c4{stroke:var(--warn);stroke-width:3.5;fill:none}
+svg .f1{fill:var(--accent);opacity:.18} svg .f2{fill:var(--bad);opacity:.18} svg .f3{fill:var(--good);opacity:.2} svg .f4{fill:var(--warn);opacity:.22}
+svg .dash{stroke-dasharray:6 5}
+svg .t1{fill:var(--accent)} svg .t2{fill:var(--bad)} svg .t3{fill:var(--good)} svg .t4{fill:var(--warn)}
+svg .dot1{fill:var(--accent)} svg .dot2{fill:var(--bad)} svg .dot3{fill:var(--good)} svg .dot4{fill:var(--warn)}
+/* sliders */
+.sl{margin:10px 0}
+.sl label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem}
+.sl output{font:600 .9rem var(--mono);color:var(--accent)}
+.sl input{width:100%;accent-color:var(--accent);margin:6px 0}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.readout div{border-top:3px solid var(--accent);background:var(--surface);padding:8px 10px;border-radius:0 0 8px 8px;border:1px solid var(--line);border-top:3px solid var(--accent)}
+.readout small{display:block;font:700 .66rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.readout strong{font:700 1.25rem var(--mono);font-variant-numeric:tabular-nums}
+.verdict{padding:10px 14px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent);font-weight:600;margin:8px 0}
+/* classify / match */
+.cls .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:10px;min-height:54px;background:var(--soft)}
+.cls .buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.cls .bk{border:2px solid var(--line);border-radius:10px;padding:8px;min-height:84px;background:var(--surface)}
+.cls .bk h4{margin:0 0 6px;font:700 .82rem var(--sans);color:var(--accent)}
+.cls .bk .slot{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.cls .bk.over,.cls .pool.over{border-color:var(--accent);background:var(--accent-soft)}
+.chip{font:600 .88rem var(--sans);padding:6px 11px;border-radius:8px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);cursor:grab;user-select:none;text-align:left}
+.chip.sel{background:var(--accent);color:var(--accent-ink)}
+.chip.ok{border-color:var(--good);background:var(--good-soft)}
+.chip.no{border-color:var(--bad);background:var(--bad-soft)}
+.cls .msg,.ord .msg,.calc .msg{font-weight:700;margin:8px 0}
+.match .bk h4{font-size:.9rem;color:var(--ink)}
+/* order */
+.ord ol{list-style:none;margin:10px 0;padding:0;counter-reset:o}
+.ord li{counter-increment:o;display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);cursor:grab}
+.ord li::before{content:counter(o);font:700 .8rem var(--mono);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.ord li.ok{border-color:var(--good);background:var(--good-soft)} .ord li.no{border-color:var(--bad);background:var(--bad-soft)}
+.ord li.drag{opacity:.4}
+.ord li span{flex:1}
+.ord li button{padding:2px 8px}
+/* quiz */
+.qz .q{margin:0 0 16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.qz .q p.qt{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;font:500 .95rem var(--sans);padding:9px 12px;margin:5px 0;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)} .opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.why{display:none;margin-top:8px;font-size:.92rem;padding:8px 12px;background:var(--soft);border-radius:8px}
+.q.done .why{display:block}
+.score{font:700 1.05rem var(--sans);margin:10px 0}
+/* calc */
+.calc .q{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:12px}
+.calc input[type=number],.calc input[type=text]{width:130px;padding:7px 10px;font:600 1rem var(--mono);border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc .sol{display:none;margin-top:8px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:.93rem}
+.calc .sol.show{display:block}
+.calc .fb{font-weight:700;margin-left:8px}
+.calc .fb.ok{color:var(--good)} .calc .fb.no{color:var(--bad)}
+/* cards */
+.fc{perspective:900px;max-width:520px}
+.fc .face{min-height:170px;display:grid;place-items:center;text-align:center;padding:20px;border-radius:14px;border:2px solid var(--accent);background:var(--surface);cursor:pointer;font-size:1.1rem}
+.fc .face.back{background:var(--accent-soft)}
+.fc .face small{display:block;font:700 .66rem var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+/* exam Qs */
+details.eq{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.eq>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.eq>summary::-webkit-details-marker{display:none}
+details.eq>summary::before{content:"▸";color:var(--accent)}
+details.eq[open]>summary::before{content:"▾"}
+details.eq .body{padding:4px 18px 16px}
+.mark{font:700 .72rem var(--mono);background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:99px}
+.cmd{font:700 .72rem var(--sans);background:var(--warn-soft);color:var(--warn);padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.ans{border-left:4px solid var(--accent);padding:6px 14px;margin:10px 0;background:var(--soft);border-radius:0 8px 8px 0}
+.mk{border-bottom:2px solid currentColor;padding-bottom:1px}
+.mk[data-t]::after{content:" [" attr(data-t) "]";font:700 .64rem var(--sans);vertical-align:super;opacity:.85}
+.mk.k{color:var(--k)} .mk.a{color:var(--a)} .mk.n{color:var(--n)} .mk.e{color:var(--e)}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;margin:6px 0}
+.key span{display:inline-flex;gap:5px;align-items:center}
+.key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.key .k i{background:var(--k)} .key .a i{background:var(--a)} .key .n i{background:var(--n)} .key .e i{background:var(--e)}
+.rw{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 16px;margin-bottom:12px}
+.rw h3{margin:0 0 4px}
+.rw .use{margin-top:8px;padding:8px 12px;background:var(--accent-soft);border-radius:8px;font-size:.93rem}
+.rw .use b{color:var(--accent)}
+ul.tips{list-style:none;padding:0;margin:0}
+ul.tips li{padding:10px 14px;margin-bottom:8px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;background:var(--surface)}
+ul.tips li b{color:var(--warn)}
+@media (max-width:640px){.tablist{position:static}}
+@media print{.tablist{display:none}[role=tabpanel][hidden]{display:block}.stp-ctl{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.stp{scroll-margin-top:70px}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Edexcel A-Level Economics A · 9EC0 · Theme 2 · 2.1.2</div>
+  <h1>Inflation</h1>
+  <p class="lead">Inflation, deflation and disinflation, how CPI and RPI are calculated, what causes price rises, and who is affected.</p>
+</header>
+
+<nav class="tablist" role="tablist" aria-label="Sections">
+  <button role="tab" data-p="learn">Learn</button>
+  <button role="tab" data-p="watch">Watch</button>
+  <button role="tab" data-p="explore">Explore</button>
+  <button role="tab" data-p="practise">Practise</button>
+  <button role="tab" data-p="real">Real world</button>
+  <button role="tab" data-p="exam">Exam questions</button>
+  <button role="tab" data-p="tips">Tips &amp; keywords</button>
+</nav>
+
+<section id="learn" role="tabpanel">
+  <div class="card big"><h3>The big idea</h3><p><span class='kw'>Inflation</span> is a sustained rise in the general price level, so each pound buys less. The UK target is <b>2% CPI</b>. Spec 2.1.2 a to f.</p></div>
+<h2>a) Three terms</h2><div class="tw"><table class="t"><tr><th>Term</th><th>Meaning</th><th>Example inflation rate</th></tr><tr><td><b>Inflation</b></td><td>The general price level is rising</td><td>3%</td></tr><tr><td><b>Disinflation</b></td><td>Prices are still rising, but more slowly</td><td>From 6% to 3%</td></tr><tr><td><b>Deflation</b></td><td>The general price level is falling</td><td>−1%</td></tr></table></div><h2>b) Calculating CPI</h2><ol><li>A household spending survey decides what goes in a <b>basket</b> of goods and services and the <b>weight</b> of each item (its share of spending).</li><li>Prices are collected each month from shops, websites and other sources.</li><li>Each price change is multiplied by its weight and the results are added to give a <b>price index</b>.</li><li>Inflation = percentage change in the index over 12 months. The basket is updated each year.</li></ol><div class="tw"><table class="t"><tr><th>Category</th><th>Weight</th><th>Price change</th><th>Weight × change</th></tr><tr><td><b>Food</b></td><td>20%</td><td>5%</td><td>1.0</td></tr><tr><td><b>Housing and energy</b></td><td>30%</td><td>4%</td><td>1.2</td></tr><tr><td><b>Transport</b></td><td>30%</td><td>2%</td><td>0.6</td></tr><tr><td><b>Leisure</b></td><td>20%</td><td>1%</td><td>0.2</td></tr><tr><td><b>Total</b></td><td>100%</td><td></td><td>Inflation = 3.0%</td></tr></table></div><h2>c) Limitations of CPI</h2><ul><li>The average basket may not match any particular household; pensioners and low-income families spend more on food and energy</li><li>Excludes owner-occupiers' housing costs such as mortgage interest (CPIH adds a measure of them)</li><li>Quality changes are hard to separate from price changes</li><li>Shoppers may switch to cheaper products or shops faster than the weights change</li><li>Sampling and collection errors</li></ul><h2>d) The Retail Prices Index</h2><div class="tw"><table class="t"><tr><th></th><th>CPI</th><th>RPI</th></tr><tr><td><b>Housing</b></td><td>Excludes mortgage interest and council tax</td><td>Includes them</td></tr><tr><td><b>Households covered</b></td><td>All private households and others</td><td>Excludes the highest-income and some pensioner households</td></tr><tr><td><b>Formula</b></td><td>Mainly geometric averaging, which tends to give a lower figure</td><td>Uses arithmetic averaging</td></tr><tr><td><b>Status and use</b></td><td>Official target measure</td><td>No longer a National Statistic; still used for some rail fares, student loans and index-linked debt</td></tr></table></div><h2>e) Causes</h2><div class='grid2'><div class='card'><h3>Demand-pull</h3><svg id="dpStatic" viewBox="0 0 760 400" role="img" aria-label="Demand-pull inflation"></svg><p class='note'>AD grows faster than capacity: consumer boom, low interest rates, more government spending, strong exports.</p></div><div class='card'><h3>Cost-push</h3><svg id="cpStatic" viewBox="0 0 760 400" role="img" aria-label="Cost-push inflation"></svg><p class='note'>Costs rise and SRAS shifts left: oil, raw materials, wages above productivity, a weaker currency, higher indirect taxes.</p></div></div><h3>Growth of the money supply</h3><p>Monetarists argue that if money grows faster than real output, prices are likely to rise. The equation of exchange is <b>MV = PT</b> (money × velocity = price level × transactions). If V and T are stable, a rise in M raises P. In practice V is not always stable.</p><div class="warn"><b class="h">Spirals and expectations</b>Higher prices may lead workers to demand higher pay, raising costs and prices again. Expected inflation can become self-fulfilling.</div><h2>f) Effects</h2><div class="tw"><table class="t"><tr><th>Group</th><th>Possible harm</th><th>Possible gain</th></tr><tr><td><b>Consumers</b></td><td>Lower real incomes if pay lags; savings lose value if the interest rate is below inflation</td><td>Borrowers' debts shrink in real terms</td></tr><tr><td><b>Firms</b></td><td>Higher costs, uncertainty, menu costs, lost competitiveness</td><td>Mild inflation may help profits and ease real debt</td></tr><tr><td><b>Government</b></td><td>Higher cost of index-linked debt, benefits and pay demands</td><td>More tax revenue (fiscal drag); debt ratio may fall</td></tr><tr><td><b>Workers</b></td><td>Real wage cuts, especially with weak bargaining power; possible job losses</td><td>Those who can win large pay rises may keep up</td></tr></table></div><p>Deflation may lead consumers to delay purchases, raise the real burden of debt and reduce output. The effects of inflation depend on its rate, how long it lasts and whether it was expected.</p>
+</section>
+
+<section id="watch" role="tabpanel" hidden>
+  <p>Press Play, or click the numbered steps.</p>
+  <h2>1 · Demand-pull inflation</h2><div id="st1"></div>
+  <h2>2 · Cost-push inflation</h2><div id="st2"></div>
+</section>
+
+<section id="explore" role="tabpanel" hidden>
+<h2>Lab · Build your own price index</h2><p>Set the share of spending on each category and its price change.</p><div class='card'><div id='weights'></div><div class='verdict' id='iOut' aria-live='polite'></div></div><h2>Lab · What causes it?</h2><div class='card' id='lab'></div>
+</section>
+
+<section id="practise" role="tabpanel" hidden>
+  <h2>1 · Demand-pull or cost-push?</h2>
+  <div id="cl1" class="card"></div>
+  <h2>2 · Inflation, disinflation or deflation?</h2>
+  <div id="cl2" class="card"></div>
+  <h2>3 · Match the term</h2>
+  <div id="m1" class="card"></div>
+  <h2>4 · Build the chain: a wage-price spiral</h2>
+  <div id="o1" class="card"></div>
+  <h2>5 · Calculations</h2>
+  <div id="ca1"></div>
+  <h2>6 · Multiple choice</h2>
+  <div id="qz1"></div>
+</section>
+
+<section id="real" role="tabpanel" hidden>
+  <p class="note">Figures are as published by December 2026 or earlier and may be revised. Check the latest release before quoting them.</p>
+  <div class="rw"><h3>UK inflation, November 2026</h3><p>CPI inflation was 3.6%, unchanged from October, with core inflation at 2.8%, services at 3.7% and goods at 3.4%. CPIH was 3.6% and RPI 4.5%.</p><div class="use"><b>Exam use:</b> Compare measures. Core figures strip out volatile items.</div></div>
+  <div class="rw"><h3>The 2022 peak</h3><p>CPI inflation reached 11.1% in October 2022, driven largely by energy and food prices, and real pay fell.</p><div class="use"><b>Exam use:</b> Cost-push inflation and effects on households.</div></div>
+  <div class="rw"><h3>Japan and deflation</h3><p>Japan experienced long periods of falling or flat prices from the late 1990s, alongside weak growth.</p><div class="use"><b>Exam use:</b> Why deflation can be hard to escape.</div></div>
+  <div class="rw"><h3>Hyperinflation in Zimbabwe</h3><p>In 2008 prices rose so fast that the currency became almost worthless and was abandoned the following year.</p><div class="use"><b>Exam use:</b> Money supply growth and loss of confidence.</div></div>
+  <div class="rw"><h3>Frozen tax thresholds</h3><p>UK income tax thresholds have been frozen since 2021, so rising pay has drawn more income into tax and higher bands.</p><div class="use"><b>Exam use:</b> Fiscal drag: a gain for government revenue.</div></div>
+</section>
+
+<section id="exam" role="tabpanel" hidden>
+  <h2>Exam-style questions</h2>
+  <p>Written in the style of Edexcel Paper 2. Open each question for reminders, a model answer and common mistakes. Answers are colour-coded to the mark scheme. These are practice questions, not past-paper wording.</p>
+  <div class="key"><span class="k"><i></i>Knowledge (K)</span><span class="a"><i></i>Application (A)</span><span class="n"><i></i>Analysis (N)</span><span class="e"><i></i>Evaluation (E)</span></div>
+  <details class="eq"><summary>Q1 <span class="cmd">Calculate</span> <span class="mark">4 marks</span> A price index rises from 130 to 135.2 while average weekly pay rises from £600 to £612. Calculate the inflation rate and the approximate change in real pay.</summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">Inflation = change in index ÷ original × 100.</span> <span class="mk a" data-t="A">5.2 ÷ 130 × 100 = 4%.</span> <span class="mk a" data-t="A">Pay growth: 12 ÷ 600 × 100 = 2%.</span> <span class="mk a" data-t="A">Real pay changes by about 2 − 4 = −2%.</span></p></div></div></details>
+  <details class="eq"><summary>Q2 <span class="cmd">Explain</span> <span class="mark">5 marks</span> Inflation falls from 6% to 3%. A newspaper says prices are falling. Explain why this is wrong.</summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">Disinflation is a fall in the rate of inflation; deflation is a fall in the price level.</span> <span class="mk a" data-t="A">The rate has halved from 6% to 3%.</span> <span class="mk n" data-t="N">A positive 3% means that the average price level is still higher than a year ago.</span> <span class="mk n" data-t="N">Prices are therefore rising, only more slowly.</span></p></div></div></details>
+  <details class="eq"><summary>Q3 <span class="cmd">Examine</span> <span class="mark">8 marks</span> Examine the limitations of the CPI as a measure of the inflation facing low-income households. <small>(KAA 6 + evaluation 2)</small></summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">CPI is a weighted average of the prices of a typical basket.</span> <span class="mk a" data-t="A">Low-income households spend a larger share on food and energy.</span> <span class="mk n" data-t="N">If those prices rise fastest, their own inflation rate exceeds CPI.</span> <span class="mk n" data-t="N">They may also have less ability to switch or buy in bulk.</span></p><p><span class="mk e" data-t="E">However, CPI remains a consistent and timely guide, and when relative prices are stable the differences are likely to be small.</span></p></div></div></details>
+  <details class="eq"><summary>Q4 <span class="cmd">Assess</span> <span class="mark">10 marks</span> Assess whether a depreciation is likely to cause a significant rise in inflation. <small>(KAA 6 + evaluation 4)</small></summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">Depreciation is a fall in the value of the currency.</span> <span class="mk a" data-t="A">The UK imports much of its food and many components.</span> <span class="mk n" data-t="N">Import prices rise, raising firms' costs and consumer prices.</span> <span class="mk n" data-t="N">Dearer imports and stronger export demand may add demand-pull pressure.</span></p><p><span class="mk e" data-t="E">The effect depends on the size and duration of the fall and whether firms absorb costs in margins.</span> <span class="mk e" data-t="E">With spare capacity and weak demand, the pass-through is likely to be limited.</span></p></div></div></details>
+  <details class="eq"><summary>Q5 <span class="cmd">Discuss</span> <span class="mark">12 marks</span> Discuss the likely effects of high inflation on firms. <small>(KAA 8 + evaluation 4)</small></summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">Inflation is a sustained rise in the price level.</span> <span class="mk a" data-t="A">A café faces dearer ingredients, energy and wages.</span> <span class="mk n" data-t="N">If it cannot raise prices as fast, margins and profits fall.</span> <span class="mk n" data-t="N">Uncertainty may delay investment and menu costs rise.</span></p><p><span class="mk n" data-t="N">Exporters may lose competitiveness.</span> <span class="mk e" data-t="E">However, firms with price inelastic demand may pass costs on and see debts shrink in real terms.</span> <span class="mk e" data-t="E">The impact depends on market power and whether inflation is above that of competitors.</span></p></div></div></details>
+  <details class="eq"><summary>Q6 <span class="cmd">Evaluate</span> <span class="mark">25 marks</span> Evaluate the view that inflation is always caused by excess demand. <small>(KAA 16 + evaluation 9)</small></summary><div class="body"><div class="tip"><b class="h">Reminder</b>Use both diagrams.</div><div class="ans"><p><span class="mk k" data-t="K">Demand-pull inflation arises when AD outstrips capacity; cost-push from rising costs.</span> <span class="mk a" data-t="A">UK inflation reached 11.1% in 2022 when gas and food prices surged.</span> <span class="mk n" data-t="N">This shifted SRAS left, raising prices while output weakened, which excess demand alone does not explain.</span></p><p><span class="mk e" data-t="E">However, strong demand after the pandemic and earlier monetary expansion are likely to have allowed firms to pass on costs.</span> <span class="mk e" data-t="E">Monetarists argue that sustained inflation needs money growth.</span></p><p><span class="mk e" data-t="E">Persistent inflation usually requires demand to accommodate it, but the initial cause may be costs. The claim that it is always excess demand is too strong; causes interact.</span></p></div></div></details>
+</section>
+
+<section id="tips" role="tabpanel" hidden>
+  <h2>Top tips</h2>
+  <ul class="tips">
+    <li><b>Level or rate:</b> disinflation is not deflation.</li>
+    <li><b>Show the weights</b> in any index calculation.</li>
+    <li><b>Diagram the cause:</b> AD for demand-pull, SRAS for cost-push.</li>
+    <li><b>Compare with target</b> and with wage growth.</li>
+    <li><b>Effects depend</b> on the rate, expectations and bargaining power.</li>
+  </ul>
+  <h2>Command words</h2>
+  <div class="tw"><table class="t"><tr><th>Command word</th><th>What it asks for</th></tr><tr><td><b>Calculate</b></td><td>Formula, working and answer with units.</td></tr><tr><td><b>Explain</b></td><td>A reason with a developed chain, usually in context.</td></tr><tr><td><b>Examine</b></td><td>Developed analysis in context, with brief evaluation.</td></tr><tr><td><b>Assess / Discuss</b></td><td>Analysis on both sides, then a supported judgement.</td></tr><tr><td><b>Evaluate</b></td><td>Weigh arguments, consider what it depends on, and reach a judgement.</td></tr></table></div>
+  <h2>Keyword flashcards</h2>
+  <div id="fc1"></div>
+</section>
+</div>
+
+<script>
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmtN = (n, d = 2) => (Math.round(n * 10 ** d) / 10 ** d).toString();
+
+/* ---------- tabs ---------- */
+function initTabs() {
+  const list = $(".tablist"), tabs = $$("[role=tab]", list), panels = tabs.map((t) => $("#" + t.dataset.p));
+  const show = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    if (focus) tabs[i].focus();
+    try { history.replaceState(null, "", "#" + tabs[i].dataset.p); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { show(i); window.scrollTo(0, 0); });
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show((i + 1) % tabs.length, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show((i + tabs.length - 1) % tabs.length, true); }
+    });
+  });
+  const start = tabs.findIndex((t) => "#" + t.dataset.p === location.hash);
+  show(start < 0 ? 0 : start);
+}
+
+/* ---------- svg string helpers ---------- */
+const at = (o) => Object.entries(o || {}).map(([k, v]) => ` ${k}="${v}"`).join("");
+const SV = {
+  line: (x1, y1, x2, y2, c = "ax", o) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"${at(o)}/>`,
+  text: (x, y, t, c = "lbl", o) => `<text x="${x}" y="${y}" class="${c}"${at(o)}>${t}</text>`,
+  circle: (x, y, r, c = "dot1", o) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"${at(o)}/>`,
+  rect: (x, y, w, h, c = "f1", o) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" class="${c}"${at(o)}/>`,
+  path: (d, c = "c1", o) => `<path d="${d}" class="${c}"${at(o)}/>`,
+  poly: (pts, c = "f1", o) => `<polygon points="${pts.map((p) => p.join(",")).join(" ")}" class="${c}"${at(o)}/>`,
+  arrowHead: (x, y, dir, c = "dot1") => { const s = 7; const p = { r: [[x, y], [x - s * 1.6, y - s], [x - s * 1.6, y + s]], l: [[x, y], [x + s * 1.6, y - s], [x + s * 1.6, y + s]], u: [[x, y], [x - s, y + s * 1.6], [x + s, y + s * 1.6]], d: [[x, y], [x - s, y - s * 1.6], [x + s, y - s * 1.6]] }[dir]; return `<polygon points="${p.map((q) => q.join(",")).join(" ")}" class="${c}"/>`; },
+};
+const ptsPath = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+
+/* ---------- animated stepper ---------- */
+function stepper(el, cfg) {
+  const W = cfg.w || 760, H = cfg.h || 400, steps = cfg.steps;
+  el.innerHTML = `<div class="stp"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cfg.label || "Animated diagram")}"></svg>
+    <div class="stp-cap" aria-live="polite"></div>
+    <div class="stp-ctl"><button class="b" data-a="back">◀ Back</button><button class="b pri" data-a="play">▶ Play</button><button class="b" data-a="next">Next ▶</button><button class="b" data-a="restart" aria-label="Restart">↻</button><span class="stp-dots"></span></div></div>`;
+  const svg = $("svg", el), cap = $(".stp-cap", el), dots = $(".stp-dots", el), playBtn = $("[data-a=play]", el);
+  let cur = 0, drawn = { ...cfg.base, ...steps[0].s }, raf = 0, timer = 0, playing = false;
+  steps.forEach((_, i) => { const d = document.createElement("button"); d.textContent = i + 1; d.setAttribute("aria-label", "Step " + (i + 1)); d.onclick = () => { stop(); go(i); }; dots.appendChild(d); });
+  const interp = (a, b, t) => { const o = {}; for (const k in b) o[k] = typeof b[k] === "number" && typeof a[k] === "number" ? a[k] + (b[k] - a[k]) * t : t > 0.5 ? b[k] : a[k] !== undefined ? a[k] : b[k]; return o; };
+  const paint = (s) => { drawn = s; svg.innerHTML = cfg.draw(s); };
+  function go(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    cap.innerHTML = steps[cur].cap;
+    $$("button", dots).forEach((d, k) => { d.classList.toggle("on", k === cur); d.classList.toggle("done", k < cur); });
+    const from = drawn, to = { ...cfg.base, ...steps[cur].s }, t0 = performance.now(), dur = reduced ? 0 : cfg.tween || 900;
+    cancelAnimationFrame(raf);
+    const tick = (now) => { const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; paint(interp(from, to, e)); if (t < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; clearTimeout(timer); playBtn.textContent = "▶ Play"; }
+  function advance() { if (!playing) return; if (cur >= steps.length - 1) return stop(); go(cur + 1); timer = setTimeout(advance, cfg.dwell || 4800); }
+  playBtn.onclick = () => { if (playing) return stop(); if (cur >= steps.length - 1) go(0); playing = true; playBtn.textContent = "❚❚ Pause"; timer = setTimeout(advance, cfg.dwell ? Math.min(cfg.dwell, 3000) : 2500); };
+  $("[data-a=back]", el).onclick = () => { stop(); go(cur - 1); };
+  $("[data-a=next]", el).onclick = () => { stop(); go(cur + 1); };
+  $("[data-a=restart]", el).onclick = () => { stop(); go(0); };
+  paint(drawn); go(0);
+}
+
+/* ---------- slider ---------- */
+function slider(el, o) {
+  const id = o.id;
+  el.innerHTML = `<div class="sl"><label for="${id}">${o.label}<output id="${id}o"></output></label><input type="range" id="${id}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${o.value}"></div>`;
+  const i = $("#" + id, el), out = $("#" + id + "o", el);
+  const upd = () => { out.textContent = (o.fmt || ((v) => v))(+i.value); o.onInput && o.onInput(+i.value); };
+  i.addEventListener("input", upd); upd();
+  return { get: () => +i.value, set: (v) => { i.value = v; upd(); } };
+}
+
+/* ---------- classify (also powers match) ---------- */
+function classify(el, o) {
+  const items = o.items.map((x, i) => ({ ...x, id: i })), cap = o.cap || 99;
+  el.classList.add("cls"); if (o.match) el.classList.add("match");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<div class="pool" data-b="pool" aria-label="Items to place"></div>
+    <div class="buckets">${o.buckets.map((b, i) => `<div class="bk" data-b="${i}"><h4>${b.label}</h4><div class="slot"></div></div>`).join("")}</div>
+    <div class="row"><button class="b pri" data-a="check">Check</button><button class="b" data-a="reset">Reset</button></div><div class="msg" aria-live="polite"></div>`;
+  const pool = $(".pool", el), msg = $(".msg", el);
+  let sel = null;
+  const chip = (it) => { const c = document.createElement("button"); c.className = "chip"; c.type = "button"; c.draggable = true; c.textContent = it.text; c.dataset.id = it.id;
+    c.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", it.id); sel = c; });
+    c.addEventListener("click", (e) => { e.stopPropagation(); if (sel === c) { c.classList.remove("sel"); sel = null; } else { sel && sel.classList.remove("sel"); sel = c; c.classList.add("sel"); } });
+    return c; };
+  const place = (c, zone) => {
+    const slot = zone === pool ? pool : $(".slot", zone);
+    if (zone !== pool && slot.children.length >= cap) { const old = slot.firstElementChild; pool.appendChild(old); }
+    slot.appendChild(c); c.classList.remove("sel", "ok", "no"); sel = null; msg.textContent = "";
+  };
+  const fill = () => { pool.innerHTML = ""; $$(".slot", el).forEach((s) => (s.innerHTML = "")); (o.noShuffle ? items : shuffle(items)).forEach((it) => pool.appendChild(chip(it))); msg.textContent = ""; };
+  [pool, ...$$(".bk", el)].forEach((z) => {
+    z.addEventListener("dragover", (e) => { e.preventDefault(); z.classList.add("over"); });
+    z.addEventListener("dragleave", () => z.classList.remove("over"));
+    z.addEventListener("drop", (e) => { e.preventDefault(); z.classList.remove("over"); const c = $(`[data-id="${e.dataTransfer.getData("text/plain")}"]`, el); c && place(c, z); });
+    z.addEventListener("click", () => { if (sel) place(sel, z); });
+  });
+  $("[data-a=check]", el).onclick = () => {
+    let ok = 0;
+    $$(".bk", el).forEach((b) => $$(".chip", b).forEach((c) => { const good = items[+c.dataset.id].b === +b.dataset.b; c.classList.toggle("ok", good); c.classList.toggle("no", !good); if (good) ok++; }));
+    const left = $$(".chip", pool).length;
+    msg.textContent = left ? `${left} still to place. ${ok} correct so far.` : ok === items.length ? "All correct. " + (o.done || "") : `${ok} of ${items.length} correct. Red ones are in the wrong place; move them and check again.`;
+  };
+  $("[data-a=reset]", el).onclick = fill;
+  fill();
+}
+function match(el, o) {
+  classify(el, { match: true, cap: 1, prompt: o.prompt, buckets: o.pairs.map((p) => ({ label: p[0] })), items: o.pairs.map((p, i) => ({ text: p[1], b: i })), done: o.done });
+}
+
+/* ---------- ordering ---------- */
+function order(el, o) {
+  el.classList.add("ord");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<ol></ol><div class="row"><button class="b pri" data-a="check">Check order</button><button class="b" data-a="reset">Shuffle again</button></div><div class="msg" aria-live="polite"></div>`;
+  const ol = $("ol", el), msg = $(".msg", el);
+  let dragEl = null;
+  const make = (t, id) => { const li = document.createElement("li"); li.draggable = true; li.dataset.id = id; li.innerHTML = `<span>${t}</span><button class="b" type="button" aria-label="Move up">↑</button><button class="b" type="button" aria-label="Move down">↓</button>`;
+    li.addEventListener("dragstart", () => { dragEl = li; li.classList.add("drag"); });
+    li.addEventListener("dragend", () => { li.classList.remove("drag"); dragEl = null; });
+    li.addEventListener("dragover", (e) => { e.preventDefault(); if (!dragEl || dragEl === li) return; const r = li.getBoundingClientRect(); ol.insertBefore(dragEl, e.clientY < r.top + r.height / 2 ? li : li.nextSibling); });
+    $$("button", li)[0].onclick = () => { li.previousElementSibling && ol.insertBefore(li, li.previousElementSibling); };
+    $$("button", li)[1].onclick = () => { li.nextElementSibling && ol.insertBefore(li.nextElementSibling, li); };
+    return li; };
+  const fill = () => { ol.innerHTML = ""; let s; do { s = shuffle(o.items.map((t, i) => [t, i])); } while (o.items.length > 1 && s.every((x, i) => x[1] === i)); s.forEach(([t, i]) => ol.appendChild(make(t, i))); msg.textContent = ""; };
+  $("[data-a=check]", el).onclick = () => { let ok = 0; $$("li", ol).forEach((li, i) => { const g = +li.dataset.id === i; li.classList.toggle("ok", g); li.classList.toggle("no", !g); if (g) ok++; }); msg.textContent = ok === o.items.length ? "Correct order. " + (o.done || "") : `${ok} of ${o.items.length} in the right place.`; };
+  $("[data-a=reset]", el).onclick = fill; fill();
+}
+
+/* ---------- multiple choice ---------- */
+function quiz(el, o) {
+  el.classList.add("qz");
+  let score = 0, answered = 0;
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p class="qt">${i + 1}. ${q.q}</p>${q.opts.map((t, k) => `<button class="opt" data-k="${k}">${String.fromCharCode(65 + k)}. ${t}</button>`).join("")}<div class="why"><b>${"Answer: " + String.fromCharCode(65 + q.a)}.</b> ${q.why}</div></div>`).join("") + `<div class="score" aria-live="polite"></div><button class="b" data-a="again">Try again</button>`;
+  const sc = $(".score", el);
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i];
+    $$(".opt", box).forEach((b) => b.addEventListener("click", () => { if (box.classList.contains("done")) return; box.classList.add("done"); answered++; const k = +b.dataset.k; if (k === q.a) score++; b.classList.add(k === q.a ? "ok" : "no"); $$(".opt", box)[q.a].classList.add("ok"); sc.textContent = `Score: ${score} / ${answered} answered (of ${o.qs.length})`; })); });
+  $("[data-a=again]", el).onclick = () => { score = answered = 0; sc.textContent = ""; $$(".q", el).forEach((b) => { b.classList.remove("done"); $$(".opt", b).forEach((x) => x.classList.remove("ok", "no")); }); };
+}
+
+/* ---------- calculations ---------- */
+function calc(el, o) {
+  el.classList.add("calc");
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p>${i + 1}. ${q.q}</p>
+    <div class="row"><input type="text" inputmode="decimal" aria-label="Answer ${i + 1}" placeholder="${q.ph || "answer"}">${q.unit ? `<span>${q.unit}</span>` : ""}<button class="b pri" data-a="c">Check</button><button class="b" data-a="h">Hint</button><button class="b" data-a="s">Show working</button><span class="fb" aria-live="polite"></span></div>
+    <div class="sol" data-s="h">${q.hint || "Write the formula first, then substitute."}</div><div class="sol" data-s="s">${q.sol}</div></div>`).join("");
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i], inp = $("input", box), fb = $(".fb", box);
+    const check = () => { const v = parseFloat(inp.value.replace(/[,$%\s−]/g, (m) => (m === "−" ? "-" : ""))); const good = !isNaN(v) && Math.abs(v - q.a) <= (q.tol ?? 0.01); fb.textContent = good ? "✓ Correct" : "✗ Not quite"; fb.className = "fb " + (good ? "ok" : "no"); };
+    $("[data-a=c]", box).onclick = check; inp.addEventListener("keydown", (e) => e.key === "Enter" && check());
+    $("[data-a=h]", box).onclick = () => $("[data-s=h]", box).classList.toggle("show");
+    $("[data-a=s]", box).onclick = () => $("[data-s=s]", box).classList.toggle("show"); });
+}
+
+/* ---------- flashcards ---------- */
+function cards(el, o) {
+  let deck = o.cards.map((c) => c), i = 0, back = false, known = new Set();
+  el.classList.add("fc");
+  el.innerHTML = `<div class="face" tabindex="0" role="button" aria-label="Flip card"></div><div class="row" style="margin-top:10px"><button class="b" data-a="p">◀</button><button class="b" data-a="f">Flip</button><button class="b" data-a="n">▶</button><button class="b" data-a="s">Shuffle</button><button class="b pri" data-a="k">I know this</button><span class="note" data-c></span></div>`;
+  const face = $(".face", el), cnt = $("[data-c]", el);
+  const paint = () => { const c = deck[i]; face.className = "face" + (back ? " back" : ""); face.innerHTML = `<div><small>${back ? "Definition" : "Term"}</small>${back ? c[1] : "<b>" + c[0] + "</b>"}</div>`; cnt.textContent = `${i + 1} / ${deck.length} · known ${known.size}`; };
+  const flip = () => { back = !back; paint(); };
+  face.onclick = flip; face.onkeydown = (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), flip());
+  $("[data-a=f]", el).onclick = flip;
+  $("[data-a=n]", el).onclick = () => { i = (i + 1) % deck.length; back = false; paint(); };
+  $("[data-a=p]", el).onclick = () => { i = (i + deck.length - 1) % deck.length; back = false; paint(); };
+  $("[data-a=s]", el).onclick = () => { deck = shuffle(deck); i = 0; back = false; paint(); };
+  $("[data-a=k]", el).onclick = () => { known.add(deck[i][0]); i = (i + 1) % deck.length; back = false; paint(); };
+  paint();
+}
+
+window.Lib = { initTabs, SV, ptsPath, stepper, slider, classify, match, order, quiz, calc, cards, fmtN, esc };
+
+/* Generic axes-and-curves helper for micro diagrams. Plot({xmax,ymax,xl,yl}) returns mapping and drawing functions that build SVG strings. */
+function Plot(o) {
+  const W = o.W || 760, H = o.H || 400, l = o.l || 66, r = o.r || 36, t = o.t || 26, b = o.b || 50;
+  const X = (x) => l + (x / o.xmax) * (W - l - r), Y = (y) => H - b - (y / o.ymax) * (H - t - b);
+  const P = { W, H, X, Y };
+  P.axes = () => SV.line(X(0), Y(o.ymax), X(0), Y(0)) + SV.line(X(0), Y(0), X(o.xmax), Y(0))
+    + SV.text(X(0) + 8, t - 6, o.yl || "Price / costs (£)", "sm") + SV.text(X(o.xmax), Y(0) + 34, o.xl || "Quantity", "sm", { "text-anchor": "end" });
+  P.curve = (f, cls = "c1", x0 = 0, x1 = o.xmax, extra) => {
+    const pts = [];
+    for (let i = 0; i <= 80; i++) { const x = x0 + (x1 - x0) * i / 80, y = f(x); if (isFinite(y) && y >= -0.001 && y <= o.ymax) pts.push([X(x), Y(y)]); }
+    return pts.length > 1 ? SV.path(ptsPath(pts), cls, extra) : "";
+  };
+  P.seg = (xa, ya, xb, yb, cls = "c1", extra) => SV.line(X(xa), Y(ya), X(xb), Y(yb), cls, extra);
+  P.label = (x, y, txt, cls = "lbl bd t1", anchor = "start") => SV.text(X(x) + 4, Y(y) + 4, txt, cls, { "text-anchor": anchor });
+  P.guide = (x, y, extra) => SV.line(X(0), Y(y), X(x), Y(y), "gr", extra) + SV.line(X(x), Y(y), X(x), Y(0), "gr", extra);
+  P.dot = (x, y, cls = "dot1", r = 6, extra) => SV.circle(X(x), Y(y), r, cls, extra);
+  P.tx = (x, txt, cls = "sm") => SV.text(X(x), Y(0) + 18, txt, cls, { "text-anchor": "middle" });
+  P.ty = (y, txt, cls = "sm") => SV.text(X(0) - 8, Y(y) + 4, txt, cls, { "text-anchor": "end" });
+  P.rect = (xa, ya, xb, yb, cls = "f1", extra) => SV.rect(X(xa), Y(yb), X(xb) - X(xa), Y(ya) - Y(yb), cls, extra);
+  return P;
+}
+
+/* ---------- AD/AS ---------- */
+const PA = Plot({ xmax: 110, ymax: 110, xl: "Real GDP", yl: "Price level" });
+const SRAS = (s) => (x) => 10 + s + 0.8 * x, AD = (d) => (x) => 90 + d - 0.8 * x;
+function adas(st) {
+  const d = st.d || 0, s = st.s || 0, l = st.l || 0, L = st.L === undefined ? 50 : st.L;
+  const eq = (d, s) => { const q = (80 + d - s) / 1.6; return [q, AD(d)(q)]; };
+  let o = PA.axes();
+  if (L) { o += PA.seg(L, 0, L, 100, "c3") + PA.label(L, 104, Math.abs(l) > 2 ? "LRAS1" : "LRAS", "lbl bd t3", "middle") + PA.tx(L, "Yfe");
+    if (Math.abs(l) > 2) o += PA.seg(L + l, 0, L + l, 100, "c4 dash") + PA.label(L + l, 104, "LRAS2", "lbl bd t4", "middle"); }
+  o += PA.curve(SRAS(0), "c3") + PA.label(96, SRAS(0)(96) + 7, Math.abs(s) > 2 ? "SRAS1" : "SRAS", "lbl bd t3", "end")
+    + PA.curve(AD(0), "c1") + PA.label(96, AD(0)(96) + 7, Math.abs(d) > 2 ? "AD1" : "AD", "lbl bd t1");
+  const [q1, p1] = eq(0, 0);
+  o += PA.guide(q1, p1) + PA.dot(q1, p1) + PA.ty(p1, "P1") + (L === q1 ? "" : PA.tx(q1, "Y1"));
+  if (Math.abs(d) > 2) o += PA.curve(AD(d), "c4") + PA.label(d > 0 ? 36 : 12, d > 0 ? AD(d)(36) + 6 : AD(d)(12) - 7, "AD2", "lbl bd t4");
+  if (Math.abs(s) > 2) o += PA.curve(SRAS(s), "c2") + PA.label(s > 0 ? 72 : 96, SRAS(s)(s > 0 ? 72 : 96) + (s > 0 ? 7 : -7), "SRAS2", "lbl bd t2", "end");
+  if (Math.abs(d) > 2 || Math.abs(s) > 2) { const [q, p] = eq(d, s); o += PA.guide(q, p) + PA.dot(q, p, "dot4") + PA.ty(p, Math.abs(p - p1) > 3 ? "P2" : "") + PA.tx(q, Math.abs(q - q1) > 3 ? "Y2" : ""); }
+  return o;
+}
+const KY = (q) => q <= 40 ? 30 : 30 + (q - 40) ** 2 / 40;
+function kpic(st) {
+  const d = st.d || 0;
+  let lo = 0, hi = 80;
+  for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; AD(d)(m) > KY(m) ? (lo = m) : (hi = m); }
+  const q = lo, p = q > 79.9 ? AD(d)(80) : KY(q);
+  return PA.axes() + PA.curve(KY, "c3", 0, 80) + PA.seg(80, 70, 80, 105, "c3") + PA.label(80, 108, "LRAS", "lbl bd t3", "middle")
+    + PA.curve(AD(d), "c1") + PA.label(14, AD(d)(14) + 7, "AD", "lbl bd t1") + PA.guide(q, p) + PA.dot(q, p) + PA.tx(q, "Y") + PA.ty(p, "P") + PA.tx(80, q > 75 ? "" : "Yfe");
+}
+/* scenario buttons driving a diagram */
+function scen(el, list, draw = adas) {
+  el.innerHTML = `<div class="row" role="group" aria-label="Scenarios"></div><svg viewBox="0 0 760 400" role="img" aria-label="Diagram for the chosen scenario"></svg><div class="verdict" aria-live="polite"></div>`;
+  const row = $(".row", el), svg = $("svg", el), out = $(".verdict", el);
+  const show = (i) => { svg.innerHTML = draw(list[i][1]); out.innerHTML = list[i][2]; $$("button", row).forEach((b, j) => b.classList.toggle("pri", i === j)); };
+  list.forEach(([t], i) => { const b = document.createElement("button"); b.className = "b"; b.type = "button"; b.textContent = t; b.onclick = () => show(i); row.appendChild(b); });
+  show(0);
+}
+
+$("#dpStatic").innerHTML = adas({ d: 24, L: 0 });
+$("#cpStatic").innerHTML = adas({ s: 24, L: 0 });
+Lib.stepper($("#st1"), { w: 760, h: 400, label: "Demand-pull inflation", base: { d: 0 }, draw: (s) => adas({ d: s.d, L: 0 }), steps: [
+  { cap: "The starting price level is P1.", s: {} },
+  { cap: "Low interest rates and confidence raise consumption and investment.", s: { d: 14 } },
+  { cap: "AD shifts right. Firms raise output and prices: <b>demand-pull inflation</b>.", s: { d: 30 } },
+] });
+Lib.stepper($("#st2"), { w: 760, h: 400, label: "Cost-push inflation", base: { s: 0 }, draw: (s) => adas({ s: s.s, L: 0 }), steps: [
+  { cap: "The starting price level is P1.", s: {} },
+  { cap: "The world price of energy jumps.", s: { s: 14 } },
+  { cap: "SRAS shifts left: prices rise while output falls: <b>cost-push inflation</b>.", s: { s: 30 } },
+] });
+const CAT = [["Food", 20, 5], ["Housing and energy", 30, 8], ["Transport", 30, 2], ["Leisure", 20, 1]];
+function idx() { const tw = CAT.reduce((a, c) => a + c[1], 0), r = tw ? CAT.reduce((a, c) => a + c[1] * c[2], 0) / tw : 0;
+  $("#iOut").innerHTML = `Weights total ${tw} (scaled to 100%). Your inflation rate is <b>${Lib.fmtN(r, 1)}%</b>; the price index moves from 100 to <b>${Lib.fmtN(100 + r, 1)}</b>.`; }
+CAT.forEach((c, i) => { [["w" + i, c[0] + ": weight ", 0, 60, 5, 1, (v) => v], ["p" + i, c[0] + ": price change ", -10, 20, 1, 2, (v) => v + "%"]].forEach(([id, label, min, max, step, k, fmt]) => {
+  const d = document.createElement("div"); $("#weights").appendChild(d);
+  Lib.slider(d, { id, label, min, max, step, value: c[k], fmt, onInput: (v) => { c[k] = v; idx(); } });
+}); });
+scen($("#lab"), [
+  ["Tax cut", { d: 22, L: 0 }, "<b>Demand-pull</b>: households spend more."],
+  ["Oil price shock", { s: 26, L: 0 }, "<b>Cost-push</b>: costs rise for most firms."],
+  ["Currency falls", { s: 18, L: 0 }, "Mainly <b>cost-push</b> through dearer imports; net exports may also raise AD."],
+  ["Rapid money growth", { d: 28, L: 0 }, "<b>Money supply</b>: extra money and credit may raise spending faster than output."],
+  ["Demand collapses", { d: -28, L: 0 }, "Price pressure falls: disinflation, or deflation if prices actually drop."],
+  ["Falling input costs", { s: -24, L: 0 }, "Lower costs: the price level falls while output rises."],
+]);
+/* ---------- practise ---------- */
+Lib.classify($("#cl1"), { prompt: "Sort each cause.", buckets: [{"label": "Demand-pull"}, {"label": "Cost-push"}], items: [{"text": "A consumer spending boom", "b": 0}, {"text": "A large rise in government spending", "b": 0}, {"text": "Very low interest rates", "b": 0}, {"text": "A surge in export orders", "b": 0}, {"text": "A jump in world gas prices", "b": 1}, {"text": "Pay rises well above productivity", "b": 1}, {"text": "A rise in VAT", "b": 1}, {"text": "Dearer imported components after a depreciation", "b": 1}] });
+Lib.classify($("#cl2"), { prompt: "Sort each set of annual figures.", buckets: [{"label": "Rising inflation"}, {"label": "Disinflation"}, {"label": "Deflation"}], items: [{"text": "The rate goes from 2% to 5%", "b": 0}, {"text": "The rate goes from 9% to 4%", "b": 1}, {"text": "The rate goes from 3% to 1%", "b": 1}, {"text": "The rate is −2%", "b": 2}, {"text": "The price index falls from 104 to 103", "b": 2}] });
+Lib.match($("#m1"), { prompt: "Match each term to its meaning.", pairs: [["CPI", "The UK's target measure of consumer prices"], ["RPI", "Older index that includes mortgage interest"], ["Weight", "Share of spending given to an item"], ["Real wage", "Wage adjusted for inflation"], ["Fiscal drag", "More income taxed as earnings rise with frozen thresholds"], ["Menu costs", "Costs to firms of changing prices"]] });
+Lib.order($("#o1"), { prompt: "Order the chain of reasoning.", items: ["Energy prices push up the cost of living", "Workers expect high inflation to continue", "They seek larger pay rises", "Firms' labour costs increase", "Firms raise prices to protect margins", "Inflation persists and pay demands rise again"], done: "Weak bargaining power or falling demand may break the spiral." });
+Lib.calc($("#ca1"), { qs: [{"q": "The price index rises from 120 to 126. Calculate the inflation rate.", "a": 5, "unit": "%", "sol": "6 ÷ 120 × 100 = <b>5%</b>"}, {"q": "Food (weight 25%) rises 8% and everything else (75%) rises 2%. Calculate inflation.", "a": 3.5, "unit": "%", "sol": "0.25 × 8 + 0.75 × 2 = <b>3.5%</b>"}, {"q": "Pay rises 4% while inflation is 6%. Approximate the change in real pay.", "a": -2, "unit": "%", "sol": "4 − 6 = about <b>−2%</b>"}, {"q": "Savings earn 3% and inflation is 5%. Approximate the real interest rate.", "a": -2, "unit": "%", "sol": "3 − 5 = <b>−2%</b>"}, {"q": "A basket cost £400 and inflation is 3.5%. Calculate its new cost.", "a": 414, "unit": "£", "sol": "400 × 1.035 = <b>£414</b>"}] });
+Lib.quiz($("#qz1"), { qs: [{"q": "Disinflation means:", "opts": ["Prices falling", "Prices rising more slowly", "Prices unchanged", "Prices rising faster"], "a": 1, "why": "The rate falls but stays positive."}, {"q": "Deflation means:", "opts": ["A falling general price level", "A falling inflation rate above zero", "Lower interest rates", "Lower output only"], "a": 0, "why": "Inflation is negative."}, {"q": "Which does CPI exclude?", "opts": ["Food", "Mortgage interest", "Clothing", "Fuel"], "a": 1, "why": "RPI includes it."}, {"q": "Weights in the CPI reflect:", "opts": ["Shares of household spending", "Profit margins", "Import volumes", "Tax rates"], "a": 0, "why": "Bigger items count for more."}, {"q": "A depreciation is likely to cause:", "opts": ["Cost-push inflation", "Deflation", "Lower import prices", "No price change"], "a": 0, "why": "Imports cost more."}, {"q": "Who is likely to gain from unexpected inflation?", "opts": ["Savers", "Borrowers with fixed rates", "Lenders at fixed rates", "Those on fixed incomes"], "a": 1, "why": "The real value of debt falls."}, {"q": "In MV = PT, monetarists assume:", "opts": ["V and T are fairly stable", "M never changes", "P is fixed", "T falls quickly"], "a": 0, "why": "So M drives P."}] });
+Lib.cards($("#fc1"), { cards: [["Inflation", "A sustained rise in the general price level."], ["Deflation", "A sustained fall in the general price level."], ["Disinflation", "A fall in the rate of inflation."], ["CPI", "Weighted index of consumer prices; UK target measure."], ["CPIH", "CPI including owner-occupiers' housing costs."], ["RPI", "Older price index including mortgage interest."], ["Demand-pull inflation", "Caused by AD growing faster than capacity."], ["Cost-push inflation", "Caused by rising costs of production."], ["Real income", "Income adjusted for inflation."], ["Money supply", "The stock of money in the economy."], ["Index number", "A figure showing change relative to a base of 100."]] });
+
+Lib.initTabs();
+</script>
+</body></html>

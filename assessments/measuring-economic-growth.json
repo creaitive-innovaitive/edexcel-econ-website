@@ -1,0 +1,195 @@
+{
+ "slug": "measuring-economic-growth",
+ "title": "Measuring Economic Growth: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "Economic growth is measured by the change in:",
+   "opts": [
+    "Real GDP",
+    "Nominal GDP",
+    "The CPI",
+    "Unemployment"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "GDP",
+   "ok": "Correct: Real GDP removes inflation.",
+   "fb": "Real GDP removes inflation. Review the Learn tab.",
+   "model": "Real GDP"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "q": "GDP per capita is GDP divided by:",
+   "opts": [
+    "Workers",
+    "Population",
+    "Households",
+    "The price level"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Distinctions",
+   "ok": "Correct: It is per person.",
+   "fb": "It is per person. Review the Learn tab.",
+   "model": "Population"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "q": "Volume of output refers to:",
+   "opts": [
+    "Quantity",
+    "Money value",
+    "Profit",
+    "Price"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Distinctions",
+   "ok": "Correct: Volume strips out prices.",
+   "fb": "Volume strips out prices. Review the Learn tab.",
+   "model": "Quantity"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "q": "GNI equals GDP plus:",
+   "opts": [
+    "Exports",
+    "Net primary income from abroad",
+    "Taxes",
+    "Savings"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "GNI",
+   "ok": "Correct: Residents' income from abroad.",
+   "fb": "Residents' income from abroad. Review the Learn tab.",
+   "model": "Net primary income from abroad"
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "q": "PPP is most useful for:",
+   "opts": [
+    "International comparisons of living standards",
+    "Measuring unemployment",
+    "Setting tax rates",
+    "Counting imports"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "PPP",
+   "ok": "Correct: It allows for price differences.",
+   "fb": "It allows for price differences. Review the Learn tab.",
+   "model": "International comparisons of living standards"
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "q": "Which raises GDP but may not raise wellbeing?",
+   "opts": [
+    "Cleaning up an oil spill",
+    "More leisure",
+    "Unpaid volunteering",
+    "Falling crime"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Limitations",
+   "ok": "Correct: It is spending to repair damage.",
+   "fb": "It is spending to repair damage. Review the Learn tab.",
+   "model": "Cleaning up an oil spill"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "The Easterlin paradox concerns:",
+   "opts": [
+    "Income and happiness",
+    "Inflation and money",
+    "Trade and growth",
+    "Tax and work"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Happiness",
+   "ok": "Correct: Happiness may not rise with national income.",
+   "fb": "Happiness may not rise with national income. Review the Learn tab.",
+   "model": "Income and happiness"
+  },
+  {
+   "id": "q8",
+   "type": "mcq",
+   "q": "If nominal GDP rises 4% and prices rise 6%, real GDP:",
+   "opts": [
+    "Rises",
+    "Falls",
+    "Is unchanged",
+    "Doubles"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Distinctions",
+   "ok": "Correct: Prices rose faster than value.",
+   "fb": "Prices rose faster than value. Review the Learn tab.",
+   "model": "Falls"
+  },
+  {
+   "id": "q9",
+   "type": "num",
+   "q": "Real GDP rises from £500bn to £515bn. Growth %?",
+   "ans": 3,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 15 / 500 x 100.",
+   "fb": "15 / 500 x 100. Check the worked examples.",
+   "model": "3"
+  },
+  {
+   "id": "q10",
+   "type": "num",
+   "q": "Nominal GDP £660bn, price index 110. Real GDP in £bn?",
+   "ans": 600,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 660 / 110 x 100.",
+   "fb": "660 / 110 x 100. Check the worked examples.",
+   "model": "600"
+  },
+  {
+   "id": "q11",
+   "type": "num",
+   "q": "GDP £900bn, population 45 million. GDP per head in £?",
+   "ans": 20000,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 900bn / 45m.",
+   "fb": "900bn / 45m. Check the worked examples.",
+   "model": "20000"
+  },
+  {
+   "id": "q12",
+   "type": "num",
+   "q": "GDP £250bn, net primary income -£20bn. GNI in £bn?",
+   "ans": 230,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 250 minus 20.",
+   "fb": "250 minus 20. Check the worked examples.",
+   "model": "230"
+  }
+ ]
+}

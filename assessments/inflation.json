@@ -1,0 +1,199 @@
+{
+ "slug": "inflation",
+ "title": "Inflation: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "The UK inflation target is measured by:",
+   "opts": [
+    "RPI",
+    "CPI",
+    "GDP",
+    "PPP"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Measuring inflation",
+   "ok": "Correct: The target is 2% CPI.",
+   "fb": "The target is 2% CPI. Review the Learn tab.",
+   "model": "CPI"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "q": "Inflation falling from 5% to 2% is:",
+   "opts": [
+    "Deflation",
+    "Disinflation",
+    "Reflation",
+    "Stagnation"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Terms",
+   "ok": "Correct: Prices still rise.",
+   "fb": "Prices still rise. Review the Learn tab.",
+   "model": "Disinflation"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "q": "A negative inflation rate is:",
+   "opts": [
+    "Deflation",
+    "Disinflation",
+    "Demand-pull",
+    "Fiscal drag"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Terms",
+   "ok": "Correct: The price level falls.",
+   "fb": "The price level falls. Review the Learn tab.",
+   "model": "Deflation"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "q": "CPI weights are based on:",
+   "opts": [
+    "Household spending patterns",
+    "Company profits",
+    "Government budgets",
+    "Exports"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "CPI",
+   "ok": "Correct: Spending surveys set them.",
+   "fb": "Spending surveys set them. Review the Learn tab.",
+   "model": "Household spending patterns"
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "q": "A limitation of CPI is that:",
+   "opts": [
+    "It may not match individual households' spending",
+    "It is never updated",
+    "It excludes food",
+    "It is annual only"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "CPI",
+   "ok": "Correct: It is an average.",
+   "fb": "It is an average. Review the Learn tab.",
+   "model": "It may not match individual households' spending"
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "q": "RPI differs from CPI by including:",
+   "opts": [
+    "Mortgage interest",
+    "Imports",
+    "Clothing",
+    "Services"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "RPI",
+   "ok": "Correct: Housing costs are included.",
+   "fb": "Housing costs are included. Review the Learn tab.",
+   "model": "Mortgage interest"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "A rise in raw material prices causes:",
+   "opts": [
+    "Demand-pull inflation",
+    "Cost-push inflation",
+    "Deflation",
+    "Disinflation"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Causes",
+   "ok": "Correct: SRAS shifts left.",
+   "fb": "SRAS shifts left. Review the Learn tab.",
+   "model": "Cost-push inflation"
+  },
+  {
+   "id": "q8",
+   "type": "mcq",
+   "q": "Monetarists link inflation to:",
+   "opts": [
+    "Money supply growth",
+    "Better skills",
+    "Lower imports",
+    "Population"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Causes",
+   "ok": "Correct: Too much money chasing goods.",
+   "fb": "Too much money chasing goods. Review the Learn tab.",
+   "model": "Money supply growth"
+  },
+  {
+   "id": "q9",
+   "type": "mcq",
+   "q": "Inflation above interest rates tends to hurt:",
+   "opts": [
+    "Savers",
+    "Borrowers",
+    "The indebted government",
+    "Nobody"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Effects",
+   "ok": "Correct: Real value of savings falls.",
+   "fb": "Real value of savings falls. Review the Learn tab.",
+   "model": "Savers"
+  },
+  {
+   "id": "q10",
+   "type": "num",
+   "q": "Price index rises from 150 to 156. Inflation %?",
+   "ans": 4,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 6 / 150 x 100.",
+   "fb": "6 / 150 x 100. Check the worked examples.",
+   "model": "4"
+  },
+  {
+   "id": "q11",
+   "type": "num",
+   "q": "Weight 40% rises 10%, weight 60% rises 0%. Inflation %?",
+   "ans": 4,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 0.4 x 10.",
+   "fb": "0.4 x 10. Check the worked examples.",
+   "model": "4"
+  },
+  {
+   "id": "q12",
+   "type": "num",
+   "q": "Pay up 5%, prices up 3%. Approximate real pay change %?",
+   "ans": 2,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 5 minus 3.",
+   "fb": "5 minus 3. Check the worked examples.",
+   "model": "2"
+  }
+ ]
+}

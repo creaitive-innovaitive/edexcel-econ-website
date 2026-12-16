@@ -97,6 +97,12 @@ ARTIFACTS = [
      "desc": "Spec 1.4: taxes, subsidies, price controls, tradable permits, state provision, information and regulation, plus government failure.",
      "places": [(A, "1-4")]},
 
+    {"src": "measuring-economic-growth", "role": "review", "at": "2.1.1", "title": "Measuring Economic Growth", "kind": "Interactive",
+     "desc": "Spec 2.1.1: real and nominal GDP, per capita, GNI, purchasing power parity, the limits of GDP and national wellbeing.",
+     "places": [(A, "2-1")]},
+    {"src": "inflation", "role": "review", "at": "2.1.2", "title": "Inflation", "kind": "Interactive",
+     "desc": "Spec 2.1.2: inflation, deflation and disinflation, CPI and RPI, causes of inflation and its effects.",
+     "places": [(A, "2-1")]},
     {"src": "employment-and-unemployment", "role": "review", "at": "2.1.3", "title": "Employment and Unemployment", "kind": "Interactive",
      "desc": "Spec 2.1.3: ILO and claimant count measures, under-employment, inactivity, the causes of unemployment, migration and skills, and its effects.",
      "places": [(A, "2-1")]},
