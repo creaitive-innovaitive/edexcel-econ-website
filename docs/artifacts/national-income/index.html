@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en"><head><script>try{var t=localStorage.getItem("site.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script>document.documentElement.classList.add("gated")</script><style>html.gated{visibility:hidden!important}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>National Income</title>
+<style>:root{
+  --bg:#f5f3ee; --surface:#fff; --ink:#17212b; --muted:#566573; --line:#d9d4c7; --soft:#eef2f5;
+  --accent:#2b5d7c; --accent-ink:#fff; --accent-soft:#e0ecf3;
+  --good:#1d7a4c; --good-soft:#dff2e7; --bad:#b3372f; --bad-soft:#f9e2df; --warn:#a85d00; --warn-soft:#fbead2;
+  --k:#1f5fa8; --a:#1d7a4c; --n:#7a3fa0; --e:#b25a00;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 90px}
+h1,h2,h3{font-family:var(--serif);line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:-.015em}
+h2{font-size:1.45rem;margin:26px 0 10px}
+h3{font-size:1.12rem;margin:18px 0 6px}
+p{margin:0 0 .8em}
+.eyebrow{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:68ch;margin-top:8px}
+header.top{padding:6px 0 14px}
+.tablist{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;padding-top:8px}
+.tablist button{font:600 .9rem var(--sans);padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tablist button:hover{color:var(--ink)}
+.tablist button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tablist button:focus-visible,.b:focus-visible,summary:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[role=tabpanel][hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.card.big{background:var(--accent-soft);border-color:var(--accent)}
+.card h3:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid2>.card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+.grid3>.card{margin:0}
+.formula{font:600 1.05rem var(--mono);background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;overflow-x:auto}
+.kw{font-weight:700;color:var(--accent)}
+table.t{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+table.t th,table.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.tw{overflow-x:auto}
+.b{font:700 .9rem var(--sans);padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.b:hover{background:var(--soft)}
+.b.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.b:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:.88rem;color:var(--muted)}
+.pill{display:inline-block;font:700 .72rem var(--sans);padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);vertical-align:middle}
+.tip{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.tip b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.warn{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+/* stepper */
+.stp{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0 14px}
+.stp svg{display:block;width:100%;height:auto;background:var(--surface)}
+.stp-cap{padding:12px 16px;background:var(--ink);color:var(--bg);font-size:1.02rem;min-height:3.6em}
+.stp-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px}
+.stp-dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.stp-dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font:700 .72rem var(--sans);cursor:pointer;padding:0}
+.stp-dots button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stp-dots button.done{border-color:var(--accent);color:var(--accent)}
+/* svg theme classes */
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .ax{stroke:var(--ink);stroke-width:2;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;fill:none}
+svg .lbl{font-size:13px}
+svg .sm{font-size:11.5px;fill:var(--muted)}
+svg .bd{font-weight:700}
+svg .c1{stroke:var(--accent);stroke-width:3.5;fill:none}
+svg .c2{stroke:var(--bad);stroke-width:3.5;fill:none}
+svg .c3{stroke:var(--good);stroke-width:3.5;fill:none}
+svg .c4{stroke:var(--warn);stroke-width:3.5;fill:none}
+svg .f1{fill:var(--accent);opacity:.18} svg .f2{fill:var(--bad);opacity:.18} svg .f3{fill:var(--good);opacity:.2} svg .f4{fill:var(--warn);opacity:.22}
+svg .dash{stroke-dasharray:6 5}
+svg .t1{fill:var(--accent)} svg .t2{fill:var(--bad)} svg .t3{fill:var(--good)} svg .t4{fill:var(--warn)}
+svg .dot1{fill:var(--accent)} svg .dot2{fill:var(--bad)} svg .dot3{fill:var(--good)} svg .dot4{fill:var(--warn)}
+/* sliders */
+.sl{margin:10px 0}
+.sl label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem}
+.sl output{font:600 .9rem var(--mono);color:var(--accent)}
+.sl input{width:100%;accent-color:var(--accent);margin:6px 0}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.readout div{border-top:3px solid var(--accent);background:var(--surface);padding:8px 10px;border-radius:0 0 8px 8px;border:1px solid var(--line);border-top:3px solid var(--accent)}
+.readout small{display:block;font:700 .66rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.readout strong{font:700 1.25rem var(--mono);font-variant-numeric:tabular-nums}
+.verdict{padding:10px 14px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent);font-weight:600;margin:8px 0}
+/* classify / match */
+.cls .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:10px;min-height:54px;background:var(--soft)}
+.cls .buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.cls .bk{border:2px solid var(--line);border-radius:10px;padding:8px;min-height:84px;background:var(--surface)}
+.cls .bk h4{margin:0 0 6px;font:700 .82rem var(--sans);color:var(--accent)}
+.cls .bk .slot{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.cls .bk.over,.cls .pool.over{border-color:var(--accent);background:var(--accent-soft)}
+.chip{font:600 .88rem var(--sans);padding:6px 11px;border-radius:8px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);cursor:grab;user-select:none;text-align:left}
+.chip.sel{background:var(--accent);color:var(--accent-ink)}
+.chip.ok{border-color:var(--good);background:var(--good-soft)}
+.chip.no{border-color:var(--bad);background:var(--bad-soft)}
+.cls .msg,.ord .msg,.calc .msg{font-weight:700;margin:8px 0}
+.match .bk h4{font-size:.9rem;color:var(--ink)}
+/* order */
+.ord ol{list-style:none;margin:10px 0;padding:0;counter-reset:o}
+.ord li{counter-increment:o;display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);cursor:grab}
+.ord li::before{content:counter(o);font:700 .8rem var(--mono);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.ord li.ok{border-color:var(--good);background:var(--good-soft)} .ord li.no{border-color:var(--bad);background:var(--bad-soft)}
+.ord li.drag{opacity:.4}
+.ord li span{flex:1}
+.ord li button{padding:2px 8px}
+/* quiz */
+.qz .q{margin:0 0 16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.qz .q p.qt{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;font:500 .95rem var(--sans);padding:9px 12px;margin:5px 0;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)} .opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.why{display:none;margin-top:8px;font-size:.92rem;padding:8px 12px;background:var(--soft);border-radius:8px}
+.q.done .why{display:block}
+.score{font:700 1.05rem var(--sans);margin:10px 0}
+/* calc */
+.calc .q{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:12px}
+.calc input[type=number],.calc input[type=text]{width:130px;padding:7px 10px;font:600 1rem var(--mono);border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc .sol{display:none;margin-top:8px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:.93rem}
+.calc .sol.show{display:block}
+.calc .fb{font-weight:700;margin-left:8px}
+.calc .fb.ok{color:var(--good)} .calc .fb.no{color:var(--bad)}
+/* cards */
+.fc{perspective:900px;max-width:520px}
+.fc .face{min-height:170px;display:grid;place-items:center;text-align:center;padding:20px;border-radius:14px;border:2px solid var(--accent);background:var(--surface);cursor:pointer;font-size:1.1rem}
+.fc .face.back{background:var(--accent-soft)}
+.fc .face small{display:block;font:700 .66rem var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+/* exam Qs */
+details.eq{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.eq>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.eq>summary::-webkit-details-marker{display:none}
+details.eq>summary::before{content:"▸";color:var(--accent)}
+details.eq[open]>summary::before{content:"▾"}
+details.eq .body{padding:4px 18px 16px}
+.mark{font:700 .72rem var(--mono);background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:99px}
+.cmd{font:700 .72rem var(--sans);background:var(--warn-soft);color:var(--warn);padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.ans{border-left:4px solid var(--accent);padding:6px 14px;margin:10px 0;background:var(--soft);border-radius:0 8px 8px 0}
+.mk{border-bottom:2px solid currentColor;padding-bottom:1px}
+.mk[data-t]::after{content:" [" attr(data-t) "]";font:700 .64rem var(--sans);vertical-align:super;opacity:.85}
+.mk.k{color:var(--k)} .mk.a{color:var(--a)} .mk.n{color:var(--n)} .mk.e{color:var(--e)}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;margin:6px 0}
+.key span{display:inline-flex;gap:5px;align-items:center}
+.key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.key .k i{background:var(--k)} .key .a i{background:var(--a)} .key .n i{background:var(--n)} .key .e i{background:var(--e)}
+.rw{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 16px;margin-bottom:12px}
+.rw h3{margin:0 0 4px}
+.rw .use{margin-top:8px;padding:8px 12px;background:var(--accent-soft);border-radius:8px;font-size:.93rem}
+.rw .use b{color:var(--accent)}
+ul.tips{list-style:none;padding:0;margin:0}
+ul.tips li{padding:10px 14px;margin-bottom:8px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;background:var(--surface)}
+ul.tips li b{color:var(--warn)}
+@media (max-width:640px){.tablist{position:static}}
+@media print{.tablist{display:none}[role=tabpanel][hidden]{display:block}.stp-ctl{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.stp{scroll-margin-top:70px}
+</style></head>
+<body><style id=site-crumbs>.lesson-crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 16px;font:500 13px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f1eee7;color:#5a6772;border-bottom:1px solid rgba(0,0,0,.08)}.lesson-crumbs a{color:#2b5d7c;text-decoration:none}.lesson-crumbs a:hover{text-decoration:underline}.lesson-crumbs i{font-style:normal;opacity:.5}.lesson-crumbs span{color:#2b3640;font-weight:600}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lesson-crumbs{background:#1a2128;color:#9aa8b2;border-color:rgba(255,255,255,.1)}:root:not([data-theme=light]) .lesson-crumbs a{color:#7fb6d6}:root:not([data-theme=light]) .lesson-crumbs span{color:#e6edf2}}:root[data-theme=dark] .lesson-crumbs{background:#1a2128;color:#9aa8b2;border-color:rgba(255,255,255,.1)}:root[data-theme=dark] .lesson-crumbs a{color:#7fb6d6}:root[data-theme=dark] .lesson-crumbs span{color:#e6edf2}@media print{.lesson-crumbs{display:none}}</style><nav class="lesson-crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><i>/</i><a href="../../a-econ/">A-Level Economics</a><i>/</i><a href="../../a-econ/theme-2/">Section 2: The UK economy: performance and policies</a><i>/</i><a href="../../a-econ/theme-2/2-4/">2.4: National income</a><i>/</i><span>National Income</span></nav>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Edexcel A-Level Economics A · 9EC0 · Theme 2 · 2.4</div>
+  <h1>National Income</h1>
+  <p class="lead">The circular flow, injections and withdrawals, equilibrium real output on AD/AS diagrams, and the multiplier with its calculations.</p>
+</header>
+
+<nav class="tablist" role="tablist" aria-label="Sections">
+  <button role="tab" data-p="learn">Learn</button>
+  <button role="tab" data-p="watch">Watch</button>
+  <button role="tab" data-p="explore">Explore</button>
+  <button role="tab" data-p="practise">Practise</button>
+  <button role="tab" data-p="real">Real world</button>
+  <button role="tab" data-p="exam">Exam questions</button>
+  <button role="tab" data-p="tips">Tips &amp; keywords</button>
+</nav>
+
+<section id="learn" role="tabpanel">
+  <div class="card big"><h3>The big idea</h3><p>One person's spending is another's income. <span class='kw'>National income</span> is in equilibrium when <b>injections equal withdrawals</b>, and a change in spending may move output by more than the first amount: the <span class='kw'>multiplier</span>. Spec 2.4.1 to 2.4.4.</p></div>
+<h2>2.4.1 The circular flow of income</h2><svg id="flowStatic" viewBox="0 0 760 340" role="img" aria-label="Circular flow of income between households and firms with injections and withdrawals"></svg><p>Households supply factors of production and receive income; firms produce goods and services that households buy. National output, national income and national expenditure are three ways of measuring the same flow.</p><div class="grid2"><div class="card"><h3>Income (a flow)</h3><ul><li>Money received over a period</li><li>Wages, rent, interest and profit</li><li>Example: a salary of £30,000 a year</li></ul></div><div class="card"><h3>Wealth (a stock)</h3><ul><li>Value of assets owned at a point in time</li><li>Houses, shares, savings, pensions</li><li>Wealth can produce income, such as rent or dividends</li></ul></div></div><h2>2.4.2 Injections and withdrawals</h2><div class="tw"><table class="t"><tr><th>Injections (J) add spending</th><th>Withdrawals (W) take it out</th></tr><tr><td><b>Investment (I)</b></td><td>Saving (S)</td></tr><tr><td><b>Government spending (G)</b></td><td>Taxation (T)</td></tr><tr><td><b>Exports (X)</b></td><td>Imports (M)</td></tr></table></div><p>If <b>J &gt; W</b>, national income is likely to rise. If <b>W &gt; J</b>, it is likely to fall. Equilibrium is where J = W. Individual pairs need not be equal.</p><h2>2.4.3 Equilibrium real national output</h2><p><span class='kw'>Equilibrium</span> is where AD = AS. A shift of AD or AS changes the equilibrium price level and real output.</p><svg id="adStatic" viewBox="0 0 760 400" role="img" aria-label="A rise in aggregate demand raising output and price level"></svg><div class="tw"><table class="t"><tr><th>Change</th><th>Price level</th><th>Real output</th></tr><tr><td><b>AD right</b></td><td>Rises</td><td>Rises</td></tr><tr><td><b>AD left</b></td><td>Falls</td><td>Falls</td></tr><tr><td><b>SRAS left</b></td><td>Rises</td><td>Falls</td></tr><tr><td><b>SRAS right</b></td><td>Falls</td><td>Rises</td></tr></table></div><h2>2.4.4 The multiplier</h2><p>The <span class='kw'>multiplier</span> is the ratio of the change in real national income to the initial change in injections. An injection becomes income for someone, who spends part of it, which becomes someone else's income, and so on. Each round is smaller because some leaks out.</p><div class="tw"><table class="t"><tr><th>Term</th><th>Meaning</th></tr><tr><td><b>MPC</b></td><td>Share of extra income consumed on domestic output</td></tr><tr><td><b>MPS</b></td><td>Share saved</td></tr><tr><td><b>MPT</b></td><td>Share paid in tax</td></tr><tr><td><b>MPM</b></td><td>Share spent on imports</td></tr><tr><td><b>MPW</b></td><td>MPS + MPT + MPM</td></tr></table></div><div class='card big'><p><b>Multiplier = 1 ÷ (1 − MPC) = 1 ÷ MPW</b></p><p>With MPW = 0.5 the multiplier is 2: a £10bn injection may raise national income by £20bn. Here MPC + MPS + MPT + MPM = 1.</p></div><div class="warn"><b class="h">Significance for AD</b>A larger multiplier means a bigger shift of AD from any change in injections, in either direction. It is smaller in open, high-tax economies, and the effect on real output is limited when there is little spare capacity.</div>
+</section>
+
+<section id="watch" role="tabpanel" hidden>
+  <p>Press Play, or click the numbered steps.</p>
+  <h2>1 · The multiplier rounds</h2><div id="st1"></div>
+  <h2>2 · Same shift, different capacity</h2><div id="st2"></div>
+</section>
+
+<section id="explore" role="tabpanel" hidden>
+<h2>Lab · Build a multiplier</h2><div class='card'><div id='slJ'></div><div id='slS'></div><div id='slT'></div><div id='slM'></div><svg id="mSvg" viewBox="0 0 760 300" role="img" aria-label="Spending in successive rounds"></svg><div class='verdict' id='mOut' aria-live='polite'></div></div><h2>Lab · Find the new equilibrium</h2><div class='card' id='lab'></div>
+</section>
+
+<section id="practise" role="tabpanel" hidden>
+  <h2>1 · Injection or withdrawal?</h2>
+  <div id="cl1" class="card"></div>
+  <h2>2 · Income or wealth?</h2>
+  <div id="cl2" class="card"></div>
+  <h2>3 · Match the term</h2>
+  <div id="m1" class="card"></div>
+  <h2>4 · Build the chain: negative multiplier</h2>
+  <div id="o1" class="card"></div>
+  <h2>5 · Calculations</h2>
+  <div id="ca1"></div>
+  <h2>6 · Multiple choice</h2>
+  <div id="qz1"></div>
+</section>
+
+<section id="real" role="tabpanel" hidden>
+  <p class="note">Figures are as published by December 2026 or earlier and may be revised. Check the latest release before quoting them.</p>
+  <div class="rw"><h3>The 2012 London Olympics</h3><p>Public and private spending on venues and transport in east London created work for construction firms and their suppliers.</p><div class="use"><b>Exam use:</b> An injection with multiplier effects. Evaluate: imports, displacement and opportunity cost.</div></div>
+  <div class="rw"><h3>The OBR's multipliers</h3><p>The Office for Budget Responsibility usually assumes that fiscal multipliers in the UK are modest, often below 1 for tax changes and around 1 for capital spending, fading over time.</p><div class="use"><b>Exam use:</b> Real multipliers may be far smaller than the simple formula suggests.</div></div>
+  <div class="rw"><h3>Lockdown saving, 2020</h3><p>Withdrawals into saving jumped as spending opportunities closed, and GDP fell by around 10% over the year.</p><div class="use"><b>Exam use:</b> A rise in saving and a negative multiplier.</div></div>
+  <div class="rw"><h3>An open economy</h3><p>UK imports are equal to roughly a third of GDP, so a fair share of any extra spending goes abroad.</p><div class="use"><b>Exam use:</b> Why the multiplier may be low in the UK.</div></div>
+  <div class="rw"><h3>Housing wealth</h3><p>Much UK household wealth is held in property and pensions, which is unevenly spread by age and region.</p><div class="use"><b>Exam use:</b> Difference between income and wealth, and wealth effects.</div></div>
+</section>
+
+<section id="exam" role="tabpanel" hidden>
+  <h2>Exam-style questions</h2>
+  <p>Written in the style of Edexcel Paper 2. Open each question for reminders, a model answer and common mistakes. Answers are colour-coded to the mark scheme. These are practice questions, not past-paper wording.</p>
+  <div class="key"><span class="k"><i></i>Knowledge (K)</span><span class="a"><i></i>Application (A)</span><span class="n"><i></i>Analysis (N)</span><span class="e"><i></i>Evaluation (E)</span></div>
+  <details class="eq"><summary>Q1 <span class="cmd">Calculate</span> <span class="mark">4 marks</span> An economy has MPS 0.15, MPT 0.2 and MPM 0.15. Government spending rises by £6bn. Calculate the expected change in national income.</summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">MPW = MPS + MPT + MPM.</span> <span class="mk a" data-t="A">MPW = 0.15 + 0.2 + 0.15 = 0.5.</span> <span class="mk k" data-t="K">Multiplier = 1 ÷ MPW = 2.</span> <span class="mk a" data-t="A">Change in national income = £6bn × 2 = £12bn.</span></p></div></div></details>
+  <details class="eq"><summary>Q2 <span class="cmd">Explain</span> <span class="mark">5 marks</span> Explain one reason why the multiplier may fall when households buy more imports.</summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">The multiplier depends on the share of extra income passed on within the economy.</span> <span class="mk a" data-t="A">If households spend 30p of each extra £1 on imports instead of 10p, the MPM rises.</span> <span class="mk n" data-t="N">This money becomes income for firms abroad, not at home.</span> <span class="mk n" data-t="N">Each round of domestic spending is smaller, so the final rise in national income is lower.</span></p></div></div></details>
+  <details class="eq"><summary>Q3 <span class="cmd">Examine</span> <span class="mark">8 marks</span> Examine the likely effect on real output of a rise in exports. <small>(KAA 6 + evaluation 2)</small></summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">Exports are an injection and a component of AD.</span> <span class="mk a" data-t="A">For example, overseas orders for UK aircraft parts may rise.</span> <span class="mk n" data-t="N">AD shifts right and firms raise output and hire.</span> <span class="mk n" data-t="N">Extra incomes are partly re-spent, so the total rise may exceed the initial rise.</span></p><p><span class="mk e" data-t="E">However, if the economy is near full capacity, the main effect may be on the price level, and a high MPM would weaken the multiplier.</span></p></div></div></details>
+  <details class="eq"><summary>Q4 <span class="cmd">Assess</span> <span class="mark">10 marks</span> Assess the significance of the multiplier for a government planning to raise infrastructure spending. <small>(KAA 6 + evaluation 4)</small></summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">The multiplier is the ratio of the final change in income to the initial injection.</span> <span class="mk a" data-t="A">A £5bn rail project with a multiplier of 1.5 may raise income by £7.5bn.</span> <span class="mk n" data-t="N">AD shifts further than the first spending, raising output and jobs.</span> <span class="mk n" data-t="N">Higher incomes also raise tax revenue, offsetting part of the cost.</span></p><p><span class="mk e" data-t="E">The multiplier is hard to estimate and works with time lags.</span> <span class="mk e" data-t="E">It is likely to matter most in a recession with spare capacity, and much less if materials are imported or capacity is tight.</span></p></div></div></details>
+  <details class="eq"><summary>Q5 <span class="cmd">Discuss</span> <span class="mark">12 marks</span> Discuss the likely effects of a sharp fall in investment on an economy's equilibrium national output. <small>(KAA 8 + evaluation 4)</small></summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">Investment is an injection; equilibrium output is where AD = AS.</span> <span class="mk a" data-t="A">Firms may cancel orders for machinery after a financial crisis.</span> <span class="mk n" data-t="N">AD shifts left, lowering real output and the price level.</span> <span class="mk n" data-t="N">A negative multiplier follows as incomes fall.</span></p><p><span class="mk n" data-t="N">Less capital formation may also slow the growth of LRAS.</span> <span class="mk e" data-t="E">However, the fall may be offset by lower interest rates or higher government spending, and imports of capital goods would fall too.</span> <span class="mk e" data-t="E">The effect is likely to be large if confidence stays weak, but small if the fall is brief.</span></p></div></div></details>
+  <details class="eq"><summary>Q6 <span class="cmd">Evaluate</span> <span class="mark">25 marks</span> Evaluate the view that an increase in government spending will raise national income by much more than the amount spent. <small>(KAA 16 + evaluation 9)</small></summary><div class="body"><div class="tip"><b class="h">Reminder</b>Use the multiplier formula and an AD/AS diagram.</div><div class="ans"><p><span class="mk k" data-t="K">The multiplier process means an injection may raise income by more than itself: 1 ÷ MPW.</span> <span class="mk a" data-t="A">In a recession, spending on housebuilding employs idle builders and suppliers.</span> <span class="mk n" data-t="N">Their spending raises other incomes, so AD keeps rising through successive rounds.</span></p><p><span class="mk e" data-t="E">However, in an open economy with high taxes MPW is large, so the multiplier may be only a little above 1 or below it.</span> <span class="mk e" data-t="E">Higher borrowing may raise interest rates and crowd out private investment, and households may save in expectation of future taxes.</span></p><p><span class="mk e" data-t="E">A much larger rise is possible with deep spare capacity, high MPC households and domestic suppliers. In general the claim is likely to be overstated.</span></p></div></div></details>
+</section>
+
+<section id="tips" role="tabpanel" hidden>
+  <h2>Top tips</h2>
+  <ul class="tips">
+    <li><b>Show the formula</b> before any multiplier calculation.</li>
+    <li><b>MPW has three parts:</b> S, T and M.</li>
+    <li><b>The multiplier works both ways:</b> cuts are magnified too.</li>
+    <li><b>Stock or flow:</b> wealth is a stock, income a flow.</li>
+    <li><b>On diagrams</b> show the first AD shift and, if useful, a further multiplied shift.</li>
+  </ul>
+  <h2>Command words</h2>
+  <div class="tw"><table class="t"><tr><th>Command word</th><th>What it asks for</th></tr><tr><td><b>Calculate</b></td><td>Formula, working and answer with units.</td></tr><tr><td><b>Explain</b></td><td>A reason with a developed chain, usually in context.</td></tr><tr><td><b>Examine</b></td><td>Developed analysis in context, with brief evaluation.</td></tr><tr><td><b>Assess / Discuss</b></td><td>Analysis on both sides, then a supported judgement.</td></tr><tr><td><b>Evaluate</b></td><td>Weigh arguments, consider what it depends on, and reach a judgement.</td></tr></table></div>
+  <h2>Keyword flashcards</h2>
+  <div id="fc1"></div>
+</section>
+</div>
+
+<script>
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmtN = (n, d = 2) => (Math.round(n * 10 ** d) / 10 ** d).toString();
+
+/* ---------- tabs ---------- */
+function initTabs() {
+  const list = $(".tablist"), tabs = $$("[role=tab]", list), panels = tabs.map((t) => $("#" + t.dataset.p));
+  const show = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    if (focus) tabs[i].focus();
+    try { history.replaceState(null, "", "#" + tabs[i].dataset.p); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { show(i); window.scrollTo(0, 0); });
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show((i + 1) % tabs.length, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show((i + tabs.length - 1) % tabs.length, true); }
+    });
+  });
+  const start = tabs.findIndex((t) => "#" + t.dataset.p === location.hash);
+  show(start < 0 ? 0 : start);
+}
+
+/* ---------- svg string helpers ---------- */
+const at = (o) => Object.entries(o || {}).map(([k, v]) => ` ${k}="${v}"`).join("");
+const SV = {
+  line: (x1, y1, x2, y2, c = "ax", o) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"${at(o)}/>`,
+  text: (x, y, t, c = "lbl", o) => `<text x="${x}" y="${y}" class="${c}"${at(o)}>${t}</text>`,
+  circle: (x, y, r, c = "dot1", o) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"${at(o)}/>`,
+  rect: (x, y, w, h, c = "f1", o) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" class="${c}"${at(o)}/>`,
+  path: (d, c = "c1", o) => `<path d="${d}" class="${c}"${at(o)}/>`,
+  poly: (pts, c = "f1", o) => `<polygon points="${pts.map((p) => p.join(",")).join(" ")}" class="${c}"${at(o)}/>`,
+  arrowHead: (x, y, dir, c = "dot1") => { const s = 7; const p = { r: [[x, y], [x - s * 1.6, y - s], [x - s * 1.6, y + s]], l: [[x, y], [x + s * 1.6, y - s], [x + s * 1.6, y + s]], u: [[x, y], [x - s, y + s * 1.6], [x + s, y + s * 1.6]], d: [[x, y], [x - s, y - s * 1.6], [x + s, y - s * 1.6]] }[dir]; return `<polygon points="${p.map((q) => q.join(",")).join(" ")}" class="${c}"/>`; },
+};
+const ptsPath = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+
+/* ---------- animated stepper ---------- */
+function stepper(el, cfg) {
+  const W = cfg.w || 760, H = cfg.h || 400, steps = cfg.steps;
+  el.innerHTML = `<div class="stp"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cfg.label || "Animated diagram")}"></svg>
+    <div class="stp-cap" aria-live="polite"></div>
+    <div class="stp-ctl"><button class="b" data-a="back">◀ Back</button><button class="b pri" data-a="play">▶ Play</button><button class="b" data-a="next">Next ▶</button><button class="b" data-a="restart" aria-label="Restart">↻</button><span class="stp-dots"></span></div></div>`;
+  const svg = $("svg", el), cap = $(".stp-cap", el), dots = $(".stp-dots", el), playBtn = $("[data-a=play]", el);
+  let cur = 0, drawn = { ...cfg.base, ...steps[0].s }, raf = 0, timer = 0, playing = false;
+  steps.forEach((_, i) => { const d = document.createElement("button"); d.textContent = i + 1; d.setAttribute("aria-label", "Step " + (i + 1)); d.onclick = () => { stop(); go(i); }; dots.appendChild(d); });
+  const interp = (a, b, t) => { const o = {}; for (const k in b) o[k] = typeof b[k] === "number" && typeof a[k] === "number" ? a[k] + (b[k] - a[k]) * t : t > 0.5 ? b[k] : a[k] !== undefined ? a[k] : b[k]; return o; };
+  const paint = (s) => { drawn = s; svg.innerHTML = cfg.draw(s); };
+  function go(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    cap.innerHTML = steps[cur].cap;
+    $$("button", dots).forEach((d, k) => { d.classList.toggle("on", k === cur); d.classList.toggle("done", k < cur); });
+    const from = drawn, to = { ...cfg.base, ...steps[cur].s }, t0 = performance.now(), dur = reduced ? 0 : cfg.tween || 900;
+    cancelAnimationFrame(raf);
+    const tick = (now) => { const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; paint(interp(from, to, e)); if (t < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; clearTimeout(timer); playBtn.textContent = "▶ Play"; }
+  function advance() { if (!playing) return; if (cur >= steps.length - 1) return stop(); go(cur + 1); timer = setTimeout(advance, cfg.dwell || 4800); }
+  playBtn.onclick = () => { if (playing) return stop(); if (cur >= steps.length - 1) go(0); playing = true; playBtn.textContent = "❚❚ Pause"; timer = setTimeout(advance, cfg.dwell ? Math.min(cfg.dwell, 3000) : 2500); };
+  $("[data-a=back]", el).onclick = () => { stop(); go(cur - 1); };
+  $("[data-a=next]", el).onclick = () => { stop(); go(cur + 1); };
+  $("[data-a=restart]", el).onclick = () => { stop(); go(0); };
+  paint(drawn); go(0);
+}
+
+/* ---------- slider ---------- */
+function slider(el, o) {
+  const id = o.id;
+  el.innerHTML = `<div class="sl"><label for="${id}">${o.label}<output id="${id}o"></output></label><input type="range" id="${id}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${o.value}"></div>`;
+  const i = $("#" + id, el), out = $("#" + id + "o", el);
+  const upd = () => { out.textContent = (o.fmt || ((v) => v))(+i.value); o.onInput && o.onInput(+i.value); };
+  i.addEventListener("input", upd); upd();
+  return { get: () => +i.value, set: (v) => { i.value = v; upd(); } };
+}
+
+/* ---------- classify (also powers match) ---------- */
+function classify(el, o) {
+  const items = o.items.map((x, i) => ({ ...x, id: i })), cap = o.cap || 99;
+  el.classList.add("cls"); if (o.match) el.classList.add("match");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<div class="pool" data-b="pool" aria-label="Items to place"></div>
+    <div class="buckets">${o.buckets.map((b, i) => `<div class="bk" data-b="${i}"><h4>${b.label}</h4><div class="slot"></div></div>`).join("")}</div>
+    <div class="row"><button class="b pri" data-a="check">Check</button><button class="b" data-a="reset">Reset</button></div><div class="msg" aria-live="polite"></div>`;
+  const pool = $(".pool", el), msg = $(".msg", el);
+  let sel = null;
+  const chip = (it) => { const c = document.createElement("button"); c.className = "chip"; c.type = "button"; c.draggable = true; c.textContent = it.text; c.dataset.id = it.id;
+    c.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", it.id); sel = c; });
+    c.addEventListener("click", (e) => { e.stopPropagation(); if (sel === c) { c.classList.remove("sel"); sel = null; } else { sel && sel.classList.remove("sel"); sel = c; c.classList.add("sel"); } });
+    return c; };
+  const place = (c, zone) => {
+    const slot = zone === pool ? pool : $(".slot", zone);
+    if (zone !== pool && slot.children.length >= cap) { const old = slot.firstElementChild; pool.appendChild(old); }
+    slot.appendChild(c); c.classList.remove("sel", "ok", "no"); sel = null; msg.textContent = "";
+  };
+  const fill = () => { pool.innerHTML = ""; $$(".slot", el).forEach((s) => (s.innerHTML = "")); (o.noShuffle ? items : shuffle(items)).forEach((it) => pool.appendChild(chip(it))); msg.textContent = ""; };
+  [pool, ...$$(".bk", el)].forEach((z) => {
+    z.addEventListener("dragover", (e) => { e.preventDefault(); z.classList.add("over"); });
+    z.addEventListener("dragleave", () => z.classList.remove("over"));
+    z.addEventListener("drop", (e) => { e.preventDefault(); z.classList.remove("over"); const c = $(`[data-id="${e.dataTransfer.getData("text/plain")}"]`, el); c && place(c, z); });
+    z.addEventListener("click", () => { if (sel) place(sel, z); });
+  });
+  $("[data-a=check]", el).onclick = () => {
+    let ok = 0;
+    $$(".bk", el).forEach((b) => $$(".chip", b).forEach((c) => { const good = items[+c.dataset.id].b === +b.dataset.b; c.classList.toggle("ok", good); c.classList.toggle("no", !good); if (good) ok++; }));
+    const left = $$(".chip", pool).length;
+    msg.textContent = left ? `${left} still to place. ${ok} correct so far.` : ok === items.length ? "All correct. " + (o.done || "") : `${ok} of ${items.length} correct. Red ones are in the wrong place; move them and check again.`;
+  };
+  $("[data-a=reset]", el).onclick = fill;
+  fill();
+}
+function match(el, o) {
+  classify(el, { match: true, cap: 1, prompt: o.prompt, buckets: o.pairs.map((p) => ({ label: p[0] })), items: o.pairs.map((p, i) => ({ text: p[1], b: i })), done: o.done });
+}
+
+/* ---------- ordering ---------- */
+function order(el, o) {
+  el.classList.add("ord");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<ol></ol><div class="row"><button class="b pri" data-a="check">Check order</button><button class="b" data-a="reset">Shuffle again</button></div><div class="msg" aria-live="polite"></div>`;
+  const ol = $("ol", el), msg = $(".msg", el);
+  let dragEl = null;
+  const make = (t, id) => { const li = document.createElement("li"); li.draggable = true; li.dataset.id = id; li.innerHTML = `<span>${t}</span><button class="b" type="button" aria-label="Move up">↑</button><button class="b" type="button" aria-label="Move down">↓</button>`;
+    li.addEventListener("dragstart", () => { dragEl = li; li.classList.add("drag"); });
+    li.addEventListener("dragend", () => { li.classList.remove("drag"); dragEl = null; });
+    li.addEventListener("dragover", (e) => { e.preventDefault(); if (!dragEl || dragEl === li) return; const r = li.getBoundingClientRect(); ol.insertBefore(dragEl, e.clientY < r.top + r.height / 2 ? li : li.nextSibling); });
+    $$("button", li)[0].onclick = () => { li.previousElementSibling && ol.insertBefore(li, li.previousElementSibling); };
+    $$("button", li)[1].onclick = () => { li.nextElementSibling && ol.insertBefore(li.nextElementSibling, li); };
+    return li; };
+  const fill = () => { ol.innerHTML = ""; let s; do { s = shuffle(o.items.map((t, i) => [t, i])); } while (o.items.length > 1 && s.every((x, i) => x[1] === i)); s.forEach(([t, i]) => ol.appendChild(make(t, i))); msg.textContent = ""; };
+  $("[data-a=check]", el).onclick = () => { let ok = 0; $$("li", ol).forEach((li, i) => { const g = +li.dataset.id === i; li.classList.toggle("ok", g); li.classList.toggle("no", !g); if (g) ok++; }); msg.textContent = ok === o.items.length ? "Correct order. " + (o.done || "") : `${ok} of ${o.items.length} in the right place.`; };
+  $("[data-a=reset]", el).onclick = fill; fill();
+}
+
+/* ---------- multiple choice ---------- */
+function quiz(el, o) {
+  el.classList.add("qz");
+  let score = 0, answered = 0;
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p class="qt">${i + 1}. ${q.q}</p>${q.opts.map((t, k) => `<button class="opt" data-k="${k}">${String.fromCharCode(65 + k)}. ${t}</button>`).join("")}<div class="why"><b>${"Answer: " + String.fromCharCode(65 + q.a)}.</b> ${q.why}</div></div>`).join("") + `<div class="score" aria-live="polite"></div><button class="b" data-a="again">Try again</button>`;
+  const sc = $(".score", el);
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i];
+    $$(".opt", box).forEach((b) => b.addEventListener("click", () => { if (box.classList.contains("done")) return; box.classList.add("done"); answered++; const k = +b.dataset.k; if (k === q.a) score++; b.classList.add(k === q.a ? "ok" : "no"); $$(".opt", box)[q.a].classList.add("ok"); sc.textContent = `Score: ${score} / ${answered} answered (of ${o.qs.length})`; })); });
+  $("[data-a=again]", el).onclick = () => { score = answered = 0; sc.textContent = ""; $$(".q", el).forEach((b) => { b.classList.remove("done"); $$(".opt", b).forEach((x) => x.classList.remove("ok", "no")); }); };
+}
+
+/* ---------- calculations ---------- */
+function calc(el, o) {
+  el.classList.add("calc");
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p>${i + 1}. ${q.q}</p>
+    <div class="row"><input type="text" inputmode="decimal" aria-label="Answer ${i + 1}" placeholder="${q.ph || "answer"}">${q.unit ? `<span>${q.unit}</span>` : ""}<button class="b pri" data-a="c">Check</button><button class="b" data-a="h">Hint</button><button class="b" data-a="s">Show working</button><span class="fb" aria-live="polite"></span></div>
+    <div class="sol" data-s="h">${q.hint || "Write the formula first, then substitute."}</div><div class="sol" data-s="s">${q.sol}</div></div>`).join("");
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i], inp = $("input", box), fb = $(".fb", box);
+    const check = () => { const v = parseFloat(inp.value.replace(/[,$%\s−]/g, (m) => (m === "−" ? "-" : ""))); const good = !isNaN(v) && Math.abs(v - q.a) <= (q.tol ?? 0.01); fb.textContent = good ? "✓ Correct" : "✗ Not quite"; fb.className = "fb " + (good ? "ok" : "no"); };
+    $("[data-a=c]", box).onclick = check; inp.addEventListener("keydown", (e) => e.key === "Enter" && check());
+    $("[data-a=h]", box).onclick = () => $("[data-s=h]", box).classList.toggle("show");
+    $("[data-a=s]", box).onclick = () => $("[data-s=s]", box).classList.toggle("show"); });
+}
+
+/* ---------- flashcards ---------- */
+function cards(el, o) {
+  let deck = o.cards.map((c) => c), i = 0, back = false, known = new Set();
+  el.classList.add("fc");
+  el.innerHTML = `<div class="face" tabindex="0" role="button" aria-label="Flip card"></div><div class="row" style="margin-top:10px"><button class="b" data-a="p">◀</button><button class="b" data-a="f">Flip</button><button class="b" data-a="n">▶</button><button class="b" data-a="s">Shuffle</button><button class="b pri" data-a="k">I know this</button><span class="note" data-c></span></div>`;
+  const face = $(".face", el), cnt = $("[data-c]", el);
+  const paint = () => { const c = deck[i]; face.className = "face" + (back ? " back" : ""); face.innerHTML = `<div><small>${back ? "Definition" : "Term"}</small>${back ? c[1] : "<b>" + c[0] + "</b>"}</div>`; cnt.textContent = `${i + 1} / ${deck.length} · known ${known.size}`; };
+  const flip = () => { back = !back; paint(); };
+  face.onclick = flip; face.onkeydown = (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), flip());
+  $("[data-a=f]", el).onclick = flip;
+  $("[data-a=n]", el).onclick = () => { i = (i + 1) % deck.length; back = false; paint(); };
+  $("[data-a=p]", el).onclick = () => { i = (i + deck.length - 1) % deck.length; back = false; paint(); };
+  $("[data-a=s]", el).onclick = () => { deck = shuffle(deck); i = 0; back = false; paint(); };
+  $("[data-a=k]", el).onclick = () => { known.add(deck[i][0]); i = (i + 1) % deck.length; back = false; paint(); };
+  paint();
+}
+
+window.Lib = { initTabs, SV, ptsPath, stepper, slider, classify, match, order, quiz, calc, cards, fmtN, esc };
+
+/* Generic axes-and-curves helper for micro diagrams. Plot({xmax,ymax,xl,yl}) returns mapping and drawing functions that build SVG strings. */
+function Plot(o) {
+  const W = o.W || 760, H = o.H || 400, l = o.l || 66, r = o.r || 36, t = o.t || 26, b = o.b || 50;
+  const X = (x) => l + (x / o.xmax) * (W - l - r), Y = (y) => H - b - (y / o.ymax) * (H - t - b);
+  const P = { W, H, X, Y };
+  P.axes = () => SV.line(X(0), Y(o.ymax), X(0), Y(0)) + SV.line(X(0), Y(0), X(o.xmax), Y(0))
+    + SV.text(X(0) + 8, t - 6, o.yl || "Price / costs (£)", "sm") + SV.text(X(o.xmax), Y(0) + 34, o.xl || "Quantity", "sm", { "text-anchor": "end" });
+  P.curve = (f, cls = "c1", x0 = 0, x1 = o.xmax, extra) => {
+    const pts = [];
+    for (let i = 0; i <= 80; i++) { const x = x0 + (x1 - x0) * i / 80, y = f(x); if (isFinite(y) && y >= -0.001 && y <= o.ymax) pts.push([X(x), Y(y)]); }
+    return pts.length > 1 ? SV.path(ptsPath(pts), cls, extra) : "";
+  };
+  P.seg = (xa, ya, xb, yb, cls = "c1", extra) => SV.line(X(xa), Y(ya), X(xb), Y(yb), cls, extra);
+  P.label = (x, y, txt, cls = "lbl bd t1", anchor = "start") => SV.text(X(x) + 4, Y(y) + 4, txt, cls, { "text-anchor": anchor });
+  P.guide = (x, y, extra) => SV.line(X(0), Y(y), X(x), Y(y), "gr", extra) + SV.line(X(x), Y(y), X(x), Y(0), "gr", extra);
+  P.dot = (x, y, cls = "dot1", r = 6, extra) => SV.circle(X(x), Y(y), r, cls, extra);
+  P.tx = (x, txt, cls = "sm") => SV.text(X(x), Y(0) + 18, txt, cls, { "text-anchor": "middle" });
+  P.ty = (y, txt, cls = "sm") => SV.text(X(0) - 8, Y(y) + 4, txt, cls, { "text-anchor": "end" });
+  P.rect = (xa, ya, xb, yb, cls = "f1", extra) => SV.rect(X(xa), Y(yb), X(xb) - X(xa), Y(ya) - Y(yb), cls, extra);
+  return P;
+}
+
+/* ---------- AD/AS ---------- */
+const PA = Plot({ xmax: 110, ymax: 110, xl: "Real GDP", yl: "Price level" });
+const SRAS = (s) => (x) => 10 + s + 0.8 * x, AD = (d) => (x) => 90 + d - 0.8 * x;
+function adas(st) {
+  const d = st.d || 0, s = st.s || 0, l = st.l || 0, L = st.L === undefined ? 50 : st.L;
+  const eq = (d, s) => { const q = (80 + d - s) / 1.6; return [q, AD(d)(q)]; };
+  let o = PA.axes();
+  if (L) { o += PA.seg(L, 0, L, 100, "c3") + PA.label(L, 104, Math.abs(l) > 2 ? "LRAS1" : "LRAS", "lbl bd t3", "middle") + PA.tx(L, "Yfe");
+    if (Math.abs(l) > 2) o += PA.seg(L + l, 0, L + l, 100, "c4 dash") + PA.label(L + l, 104, "LRAS2", "lbl bd t4", "middle"); }
+  o += PA.curve(SRAS(0), "c3") + PA.label(96, SRAS(0)(96) + 7, Math.abs(s) > 2 ? "SRAS1" : "SRAS", "lbl bd t3", "end")
+    + PA.curve(AD(0), "c1") + PA.label(96, AD(0)(96) + 7, Math.abs(d) > 2 ? "AD1" : "AD", "lbl bd t1");
+  const [q1, p1] = eq(0, 0);
+  o += PA.guide(q1, p1) + PA.dot(q1, p1) + PA.ty(p1, "P1") + (L === q1 ? "" : PA.tx(q1, "Y1"));
+  if (Math.abs(d) > 2) o += PA.curve(AD(d), "c4") + PA.label(d > 0 ? 36 : 12, d > 0 ? AD(d)(36) + 6 : AD(d)(12) - 7, "AD2", "lbl bd t4");
+  if (Math.abs(s) > 2) o += PA.curve(SRAS(s), "c2") + PA.label(s > 0 ? 72 : 96, SRAS(s)(s > 0 ? 72 : 96) + (s > 0 ? 7 : -7), "SRAS2", "lbl bd t2", "end");
+  if (Math.abs(d) > 2 || Math.abs(s) > 2) { const [q, p] = eq(d, s); o += PA.guide(q, p) + PA.dot(q, p, "dot4") + PA.ty(p, Math.abs(p - p1) > 3 ? "P2" : "") + PA.tx(q, Math.abs(q - q1) > 3 ? "Y2" : ""); }
+  return o;
+}
+const KY = (q) => q <= 40 ? 30 : 30 + (q - 40) ** 2 / 40;
+function kpic(st) {
+  const d = st.d || 0;
+  let lo = 0, hi = 80;
+  for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; AD(d)(m) > KY(m) ? (lo = m) : (hi = m); }
+  const q = lo, p = q > 79.9 ? AD(d)(80) : KY(q);
+  return PA.axes() + PA.curve(KY, "c3", 0, 80) + PA.seg(80, 70, 80, 105, "c3") + PA.label(80, 108, "LRAS", "lbl bd t3", "middle")
+    + PA.curve(AD(d), "c1") + PA.label(14, AD(d)(14) + 7, "AD", "lbl bd t1") + PA.guide(q, p) + PA.dot(q, p) + PA.tx(q, "Y") + PA.ty(p, "P") + PA.tx(80, q > 75 ? "" : "Yfe");
+}
+/* scenario buttons driving a diagram */
+function scen(el, list, draw = adas) {
+  el.innerHTML = `<div class="row" role="group" aria-label="Scenarios"></div><svg viewBox="0 0 760 400" role="img" aria-label="Diagram for the chosen scenario"></svg><div class="verdict" aria-live="polite"></div>`;
+  const row = $(".row", el), svg = $("svg", el), out = $(".verdict", el);
+  const show = (i) => { svg.innerHTML = draw(list[i][1]); out.innerHTML = list[i][2]; $$("button", row).forEach((b, j) => b.classList.toggle("pri", i === j)); };
+  list.forEach(([t], i) => { const b = document.createElement("button"); b.className = "b"; b.type = "button"; b.textContent = t; b.onclick = () => show(i); row.appendChild(b); });
+  show(0);
+}
+
+(function () {
+  const box = (x, y, w, t, cls) => SV.rect(x, y, w, 54, cls) + SV.text(x + w / 2, y + 33, t, "lbl bd", { "text-anchor": "middle" });
+  const flow = (pts) => { const [x, y] = pts[pts.length - 1], [px, py] = pts[pts.length - 2], a = Math.atan2(y - py, x - px), h = (d) => [x - 14 * Math.cos(a + d), y - 14 * Math.sin(a + d)];
+    return pts.slice(1).map((p, i) => SV.line(pts[i][0], pts[i][1], p[0], p[1], "c1")).join("") + SV.poly([[x, y], h(0.45), h(-0.45)], "dot1"); };
+  $("#flowStatic").innerHTML = box(70, 140, 180, "Households", "f1") + box(510, 140, 180, "Firms", "f4")
+    + flow([[600, 140], [600, 70], [160, 70], [160, 138]]) + SV.text(380, 56, "Income: wages, rent, interest, profit", "sm", { "text-anchor": "middle" })
+    + flow([[160, 194], [160, 268], [600, 268], [600, 196]]) + SV.text(380, 292, "Spending on goods and services", "sm", { "text-anchor": "middle" })
+    + SV.text(380, 160, "Injections: I, G, X", "lbl bd t3", { "text-anchor": "middle" }) + SV.text(380, 190, "Withdrawals: S, T, M", "lbl bd t2", { "text-anchor": "middle" });
+})();
+$("#adStatic").innerHTML = adas({ d: 24 });
+function rounds(j, mpw, n = 8) {
+  const c = 1 - mpw; let o = SV.line(40, 260, 740, 260, "c1");
+  for (let i = 0; i < n; i++) { const v = j * c ** i, h = Math.max(1, 210 * v / j), x = 56 + i * 85;
+    o += SV.rect(x, 260 - h, 60, h, i ? "f4" : "f1") + SV.text(x + 30, 252 - h, "£" + Lib.fmtN(v, 1), "lbl bd", { "text-anchor": "middle" }) + SV.text(x + 30, 280, "Round " + (i + 1), "sm", { "text-anchor": "middle" }); }
+  return o;
+}
+Lib.stepper($("#st1"), { w: 760, h: 300, label: "Multiplier rounds", base: { n: 1 }, draw: (s) => rounds(10, 0.5, Math.round(s.n)), steps: [
+  { cap: "The government spends £10bn on new hospitals. This is income for builders and suppliers.", s: {} },
+  { cap: "With MPW = 0.5, they spend £5bn on domestic output: income for someone else.", s: { n: 2 } },
+  { cap: "Half of that is spent again, and each round gets smaller.", s: { n: 4 } },
+  { cap: "The rounds add up towards £20bn: a multiplier of 2.", s: { n: 8 } },
+] });
+Lib.stepper($("#st2"), { w: 760, h: 400, label: "Capacity and the multiplier", base: { d: -30 }, draw: (s) => kpic(s), steps: [
+  { cap: "Plenty of spare capacity.", s: {} },
+  { cap: "An injection plus multiplier effects shift AD: mainly extra output.", s: { d: -12 } },
+  { cap: "Near capacity to begin with.", s: { d: 24 } },
+  { cap: "A further shift of AD now goes mostly into higher prices.", s: { d: 52 } },
+] });
+const M = { j: 10, s: 0.1, t: 0.2, m: 0.2 };
+function mlab() { const w = M.s + M.t + M.m, k = 1 / w;
+  $("#mSvg").innerHTML = rounds(M.j, w);
+  $("#mOut").innerHTML = `MPW = ${w.toFixed(2)}, MPC = ${(1 - w).toFixed(2)}, multiplier <b>${Lib.fmtN(k, 2)}</b>. National income may rise by <b>£${Lib.fmtN(M.j * k, 1)}bn</b> in total.`; }
+[["#slJ", "j", "Injection ", 5, 50, 5, (v) => "£" + v + "bn"], ["#slS", "s", "MPS ", 0.05, 0.3, 0.05, (v) => v.toFixed(2)], ["#slT", "t", "MPT ", 0.05, 0.4, 0.05, (v) => v.toFixed(2)], ["#slM", "m", "MPM ", 0.05, 0.3, 0.05, (v) => v.toFixed(2)]]
+  .forEach(([el, k, label, min, max, step, fmt]) => Lib.slider($(el), { id: "mp" + k, label, min, max, step, value: M[k], fmt, onInput: (v) => { M[k] = v; mlab(); } }));
+scen($("#lab"), [
+  ["Exports boom", { d: 24 }, "An injection rises: <b>AD right</b>. Output and price level may rise."],
+  ["Saving rises", { d: -22 }, "A withdrawal rises: <b>AD left</b>. Output and price level may fall."],
+  ["Oil shock", { s: 26 }, "Costs rise: <b>SRAS left</b>. Price level up, output down."],
+  ["Cheaper inputs", { s: -24 }, "<b>SRAS right</b>. Price level down, output up."],
+  ["Investment in capacity", { d: 18, l: 18, s: -11 }, "Investment raises <b>AD</b> now and, later, <b>LRAS</b>: output may grow with less price pressure."],
+]);
+/* ---------- practise ---------- */
+Lib.classify($("#cl1"), { prompt: "Sort each flow.", buckets: [{"label": "Injection"}, {"label": "Withdrawal"}, {"label": "Neither"}], items: [{"text": "A firm builds a new warehouse", "b": 0}, {"text": "Overseas students pay UK fees", "b": 0}, {"text": "The government builds a school", "b": 0}, {"text": "Households add to savings accounts", "b": 1}, {"text": "VAT paid on a television", "b": 1}, {"text": "A family buys an imported car", "b": 1}, {"text": "A household buys bread from a local baker", "b": 2}] });
+Lib.classify($("#cl2"), { prompt: "Sort each example.", buckets: [{"label": "Income"}, {"label": "Wealth"}], items: [{"text": "A monthly salary", "b": 0}, {"text": "Rent received from a tenant", "b": 0}, {"text": "Dividends paid this year", "b": 0}, {"text": "The value of a house", "b": 1}, {"text": "Shares held in a fund", "b": 1}, {"text": "Money already in a savings account", "b": 1}] });
+Lib.match($("#m1"), { prompt: "Match each term to its meaning.", pairs: [["Circular flow", "Movement of spending and income around the economy"], ["Equilibrium output", "Where AD equals AS"], ["Multiplier", "Change in national income divided by the initial change in injections"], ["MPC", "Share of extra income consumed"], ["MPW", "MPS plus MPT plus MPM"], ["Wealth", "Stock of assets owned"]] });
+Lib.order($("#o1"), { prompt: "Order the chain of reasoning.", items: ["Firms cut investment", "Suppliers of capital goods lose orders", "Their workers' incomes fall", "Those workers spend less", "Other firms lose sales and may cut jobs", "National income falls by more than the first cut"], done: "The multiplier works downwards as well as upwards." });
+Lib.calc($("#ca1"), { qs: [{"q": "MPC = 0.8. Calculate the multiplier.", "a": 5, "unit": "", "sol": "1 ÷ (1 − 0.8) = <b>5</b>"}, {"q": "MPS = 0.1, MPT = 0.2, MPM = 0.1. Calculate the multiplier.", "a": 2.5, "unit": "", "sol": "MPW = 0.4. 1 ÷ 0.4 = <b>2.5</b>"}, {"q": "With a multiplier of 2.5, investment rises by £8bn. Calculate the change in national income.", "a": 20, "unit": "£bn", "sol": "8 × 2.5 = <b>£20bn</b>"}, {"q": "National income rises by £45bn after an injection of £30bn. Calculate the multiplier.", "a": 1.5, "unit": "", "sol": "45 ÷ 30 = <b>1.5</b>"}, {"q": "The government wants national income to rise by £24bn. MPW = 0.6. What rise in spending is needed?", "a": 14.4, "unit": "£bn", "sol": "Multiplier = 1.667. 24 × 0.6 = <b>£14.4bn</b>"}] });
+Lib.quiz($("#qz1"), { qs: [{"q": "Which is an injection?", "opts": ["Saving", "Exports", "Imports", "Taxation"], "a": 1, "why": "It adds spending to the flow."}, {"q": "Equilibrium national income is where:", "opts": ["S = I only", "Injections equal withdrawals", "G = T only", "X = M only"], "a": 1, "why": "Total J equals total W."}, {"q": "MPC = 0.75 gives a multiplier of:", "opts": ["0.75", "1.33", "4", "7.5"], "a": 2, "why": "1 / 0.25."}, {"q": "A rise in the MPM will:", "opts": ["Raise the multiplier", "Lower the multiplier", "Not affect it", "Make it negative"], "a": 1, "why": "More leaks abroad."}, {"q": "Wealth is:", "opts": ["A flow", "A stock", "A tax", "An injection"], "a": 1, "why": "It is measured at a point in time."}, {"q": "If withdrawals exceed injections, income tends to:", "opts": ["Rise", "Fall", "Stay fixed", "Double"], "a": 1, "why": "Spending leaks faster than it is added."}, {"q": "A leftward shift of SRAS gives:", "opts": ["Higher output, lower prices", "Lower output, higher prices", "Both higher", "Both lower"], "a": 1, "why": "A cost shock."}] });
+Lib.cards($("#fc1"), { cards: [["National income", "The total income earned from producing a country's output."], ["Circular flow", "The flow of spending, output and income between households and firms."], ["Income", "A flow of money received over time."], ["Wealth", "A stock of assets."], ["Injection", "Spending added to the circular flow: I, G, X."], ["Withdrawal", "Leakage from the flow: S, T, M."], ["Equilibrium", "No tendency for output to change."], ["Multiplier", "Ratio of change in income to initial change in injections."], ["MPS", "Share of extra income saved."], ["MPT", "Share of extra income taken in tax."], ["MPM", "Share of extra income spent on imports."]] });
+
+Lib.initTabs();
+</script>
+<script>/* Keeps SVG diagram labels readable: moves a label that collides with a line, another label or the canvas edge to the
+   nearest clear spot, and haloes it if a line still has to pass behind. Reruns whenever a diagram redraws. */
+(() => {
+  // dashed guide lines were given a dash pattern but no colour, so never showed
+  const style = document.createElement("style");
+  style.textContent = "svg :where(.dash:not([stroke])){stroke:var(--muted,#8a949c)}";
+  document.head.appendChild(style);
+  const SKIP = "defs,marker,[transform],[style*=transform]";
+  const opacity = (el) => { let o = 1; for (let e = el; e && e.tagName !== "svg"; e = e.parentNode) { const v = e.style && e.style.opacity !== "" ? e.style.opacity : e.getAttribute("opacity"); if (v !== null && v !== "") o *= +v; } return o; };
+  const inside = (r, x, y) => x > r.x && x < r.x + r.width && y > r.y && y < r.y + r.height;
+  const clash = (a, b) => a.x < b.x + b.width - 1 && b.x < a.x + a.width - 1 && a.y < b.y + b.height - 2 && b.y < a.y + a.height - 2;
+  const OFFS = [[0, 0]];
+  for (const dx of [0, -8, 8, -16, 16, -28, 28, -42, 42]) for (const dy of [0, -7, 7, -12, 12, -18, 18, -26, 26]) if (dx || dy) OFFS.push([dx, dy]);
+  OFFS.sort((a, b) => Math.hypot(a[0], a[1] * 1.3) - Math.hypot(b[0], b[1] * 1.3));
+
+  function segments(sv) {
+    const out = [];
+    sv.querySelectorAll("line,path,polyline").forEach((e) => {
+      if (e.closest(SKIP) || opacity(e) <= 0.5) return;
+      const cs = getComputedStyle(e);
+      if (cs.stroke === "none") return;
+      if (e.tagName === "line") { out.push({ el: e, c: ["x1", "y1", "x2", "y2"].map((a) => +e.getAttribute(a)) }); return; }
+      if (!(cs.fill === "none" || /, 0\)$/.test(cs.fill))) return;
+      const len = e.getTotalLength(), n = Math.min(300, Math.ceil(len / 8));
+      let a = n && e.getPointAtLength(0);
+      for (let i = 1; i <= n; i++) { const b = e.getPointAtLength((len * i) / n); if (Math.hypot(b.x - a.x, b.y - a.y) <= (len / n) * 1.05) out.push({ el: e, c: [a.x, a.y, b.x, b.y] }); a = b; }
+    });
+    return out;
+  }
+
+  function tidy(sv) {
+    const vb = sv.viewBox.baseVal;
+    if (!vb || !vb.width || !sv.getBoundingClientRect().width) return;
+    const texts = [...sv.querySelectorAll("text")].filter((t) => !t.closest(SKIP) && t.textContent.trim() && !t.querySelector("tspan,textPath"));
+    // start from the author's position so repeated runs do not drift
+    texts.forEach((t) => { if (t._at) { t.setAttribute("x", t._at[0]); t.setAttribute("y", t._at[1]); t.removeAttribute("textLength"); t.style.fontSize = t._font; } });
+    const shown = texts.filter((t) => opacity(t) > 0.15);
+    const solid = [...sv.querySelectorAll("rect,circle")].filter((e) => !e.closest(SKIP) && opacity(e) > 0.15 && getComputedStyle(e).fill !== "none").map((e) => ({ el: e, b: e.getBBox() }));
+    const segs = segments(sv), placed = [];
+    const crossed = (t, b, box) => segs.reduce((n, s) => {
+      const [x1, y1, x2, y2] = s.c;
+      if (box && inside(box.b, x1, y1) && inside(box.b, x2, y2) && Math.hypot(x2 - x1, y2 - y1) < 80) return n;
+      if (Math.max(x1, x2) < b.x || Math.min(x1, x2) > b.x + b.width || Math.max(y1, y2) < b.y || Math.min(y1, y2) > b.y + b.height) return n;
+      const k = Math.max(2, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 2));
+      for (let i = 0; i <= k; i++) {
+        const x = x1 + ((x2 - x1) * i) / k, y = y1 + ((y2 - y1) * i) / k;
+        if (x > b.x + 1.5 && x < b.x + b.width - 1.5 && y > b.y + 2 && y < b.y + b.height - 2
+          && !solid.some((r) => (s.el.compareDocumentPosition(r.el) & 4) && opacity(r.el) > 0.95 && inside(r.b, x, y))) return n + 1;
+      }
+      return n;
+    }, 0);
+    shown.forEach((t) => {
+      // a series colour class can outline the letters, which smears them
+      const cs = getComputedStyle(t);
+      if (t._font === undefined) t._font = t.style.fontSize;
+      if (cs.stroke !== "none" && !cs.paintOrder.startsWith("stroke")) { if (cs.fill === "none" || /, 0\)$/.test(cs.fill)) t.style.fill = cs.stroke; t.style.stroke = "none"; }
+      let b = t.getBBox();
+      if (!b.width) return;
+      for (let i = 0; i < 3 && b.width > vb.width - 8; i++) { t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * (vb.width - 24)) / b.width + "px"; b = t.getBBox(); }
+      const x = +t.getAttribute("x") || 0, y = +t.getAttribute("y") || 0;
+      t._at = [x, y];
+      const box = solid.filter((r) => r.el.tagName === "rect" && inside(r.b, b.x + b.width / 2, b.y + b.height / 2)).sort((p, q) => p.b.width - q.b.width)[0];
+      if (box && b.width > box.b.width - 4 && b.width < box.b.width * 1.5) { t.setAttribute("textLength", box.b.width - 6); t.setAttribute("lengthAdjust", "spacingAndGlyphs"); b = t.getBBox(); }
+      // pull anything off the canvas back inside first
+      const px = Math.max(vb.x + 1 - b.x, Math.min(0, vb.x + vb.width - 1 - b.x - b.width));
+      const py = Math.max(vb.y - b.y, Math.min(0, vb.y + vb.height - b.y - b.height));
+      let best = null;
+      for (const [dx, dy] of OFFS) {
+        const c = { x: b.x + px + dx, y: b.y + py + dy, width: b.width, height: b.height };
+        let cost = placed.filter((p) => clash(c, p)).length * 10 + crossed(t, c, box) * 2;
+        if (c.x < vb.x - 1 || c.x + c.width > vb.x + vb.width + 1 || c.y < vb.y - 1 || c.y + c.height > vb.y + vb.height + 1) cost += 40;
+        if (box && (c.x < box.b.x || c.x + c.width > box.b.x + box.b.width || c.y < box.b.y - 1 || c.y + c.height > box.b.y + box.b.height + 1) && (dx || dy)) cost += 20;
+        cost += Math.hypot(dx, dy) / 100;
+        if (!best || cost < best.cost) best = { cost, dx, dy, c };
+        if (cost < 0.5) break;
+      }
+      if (best.dx + px) t.setAttribute("x", x + px + best.dx);
+      if (best.dy + py) t.setAttribute("y", y + py + best.dy);
+      placed.push(best.c);
+      if (crossed(t, best.c, box)) {
+        t.style.paintOrder = "stroke"; t.style.stroke = "var(--surface, #fff)"; t.style.strokeWidth = "5px";
+        const under = () => segs.some((s) => t.compareDocumentPosition(s.el) & 4);
+        if (under()) t.parentNode.appendChild(t);
+        // lines in a later group: lift the label to the top, unless it belongs to a fading group
+        if (under() && opacity(t) === 1) sv.appendChild(t);
+      }
+    });
+  }
+
+  const dirty = new Set();
+  let queued = false;
+  const opts = { subtree: true, childList: true, attributes: true, attributeFilter: ["style", "class", "opacity", "hidden", "open", "d", "x", "y", "x1", "y1", "x2", "y2"], characterData: true };
+  const mark = (node) => {
+    const el = node.nodeType === 1 ? node : node.parentElement;
+    if (!el) return;
+    const own = el.closest("svg");
+    if (own) dirty.add(own); else el.querySelectorAll("svg").forEach((s) => dirty.add(s));
+    if (!queued && dirty.size) { queued = true; requestAnimationFrame(run); }
+  };
+  const watcher = new MutationObserver((ms) => ms.forEach((m) => mark(m.target)));
+  function run() {
+    queued = false;
+    watcher.disconnect();
+    dirty.forEach((s) => { if (s.isConnected) try { tidy(s); } catch (e) { console.warn("declutter", e); } });
+    dirty.clear();
+    watcher.observe(document.body, opts);
+  }
+  const start = () => { watcher.observe(document.body, opts); mark(document.body); document.fonts && document.fonts.ready.then(() => mark(document.body)); };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
+})();
+</script><style id=site-pill>.site-pill{position:fixed;right:12px;bottom:12px;opacity:.8;z-index:2147483000;display:flex;gap:2px;font:600 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:rgba(20,24,28,.88);border-radius:999px;padding:4px;box-shadow:0 2px 10px rgba(0,0,0,.25)}.site-pill a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap}.site-pill a:hover,.site-pill button:hover{background:rgba(255,255,255,.18)}.site-pill button{font:inherit;color:#fff;background:transparent;border:0;border-left:1px solid rgba(255,255,255,.25);border-radius:0 999px 999px 0;padding:8px 12px;cursor:pointer}.site-pill button.is-done{color:#7be0a0}@media print{.site-pill{display:none}}.site-pill .pill-more{display:none}@media(max-width:700px){body{padding-bottom:64px}.site-pill{right:8px;bottom:8px;opacity:.6;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 16px)}.site-pill>*:not(.pill-more){display:none}.site-pill.open{opacity:.95}.site-pill.open>*:not(.pill-more):not([hidden]){display:inline-block}.site-pill .pill-more{display:block;border:0;border-radius:999px;width:36px;height:36px;padding:0;text-align:center;font-size:18px}.site-pill.open .pill-more{border-left:0}}</style><div class="site-pill"><button type="button" class="pill-more" aria-label="Menu" onclick="this.parentNode.classList.toggle(&#39;open&#39;)">☰</button><a href="../../a-econ/theme-2/2-4/">← Chapter 2.4</a><a href="../../">Home</a><button type="button" title="Light / dark" onclick="var r=document.documentElement,d=(r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('site.theme',d)}catch(e){}">◐</button><button data-done-slug="national-income" hidden></button><button data-role-toggle="national-income" hidden></button><button data-role-delete="national-income" hidden></button><button data-role-restore="national-income" hidden></button></div><script src="../../assets/config.js?v=1797463888"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../../assets/app.js?v=1797463888"></script><script src="../../assets/gate.js?v=1797463888" data-courses="a-econ"></script><script>document.addEventListener('click',function(e){var t=e.target.closest('[role=tab],.tab,.tabbar button,.tabs button,.section-tabs button,[data-tab],[data-panel-tab]');if(!t)return;var n=t,s=false;while(n&&n!==document.body){var p=getComputedStyle(n).position;if(p==='sticky'||p==='fixed'){s=true;break}n=n.parentElement}if(s)setTimeout(function(){window.scrollTo(0,0)},30)});</script><script>document.addEventListener('click',function(e){var p=document.querySelector('.site-pill.open');if(p&&!p.contains(e.target))p.classList.remove('open')});addEventListener('scroll',function(){var p=document.querySelector('.site-pill.open');if(p)p.classList.remove('open')},{passive:true});</script></body></html>

@@ -1,0 +1,199 @@
+{
+ "slug": "economic-growth",
+ "title": "Economic Growth: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "Economic growth is measured by the change in:",
+   "opts": [
+    "Real GDP",
+    "Nominal GDP only",
+    "The price level",
+    "The money supply"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Growth",
+   "ok": "Correct: Real figures remove inflation.",
+   "fb": "Real figures remove inflation. Review the Learn tab.",
+   "model": "Real GDP"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "q": "Which causes potential growth?",
+   "opts": [
+    "A rise in consumer confidence",
+    "Better workforce skills",
+    "A tax cut spent on imports",
+    "Lower unemployment only"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Causes",
+   "ok": "Correct: Capacity rises.",
+   "fb": "Capacity rises. Review the Learn tab.",
+   "model": "Better workforce skills"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "q": "Actual growth can occur without potential growth when:",
+   "opts": [
+    "There is spare capacity",
+    "At full capacity",
+    "LRAS falls",
+    "AD falls"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Causes",
+   "ok": "Correct: Idle resources are put to work.",
+   "fb": "Idle resources are put to work. Review the Learn tab.",
+   "model": "There is spare capacity"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "q": "A positive output gap is likely to bring:",
+   "opts": [
+    "Inflationary pressure",
+    "Deflation",
+    "Mass unemployment",
+    "Unused factories"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Output gaps",
+   "ok": "Correct: Resources are stretched.",
+   "fb": "Resources are stretched. Review the Learn tab.",
+   "model": "Inflationary pressure"
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "q": "Trend growth is:",
+   "opts": [
+    "Growth this quarter",
+    "Long-run average growth of potential output",
+    "The peak rate",
+    "Zero"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Output gaps",
+   "ok": "Correct: It is the underlying rate.",
+   "fb": "It is the underlying rate. Review the Learn tab.",
+   "model": "Long-run average growth of potential output"
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "q": "In a recession the budget deficit is likely to:",
+   "opts": [
+    "Widen",
+    "Disappear",
+    "Stay fixed",
+    "Turn to surplus"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Trade cycle",
+   "ok": "Correct: Revenue falls and spending rises.",
+   "fb": "Revenue falls and spending rises. Review the Learn tab.",
+   "model": "Widen"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "A characteristic of a boom is:",
+   "opts": [
+    "Falling demand for labour",
+    "Skill shortages",
+    "Falling asset prices",
+    "Weak confidence"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Trade cycle",
+   "ok": "Correct: Firms compete for workers.",
+   "fb": "Firms compete for workers. Review the Learn tab.",
+   "model": "Skill shortages"
+  },
+  {
+   "id": "q8",
+   "type": "mcq",
+   "q": "A cost of growth may be:",
+   "opts": [
+    "More pollution",
+    "Less choice",
+    "Lower tax revenue",
+    "Higher absolute poverty"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Impacts",
+   "ok": "Correct: External costs can rise.",
+   "fb": "External costs can rise. Review the Learn tab.",
+   "model": "More pollution"
+  },
+  {
+   "id": "q9",
+   "type": "mcq",
+   "q": "Export-led growth relies on:",
+   "opts": [
+    "Rising overseas demand",
+    "Falling exports",
+    "Higher tariffs abroad",
+    "A closed economy"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Causes",
+   "ok": "Correct: Sales abroad drive output.",
+   "fb": "Sales abroad drive output. Review the Learn tab.",
+   "model": "Rising overseas demand"
+  },
+  {
+   "id": "q10",
+   "type": "num",
+   "q": "Real GDP rises from £800bn to £820bn. Growth rate %?",
+   "ans": 2.5,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 20 / 800 x 100.",
+   "fb": "20 / 800 x 100. Check the worked examples.",
+   "model": "2.5"
+  },
+  {
+   "id": "q11",
+   "type": "num",
+   "q": "Actual £1,020bn, potential £1,000bn. Output gap as % of potential?",
+   "ans": 2,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 20 / 1000 x 100.",
+   "fb": "20 / 1000 x 100. Check the worked examples.",
+   "model": "2"
+  },
+  {
+   "id": "q12",
+   "type": "num",
+   "q": "GDP growth 1.5%, population growth 0.5%. Approximate growth per head %?",
+   "ans": 1,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 1.5 minus 0.5.",
+   "fb": "1.5 minus 0.5. Check the worked examples.",
+   "model": "1"
+  }
+ ]
+}

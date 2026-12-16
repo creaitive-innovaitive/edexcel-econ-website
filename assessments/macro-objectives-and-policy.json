@@ -1,0 +1,199 @@
+{
+ "slug": "macro-objectives-and-policy",
+ "title": "Macroeconomic Objectives and Policies: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "The UK CPI inflation target is:",
+   "opts": [
+    "0%",
+    "2%",
+    "4%",
+    "10%"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Objectives",
+   "ok": "Correct: The government sets 2%.",
+   "fb": "The government sets 2%. Review the Learn tab.",
+   "model": "2%"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "q": "Which is monetary policy?",
+   "opts": [
+    "Changing income tax",
+    "Changing Bank Rate",
+    "Building roads",
+    "Cutting benefits"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Demand-side",
+   "ok": "Correct: Interest rates are set by the central bank.",
+   "fb": "Interest rates are set by the central bank. Review the Learn tab.",
+   "model": "Changing Bank Rate"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "q": "A fiscal surplus occurs when:",
+   "opts": [
+    "Revenue exceeds spending",
+    "Spending exceeds revenue",
+    "Exports exceed imports",
+    "Debt is zero"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Demand-side",
+   "ok": "Correct: More is collected than spent.",
+   "fb": "More is collected than spent. Review the Learn tab.",
+   "model": "Revenue exceeds spending"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "q": "Which is an indirect tax?",
+   "opts": [
+    "Income tax",
+    "VAT",
+    "Corporation tax",
+    "Inheritance tax"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Demand-side",
+   "ok": "Correct: It is paid on spending.",
+   "fb": "It is paid on spending. Review the Learn tab.",
+   "model": "VAT"
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "q": "The MPC has how many members?",
+   "opts": [
+    "5",
+    "7",
+    "9",
+    "12"
+   ],
+   "ans": "2",
+   "marks": 1,
+   "topic": "Bank of England",
+   "ok": "Correct: Five internal Bank staff and four external.",
+   "fb": "Five internal Bank staff and four external. Review the Learn tab.",
+   "model": "9"
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "q": "Which is market-based supply-side policy?",
+   "opts": [
+    "Deregulation",
+    "State training schemes",
+    "Public rail building",
+    "Research grants"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Supply-side",
+   "ok": "Correct: It frees up markets.",
+   "fb": "It frees up markets. Review the Learn tab.",
+   "model": "Deregulation"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "Successful supply-side policy shifts:",
+   "opts": [
+    "AD left",
+    "LRAS right",
+    "LRAS left",
+    "The Phillips curve only"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Supply-side",
+   "ok": "Correct: Potential output rises.",
+   "fb": "Potential output rises. Review the Learn tab.",
+   "model": "LRAS right"
+  },
+  {
+   "id": "q8",
+   "type": "mcq",
+   "q": "Along a short-run Phillips curve, lower unemployment is associated with:",
+   "opts": [
+    "Lower inflation",
+    "Higher inflation",
+    "No inflation",
+    "Higher exports"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Trade-offs",
+   "ok": "Correct: The relationship is inverse.",
+   "fb": "The relationship is inverse. Review the Learn tab.",
+   "model": "Higher inflation"
+  },
+  {
+   "id": "q9",
+   "type": "mcq",
+   "q": "Which conflict may arise from faster growth?",
+   "opts": [
+    "Higher imports and a wider current account deficit",
+    "Lower tax revenue",
+    "Higher unemployment",
+    "Fewer emissions"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Trade-offs",
+   "ok": "Correct: Spending on imports rises.",
+   "fb": "Spending on imports rises. Review the Learn tab.",
+   "model": "Higher imports and a wider current account deficit"
+  },
+  {
+   "id": "q10",
+   "type": "num",
+   "q": "Spending £1,200bn, revenue £1,080bn. Deficit in £bn?",
+   "ans": 120,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 1200 minus 1080.",
+   "fb": "1200 minus 1080. Check the worked examples.",
+   "model": "120"
+  },
+  {
+   "id": "q11",
+   "type": "num",
+   "q": "Debt £2,700bn, GDP £3,000bn. Debt ratio %?",
+   "ans": 90,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 2700 / 3000 x 100.",
+   "fb": "2700 / 3000 x 100. Check the worked examples.",
+   "model": "90"
+  },
+  {
+   "id": "q12",
+   "type": "num",
+   "q": "Bank Rate falls from 5.25% to 4.75%. Fall in percentage points?",
+   "ans": 0.5,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 5.25 minus 4.75.",
+   "fb": "5.25 minus 4.75. Check the worked examples.",
+   "model": "0.5"
+  }
+ ]
+}

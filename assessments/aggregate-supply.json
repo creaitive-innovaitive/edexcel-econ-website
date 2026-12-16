@@ -1,0 +1,199 @@
+{
+ "slug": "aggregate-supply",
+ "title": "Aggregate Supply: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "Which is most likely to shift SRAS left?",
+   "opts": [
+    "Cheaper oil",
+    "Higher raw material costs",
+    "Better technology",
+    "Higher AD"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Short-run AS",
+   "ok": "Correct: Costs of production rise.",
+   "fb": "Costs of production rise. Review the Learn tab.",
+   "model": "Higher raw material costs"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "q": "Which is most likely to shift LRAS right?",
+   "opts": [
+    "Higher consumer confidence",
+    "Advances in technology",
+    "A higher price level",
+    "Lower exports"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Long-run AS",
+   "ok": "Correct: Potential output rises.",
+   "fb": "Potential output rises. Review the Learn tab.",
+   "model": "Advances in technology"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "q": "The classical LRAS is:",
+   "opts": [
+    "Vertical",
+    "Horizontal",
+    "Downward sloping",
+    "A circle"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Shapes of LRAS",
+   "ok": "Correct: It sits at full employment output.",
+   "fb": "It sits at full employment output. Review the Learn tab.",
+   "model": "Vertical"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "q": "The flat part of the Keynesian curve shows:",
+   "opts": [
+    "Full capacity",
+    "Spare capacity",
+    "Hyperinflation",
+    "A trade deficit"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Shapes of LRAS",
+   "ok": "Correct: Output can rise without price pressure.",
+   "fb": "Output can rise without price pressure. Review the Learn tab.",
+   "model": "Spare capacity"
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "q": "A change in the price level causes:",
+   "opts": [
+    "A movement along AS",
+    "A shift of LRAS",
+    "A shift of SRAS",
+    "A change in technology"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "AS curve",
+   "ok": "Correct: Only other factors shift it.",
+   "fb": "Only other factors shift it. Review the Learn tab.",
+   "model": "A movement along AS"
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "q": "A depreciation tends to shift SRAS:",
+   "opts": [
+    "Right",
+    "Left",
+    "Nowhere",
+    "Out to LRAS"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Short-run AS",
+   "ok": "Correct: Imported inputs cost more.",
+   "fb": "Imported inputs cost more. Review the Learn tab.",
+   "model": "Left"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "A large fall in the working-age population is likely to:",
+   "opts": [
+    "Shift LRAS left",
+    "Shift LRAS right",
+    "Raise AD only",
+    "Cut costs"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Long-run AS",
+   "ok": "Correct: There are fewer workers.",
+   "fb": "There are fewer workers. Review the Learn tab.",
+   "model": "Shift LRAS left"
+  },
+  {
+   "id": "q8",
+   "type": "mcq",
+   "q": "A cut in business taxes is likely to shift SRAS:",
+   "opts": [
+    "Left",
+    "Right",
+    "Upwards",
+    "Not at all"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Short-run AS",
+   "ok": "Correct: Costs fall.",
+   "fb": "Costs fall. Review the Learn tab.",
+   "model": "Right"
+  },
+  {
+   "id": "q9",
+   "type": "mcq",
+   "q": "In the classical long run, higher AD mainly raises:",
+   "opts": [
+    "Real output",
+    "The price level",
+    "Unemployment",
+    "Productivity"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Short run and long run",
+   "ok": "Correct: Output returns to capacity.",
+   "fb": "Output returns to capacity. Review the Learn tab.",
+   "model": "The price level"
+  },
+  {
+   "id": "q10",
+   "type": "num",
+   "q": "Output £900bn, 15 million workers. Output per worker in £?",
+   "ans": 60000,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 900bn / 15m.",
+   "fb": "900bn / 15m. Check the worked examples.",
+   "model": "60000"
+  },
+  {
+   "id": "q11",
+   "type": "num",
+   "q": "Productivity rises from 40 to 41. Percentage rise?",
+   "ans": 2.5,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 1 / 40 x 100.",
+   "fb": "1 / 40 x 100. Check the worked examples.",
+   "model": "2.5"
+  },
+  {
+   "id": "q12",
+   "type": "num",
+   "q": "Wages rise 5% and productivity 1.5%. Approximate rise in unit labour costs, %?",
+   "ans": 3.5,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 5 minus 1.5.",
+   "fb": "5 minus 1.5. Check the worked examples.",
+   "model": "3.5"
+  }
+ ]
+}

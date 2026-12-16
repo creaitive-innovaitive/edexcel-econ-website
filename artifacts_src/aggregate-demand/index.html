@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aggregate Demand</title>
+<style>:root{
+  --bg:#f5f3ee; --surface:#fff; --ink:#17212b; --muted:#566573; --line:#d9d4c7; --soft:#eef2f5;
+  --accent:#2b5d7c; --accent-ink:#fff; --accent-soft:#e0ecf3;
+  --good:#1d7a4c; --good-soft:#dff2e7; --bad:#b3372f; --bad-soft:#f9e2df; --warn:#a85d00; --warn-soft:#fbead2;
+  --k:#1f5fa8; --a:#1d7a4c; --n:#7a3fa0; --e:#b25a00;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --surface:#1b232b; --ink:#e8edf0; --muted:#9aa8b2; --line:#2e3a44; --soft:#202b34;
+  --accent:#7fb6d6; --accent-ink:#0d1a23; --accent-soft:#1f3140;
+  --good:#6ccb9b; --good-soft:#173a2a; --bad:#f0857d; --bad-soft:#3d1f1c; --warn:#f0b36a; --warn-soft:#3a2b14;
+  --k:#7fb2ee; --a:#6ccb9b; --n:#c79be6; --e:#f0a95a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 90px}
+h1,h2,h3{font-family:var(--serif);line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:-.015em}
+h2{font-size:1.45rem;margin:26px 0 10px}
+h3{font-size:1.12rem;margin:18px 0 6px}
+p{margin:0 0 .8em}
+.eyebrow{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:68ch;margin-top:8px}
+header.top{padding:6px 0 14px}
+.tablist{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;padding-top:8px}
+.tablist button{font:600 .9rem var(--sans);padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tablist button:hover{color:var(--ink)}
+.tablist button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tablist button:focus-visible,.b:focus-visible,summary:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[role=tabpanel][hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.card.big{background:var(--accent-soft);border-color:var(--accent)}
+.card h3:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid2>.card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+.grid3>.card{margin:0}
+.formula{font:600 1.05rem var(--mono);background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;overflow-x:auto}
+.kw{font-weight:700;color:var(--accent)}
+table.t{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+table.t th,table.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font:700 .72rem var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.tw{overflow-x:auto}
+.b{font:700 .9rem var(--sans);padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.b:hover{background:var(--soft)}
+.b.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.b:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:.88rem;color:var(--muted)}
+.pill{display:inline-block;font:700 .72rem var(--sans);padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);vertical-align:middle}
+.tip{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.tip b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.warn{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn b.h{display:block;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+/* stepper */
+.stp{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0 14px}
+.stp svg{display:block;width:100%;height:auto;background:var(--surface)}
+.stp-cap{padding:12px 16px;background:var(--ink);color:var(--bg);font-size:1.02rem;min-height:3.6em}
+.stp-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px}
+.stp-dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.stp-dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font:700 .72rem var(--sans);cursor:pointer;padding:0}
+.stp-dots button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stp-dots button.done{border-color:var(--accent);color:var(--accent)}
+/* svg theme classes */
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .ax{stroke:var(--ink);stroke-width:2;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4;fill:none}
+svg .lbl{font-size:13px}
+svg .sm{font-size:11.5px;fill:var(--muted)}
+svg .bd{font-weight:700}
+svg .c1{stroke:var(--accent);stroke-width:3.5;fill:none}
+svg .c2{stroke:var(--bad);stroke-width:3.5;fill:none}
+svg .c3{stroke:var(--good);stroke-width:3.5;fill:none}
+svg .c4{stroke:var(--warn);stroke-width:3.5;fill:none}
+svg .f1{fill:var(--accent);opacity:.18} svg .f2{fill:var(--bad);opacity:.18} svg .f3{fill:var(--good);opacity:.2} svg .f4{fill:var(--warn);opacity:.22}
+svg .dash{stroke-dasharray:6 5}
+svg .t1{fill:var(--accent)} svg .t2{fill:var(--bad)} svg .t3{fill:var(--good)} svg .t4{fill:var(--warn)}
+svg .dot1{fill:var(--accent)} svg .dot2{fill:var(--bad)} svg .dot3{fill:var(--good)} svg .dot4{fill:var(--warn)}
+/* sliders */
+.sl{margin:10px 0}
+.sl label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem}
+.sl output{font:600 .9rem var(--mono);color:var(--accent)}
+.sl input{width:100%;accent-color:var(--accent);margin:6px 0}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.readout div{border-top:3px solid var(--accent);background:var(--surface);padding:8px 10px;border-radius:0 0 8px 8px;border:1px solid var(--line);border-top:3px solid var(--accent)}
+.readout small{display:block;font:700 .66rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.readout strong{font:700 1.25rem var(--mono);font-variant-numeric:tabular-nums}
+.verdict{padding:10px 14px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent);font-weight:600;margin:8px 0}
+/* classify / match */
+.cls .pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:10px;min-height:54px;background:var(--soft)}
+.cls .buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.cls .bk{border:2px solid var(--line);border-radius:10px;padding:8px;min-height:84px;background:var(--surface)}
+.cls .bk h4{margin:0 0 6px;font:700 .82rem var(--sans);color:var(--accent)}
+.cls .bk .slot{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.cls .bk.over,.cls .pool.over{border-color:var(--accent);background:var(--accent-soft)}
+.chip{font:600 .88rem var(--sans);padding:6px 11px;border-radius:8px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);cursor:grab;user-select:none;text-align:left}
+.chip.sel{background:var(--accent);color:var(--accent-ink)}
+.chip.ok{border-color:var(--good);background:var(--good-soft)}
+.chip.no{border-color:var(--bad);background:var(--bad-soft)}
+.cls .msg,.ord .msg,.calc .msg{font-weight:700;margin:8px 0}
+.match .bk h4{font-size:.9rem;color:var(--ink)}
+/* order */
+.ord ol{list-style:none;margin:10px 0;padding:0;counter-reset:o}
+.ord li{counter-increment:o;display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);cursor:grab}
+.ord li::before{content:counter(o);font:700 .8rem var(--mono);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.ord li.ok{border-color:var(--good);background:var(--good-soft)} .ord li.no{border-color:var(--bad);background:var(--bad-soft)}
+.ord li.drag{opacity:.4}
+.ord li span{flex:1}
+.ord li button{padding:2px 8px}
+/* quiz */
+.qz .q{margin:0 0 16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.qz .q p.qt{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;font:500 .95rem var(--sans);padding:9px 12px;margin:5px 0;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)} .opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.why{display:none;margin-top:8px;font-size:.92rem;padding:8px 12px;background:var(--soft);border-radius:8px}
+.q.done .why{display:block}
+.score{font:700 1.05rem var(--sans);margin:10px 0}
+/* calc */
+.calc .q{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:12px}
+.calc input[type=number],.calc input[type=text]{width:130px;padding:7px 10px;font:600 1rem var(--mono);border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc .sol{display:none;margin-top:8px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:.93rem}
+.calc .sol.show{display:block}
+.calc .fb{font-weight:700;margin-left:8px}
+.calc .fb.ok{color:var(--good)} .calc .fb.no{color:var(--bad)}
+/* cards */
+.fc{perspective:900px;max-width:520px}
+.fc .face{min-height:170px;display:grid;place-items:center;text-align:center;padding:20px;border-radius:14px;border:2px solid var(--accent);background:var(--surface);cursor:pointer;font-size:1.1rem}
+.fc .face.back{background:var(--accent-soft)}
+.fc .face small{display:block;font:700 .66rem var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+/* exam Qs */
+details.eq{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.eq>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.eq>summary::-webkit-details-marker{display:none}
+details.eq>summary::before{content:"▸";color:var(--accent)}
+details.eq[open]>summary::before{content:"▾"}
+details.eq .body{padding:4px 18px 16px}
+.mark{font:700 .72rem var(--mono);background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:99px}
+.cmd{font:700 .72rem var(--sans);background:var(--warn-soft);color:var(--warn);padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.ans{border-left:4px solid var(--accent);padding:6px 14px;margin:10px 0;background:var(--soft);border-radius:0 8px 8px 0}
+.mk{border-bottom:2px solid currentColor;padding-bottom:1px}
+.mk[data-t]::after{content:" [" attr(data-t) "]";font:700 .64rem var(--sans);vertical-align:super;opacity:.85}
+.mk.k{color:var(--k)} .mk.a{color:var(--a)} .mk.n{color:var(--n)} .mk.e{color:var(--e)}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;margin:6px 0}
+.key span{display:inline-flex;gap:5px;align-items:center}
+.key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.key .k i{background:var(--k)} .key .a i{background:var(--a)} .key .n i{background:var(--n)} .key .e i{background:var(--e)}
+.rw{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 16px;margin-bottom:12px}
+.rw h3{margin:0 0 4px}
+.rw .use{margin-top:8px;padding:8px 12px;background:var(--accent-soft);border-radius:8px;font-size:.93rem}
+.rw .use b{color:var(--accent)}
+ul.tips{list-style:none;padding:0;margin:0}
+ul.tips li{padding:10px 14px;margin-bottom:8px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;background:var(--surface)}
+ul.tips li b{color:var(--warn)}
+@media (max-width:640px){.tablist{position:static}}
+@media print{.tablist{display:none}[role=tabpanel][hidden]{display:block}.stp-ctl{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.stp{scroll-margin-top:70px}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Edexcel A-Level Economics A · 9EC0 · Theme 2 · 2.2</div>
+  <h1>Aggregate Demand</h1>
+  <p class="lead">What makes up total spending in an economy, what drives consumption, investment, government spending and net trade, and what moves the AD curve.</p>
+</header>
+
+<nav class="tablist" role="tablist" aria-label="Sections">
+  <button role="tab" data-p="learn">Learn</button>
+  <button role="tab" data-p="watch">Watch</button>
+  <button role="tab" data-p="explore">Explore</button>
+  <button role="tab" data-p="practise">Practise</button>
+  <button role="tab" data-p="real">Real world</button>
+  <button role="tab" data-p="exam">Exam questions</button>
+  <button role="tab" data-p="tips">Tips &amp; keywords</button>
+</nav>
+
+<section id="learn" role="tabpanel">
+  <div class="card big"><h3>The big idea</h3><p><span class='kw'>Aggregate demand</span> is total planned spending on a country's output at each price level: <b>AD = C + I + G + (X − M)</b>. Spec 2.2.1 to 2.2.5.</p></div>
+<h2>2.2.1 The characteristics of AD</h2><div class="tw"><table class="t"><tr><th>Component</th><th>What it is</th><th>Rough share of UK spending</th></tr><tr><td><b>Consumption (C)</b></td><td>Household spending on goods and services</td><td>About 60%, the largest</td></tr><tr><td><b>Investment (I)</b></td><td>Spending by firms and government on capital goods</td><td>About 15 to 20%</td></tr><tr><td><b>Government spending (G)</b></td><td>Current spending on public services; not transfers such as pensions</td><td>About 20%</td></tr><tr><td><b>Net trade (X − M)</b></td><td>Exports minus imports</td><td>Small and usually negative</td></tr></table></div><svg id="adStatic" viewBox="0 0 760 400" role="img" aria-label="A rise in aggregate demand"></svg><p>The AD curve slopes downwards. A higher price level may cut the real value of wealth, may lead to higher interest rates and may make exports less competitive and imports more attractive.</p><div class="warn"><b class="h">Movement or shift?</b>A change in the <b>price level</b> causes a movement along AD. A change in C, I, G or net trade for any other reason <b>shifts</b> the curve: right for a rise, left for a fall.</div><h2>2.2.2 Consumption</h2><p><span class='kw'>Disposable income</span> is income after direct taxes, plus benefits. It is usually the main influence on spending. Income is either spent or saved, so when the <b>saving ratio</b> (saving ÷ disposable income × 100) rises, consumption is likely to fall as a share of income.</p><div class="tw"><table class="t"><tr><th>Other influence</th><th>Likely effect</th></tr><tr><td><b>Interest rates</b></td><td>Higher rates raise the reward for saving and the cost of borrowing and mortgages, so C may fall</td></tr><tr><td><b>Consumer confidence</b></td><td>Worry about jobs may lead households to save more and delay large purchases</td></tr><tr><td><b>Wealth effects</b></td><td>Rising house or share prices may make households feel richer and spend more</td></tr></table></div><h2>2.2.3 Investment</h2><p><span class='kw'>Gross investment</span> is all spending on capital goods. <span class='kw'>Net investment</span> is gross investment minus depreciation (the capital that wears out). Capital stock grows only if net investment is positive.</p><div class="tw"><table class="t"><tr><th>Influence</th><th>How it may work</th></tr><tr><td><b>Rate of economic growth</b></td><td>Rising demand for output calls for more capacity (the accelerator)</td></tr><tr><td><b>Expectations and confidence</b></td><td>Firms invest when they expect future sales and profit</td></tr><tr><td><b>Keynes and animal spirits</b></td><td>Decisions are also driven by instinct and mood, not only calculation</td></tr><tr><td><b>Demand for exports</b></td><td>Strong overseas orders may justify new capacity</td></tr><tr><td><b>Interest rates</b></td><td>Higher rates raise the cost of borrowing and the opportunity cost of using retained profit</td></tr><tr><td><b>Access to credit</b></td><td>If banks ration lending, profitable projects may not go ahead</td></tr><tr><td><b>Government and regulation</b></td><td>Tax allowances and grants may encourage it; planning rules and uncertainty may delay it</td></tr></table></div><h2>2.2.4 Government expenditure</h2><div class="grid2"><div class="card"><h3>The trade cycle</h3><ul><li>In a recession spending on benefits rises automatically, though benefits are transfers and not part of G</li><li>Government may also raise spending to support demand</li><li>In a boom it may hold spending back</li></ul></div><div class="card"><h3>Fiscal policy</h3><ul><li>Political priorities such as health, defence and education</li><li>Attempts to reduce the budget deficit or debt</li><li>Capital projects to support long-run growth</li></ul></div></div><h2>2.2.5 Net trade</h2><div class="tw"><table class="t"><tr><th>Influence</th><th>Likely effect on (X − M)</th></tr><tr><td><b>Real income at home</b></td><td>Higher incomes raise imports, so net trade may worsen</td></tr><tr><td><b>Exchange rate</b></td><td>A stronger currency makes exports dearer and imports cheaper (SPICED: strong pound, imports cheaper, exports dearer)</td></tr><tr><td><b>State of the world economy</b></td><td>Growth abroad raises demand for exports</td></tr><tr><td><b>Degree of protectionism</b></td><td>Tariffs and quotas abroad may cut exports</td></tr><tr><td><b>Non-price factors</b></td><td>Quality, design, reliability and after-sales service</td></tr></table></div>
+</section>
+
+<section id="watch" role="tabpanel" hidden>
+  <p>Press Play, or click the numbered steps.</p>
+  <h2>1 · Which way does AD move?</h2><div id="st1"></div>
+  <h2>2 · A fall in investment</h2><div id="st2"></div>
+</section>
+
+<section id="explore" role="tabpanel" hidden>
+<h2>Lab · Add up AD</h2><p>Invented figures in £bn.</p><div class='card'><div id='slC'></div><div id='slI'></div><div id='slG'></div><div id='slX'></div><div id='slM'></div><div class='verdict' id='sumOut' aria-live='polite'></div></div><h2>Lab · What happens to AD?</h2><div class='card' id='lab'></div>
+</section>
+
+<section id="practise" role="tabpanel" hidden>
+  <h2>1 · Which component?</h2>
+  <div id="cl1" class="card"></div>
+  <h2>2 · Shift right, shift left or movement?</h2>
+  <div id="cl2" class="card"></div>
+  <h2>3 · Match the term</h2>
+  <div id="m1" class="card"></div>
+  <h2>4 · Build the chain: lower interest rates</h2>
+  <div id="o1" class="card"></div>
+  <h2>5 · Calculations</h2>
+  <div id="ca1"></div>
+  <h2>6 · Multiple choice</h2>
+  <div id="qz1"></div>
+</section>
+
+<section id="real" role="tabpanel" hidden>
+  <p class="note">Figures are as published by December 2026 or earlier and may be revised. Check the latest release before quoting them.</p>
+  <div class="rw"><h3>UK growth in 2026</h3><p>The ONS first estimate showed real GDP up 0.7% in July to September 2026 and 1.9% on a year earlier, with services up 0.9% and construction down 0.7%.</p><div class="use"><b>Exam use:</b> Spending and output can grow unevenly across sectors. First estimates are often revised.</div></div>
+  <div class="rw"><h3>The savings surge of 2020</h3><p>In the lockdowns households could not spend as usual and the UK saving ratio rose to record levels.</p><div class="use"><b>Exam use:</b> Consumption depends on opportunity and confidence as well as income.</div></div>
+  <div class="rw"><h3>Full expensing</h3><p>Since 2023 UK companies have been able to deduct the full cost of qualifying plant and machinery from taxable profits straight away.</p><div class="use"><b>Exam use:</b> Government influence on investment. Evaluate: firms still need expected demand.</div></div>
+  <div class="rw"><h3>Mortgage rates after 2021</h3><p>Bank Rate rose from 0.1% to 5.25% between late 2021 and 2023. Many households saw large rises in payments when fixed deals ended.</p><div class="use"><b>Exam use:</b> Interest rates and consumption, with a time lag.</div></div>
+  <div class="rw"><h3>The weaker pound, 2016</h3><p>Sterling fell sharply after the 2016 referendum. Import prices rose, while the boost to export volumes was modest.</p><div class="use"><b>Exam use:</b> Exchange rates and net trade: elasticities and non-price factors matter.</div></div>
+</section>
+
+<section id="exam" role="tabpanel" hidden>
+  <h2>Exam-style questions</h2>
+  <p>Written in the style of Edexcel Paper 2. Open each question for reminders, a model answer and common mistakes. Answers are colour-coded to the mark scheme. These are practice questions, not past-paper wording.</p>
+  <div class="key"><span class="k"><i></i>Knowledge (K)</span><span class="a"><i></i>Application (A)</span><span class="n"><i></i>Analysis (N)</span><span class="e"><i></i>Evaluation (E)</span></div>
+  <details class="eq"><summary>Q1 <span class="cmd">Calculate</span> <span class="mark">4 marks</span> Consumption is £1,500bn, investment £400bn, government spending £500bn, exports £700bn and imports £750bn. Imports then fall by £50bn. Calculate the percentage change in AD.</summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">AD = C + I + G + X − M.</span> <span class="mk a" data-t="A">Before: 1,500 + 400 + 500 + 700 − 750 = £2,350bn.</span> <span class="mk a" data-t="A">After: imports are £700bn, so AD = £2,400bn.</span> <span class="mk k" data-t="K">Percentage change = 50 ÷ 2,350 × 100 = 2.1% to one decimal place.</span></p></div></div></details>
+  <details class="eq"><summary>Q2 <span class="cmd">Explain</span> <span class="mark">5 marks</span> House prices rise by 12% in a year. Explain one likely effect on aggregate demand.</summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">A wealth effect is a change in spending caused by a change in the value of assets.</span> <span class="mk a" data-t="A">Home owners see their property rise in value by 12%.</span> <span class="mk n" data-t="N">They may feel more secure and be able to borrow more against it, so consumption is likely to rise.</span> <span class="mk n" data-t="N">As consumption is the largest part of AD, the AD curve could shift right.</span></p></div></div></details>
+  <details class="eq"><summary>Q3 <span class="cmd">Examine</span> <span class="mark">8 marks</span> Examine why a cut in interest rates may not lead to higher investment. <small>(KAA 6 + evaluation 2)</small></summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">Investment is spending on capital goods, and lower rates reduce the cost of borrowing.</span> <span class="mk a" data-t="A">In a deep recession many firms already have unused machines.</span> <span class="mk n" data-t="N">With weak expected sales, a new project may still not earn an adequate return.</span> <span class="mk n" data-t="N">Banks may also refuse credit to firms they see as risky.</span></p><p><span class="mk e" data-t="E">However, if demand is recovering and firms are near capacity, cheaper finance could bring projects forward. The effect depends heavily on confidence.</span></p></div></div></details>
+  <details class="eq"><summary>Q4 <span class="cmd">Assess</span> <span class="mark">10 marks</span> Assess the likely impact of a sharp appreciation of the pound on UK aggregate demand. <small>(KAA 6 + evaluation 4)</small></summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">Appreciation is a rise in the value of a currency; net trade is part of AD.</span> <span class="mk a" data-t="A">UK car and machinery makers would be dearer to overseas buyers.</span> <span class="mk n" data-t="N">Export volumes may fall and import volumes rise.</span> <span class="mk n" data-t="N">AD shifts left, so output and employment may fall.</span></p><p><span class="mk e" data-t="E">The effect may be small if demand for exports and imports is price inelastic, especially in the short run.</span> <span class="mk e" data-t="E">Cheaper imported materials lower costs, and a strong currency may reflect strong growth. The fall in AD is likely to be larger if the appreciation lasts.</span></p></div></div></details>
+  <details class="eq"><summary>Q5 <span class="cmd">Discuss</span> <span class="mark">12 marks</span> Discuss the importance of consumer confidence in determining consumption. <small>(KAA 8 + evaluation 4)</small></summary><div class="body"><div class="ans"><p><span class="mk k" data-t="K">Consumption is household spending, and confidence is how optimistic households feel about income and jobs.</span> <span class="mk a" data-t="A">When job losses are announced, families may postpone buying cars.</span> <span class="mk n" data-t="N">Precautionary saving rises and consumption falls even if current income is unchanged.</span> <span class="mk n" data-t="N">The fall may spread as firms cut jobs.</span></p><p><span class="mk n" data-t="N">Confidence also affects willingness to borrow against wealth.</span> <span class="mk e" data-t="E">However, disposable income is usually the main constraint, particularly for low-income households who spend most of what they have.</span> <span class="mk e" data-t="E">Interest rates and wealth matter too. Confidence may explain sudden swings better than the long-run level of consumption.</span></p></div></div></details>
+  <details class="eq"><summary>Q6 <span class="cmd">Evaluate</span> <span class="mark">25 marks</span> Evaluate the view that investment is the most important component of aggregate demand. <small>(KAA 16 + evaluation 9)</small></summary><div class="body"><div class="tip"><b class="h">Reminder</b>Weigh size, volatility and long-run effect separately.</div><div class="ans"><p><span class="mk k" data-t="K">AD = C + I + G + (X − M); investment is spending on capital goods.</span> <span class="mk a" data-t="A">In the UK, investment is under a fifth of spending and has been low compared with many advanced economies.</span> <span class="mk n" data-t="N">It raises AD in the short run and, by adding to the capital stock, can raise productivity and LRAS, so growth may continue without accelerating inflation.</span></p><p><span class="mk e" data-t="E">However, consumption is far larger, so a small percentage change in it may move AD by more.</span> <span class="mk e" data-t="E">Investment is volatile and can drive the trade cycle, which gives it importance beyond its size. Net trade or government spending may dominate at particular times.</span></p><p><span class="mk e" data-t="E">Investment is arguably the most important for long-run growth but not for the level of AD. The judgement depends on the time period and the quality of the investment.</span></p></div></div></details>
+</section>
+
+<section id="tips" role="tabpanel" hidden>
+  <h2>Top tips</h2>
+  <ul class="tips">
+    <li><b>Write the formula</b> and name the component that changes.</li>
+    <li><b>Shift or movement:</b> only a price level change moves along AD.</li>
+    <li><b>Investment</b> means capital goods, not buying shares.</li>
+    <li><b>Transfers</b> are not part of G.</li>
+    <li><b>Follow through</b> from AD to output, prices and jobs on a diagram.</li>
+  </ul>
+  <h2>Command words</h2>
+  <div class="tw"><table class="t"><tr><th>Command word</th><th>What it asks for</th></tr><tr><td><b>Calculate</b></td><td>Formula, working and answer with units.</td></tr><tr><td><b>Explain</b></td><td>A reason with a developed chain, usually in context.</td></tr><tr><td><b>Examine</b></td><td>Developed analysis in context, with brief evaluation.</td></tr><tr><td><b>Assess / Discuss</b></td><td>Analysis on both sides, then a supported judgement.</td></tr><tr><td><b>Evaluate</b></td><td>Weigh arguments, consider what it depends on, and reach a judgement.</td></tr></table></div>
+  <h2>Keyword flashcards</h2>
+  <div id="fc1"></div>
+</section>
+</div>
+
+<script>
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmtN = (n, d = 2) => (Math.round(n * 10 ** d) / 10 ** d).toString();
+
+/* ---------- tabs ---------- */
+function initTabs() {
+  const list = $(".tablist"), tabs = $$("[role=tab]", list), panels = tabs.map((t) => $("#" + t.dataset.p));
+  const show = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    if (focus) tabs[i].focus();
+    try { history.replaceState(null, "", "#" + tabs[i].dataset.p); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { show(i); window.scrollTo(0, 0); });
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show((i + 1) % tabs.length, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show((i + tabs.length - 1) % tabs.length, true); }
+    });
+  });
+  const start = tabs.findIndex((t) => "#" + t.dataset.p === location.hash);
+  show(start < 0 ? 0 : start);
+}
+
+/* ---------- svg string helpers ---------- */
+const at = (o) => Object.entries(o || {}).map(([k, v]) => ` ${k}="${v}"`).join("");
+const SV = {
+  line: (x1, y1, x2, y2, c = "ax", o) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"${at(o)}/>`,
+  text: (x, y, t, c = "lbl", o) => `<text x="${x}" y="${y}" class="${c}"${at(o)}>${t}</text>`,
+  circle: (x, y, r, c = "dot1", o) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"${at(o)}/>`,
+  rect: (x, y, w, h, c = "f1", o) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" class="${c}"${at(o)}/>`,
+  path: (d, c = "c1", o) => `<path d="${d}" class="${c}"${at(o)}/>`,
+  poly: (pts, c = "f1", o) => `<polygon points="${pts.map((p) => p.join(",")).join(" ")}" class="${c}"${at(o)}/>`,
+  arrowHead: (x, y, dir, c = "dot1") => { const s = 7; const p = { r: [[x, y], [x - s * 1.6, y - s], [x - s * 1.6, y + s]], l: [[x, y], [x + s * 1.6, y - s], [x + s * 1.6, y + s]], u: [[x, y], [x - s, y + s * 1.6], [x + s, y + s * 1.6]], d: [[x, y], [x - s, y - s * 1.6], [x + s, y - s * 1.6]] }[dir]; return `<polygon points="${p.map((q) => q.join(",")).join(" ")}" class="${c}"/>`; },
+};
+const ptsPath = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+
+/* ---------- animated stepper ---------- */
+function stepper(el, cfg) {
+  const W = cfg.w || 760, H = cfg.h || 400, steps = cfg.steps;
+  el.innerHTML = `<div class="stp"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cfg.label || "Animated diagram")}"></svg>
+    <div class="stp-cap" aria-live="polite"></div>
+    <div class="stp-ctl"><button class="b" data-a="back">◀ Back</button><button class="b pri" data-a="play">▶ Play</button><button class="b" data-a="next">Next ▶</button><button class="b" data-a="restart" aria-label="Restart">↻</button><span class="stp-dots"></span></div></div>`;
+  const svg = $("svg", el), cap = $(".stp-cap", el), dots = $(".stp-dots", el), playBtn = $("[data-a=play]", el);
+  let cur = 0, drawn = { ...cfg.base, ...steps[0].s }, raf = 0, timer = 0, playing = false;
+  steps.forEach((_, i) => { const d = document.createElement("button"); d.textContent = i + 1; d.setAttribute("aria-label", "Step " + (i + 1)); d.onclick = () => { stop(); go(i); }; dots.appendChild(d); });
+  const interp = (a, b, t) => { const o = {}; for (const k in b) o[k] = typeof b[k] === "number" && typeof a[k] === "number" ? a[k] + (b[k] - a[k]) * t : t > 0.5 ? b[k] : a[k] !== undefined ? a[k] : b[k]; return o; };
+  const paint = (s) => { drawn = s; svg.innerHTML = cfg.draw(s); };
+  function go(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    cap.innerHTML = steps[cur].cap;
+    $$("button", dots).forEach((d, k) => { d.classList.toggle("on", k === cur); d.classList.toggle("done", k < cur); });
+    const from = drawn, to = { ...cfg.base, ...steps[cur].s }, t0 = performance.now(), dur = reduced ? 0 : cfg.tween || 900;
+    cancelAnimationFrame(raf);
+    const tick = (now) => { const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; paint(interp(from, to, e)); if (t < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; clearTimeout(timer); playBtn.textContent = "▶ Play"; }
+  function advance() { if (!playing) return; if (cur >= steps.length - 1) return stop(); go(cur + 1); timer = setTimeout(advance, cfg.dwell || 4800); }
+  playBtn.onclick = () => { if (playing) return stop(); if (cur >= steps.length - 1) go(0); playing = true; playBtn.textContent = "❚❚ Pause"; timer = setTimeout(advance, cfg.dwell ? Math.min(cfg.dwell, 3000) : 2500); };
+  $("[data-a=back]", el).onclick = () => { stop(); go(cur - 1); };
+  $("[data-a=next]", el).onclick = () => { stop(); go(cur + 1); };
+  $("[data-a=restart]", el).onclick = () => { stop(); go(0); };
+  paint(drawn); go(0);
+}
+
+/* ---------- slider ---------- */
+function slider(el, o) {
+  const id = o.id;
+  el.innerHTML = `<div class="sl"><label for="${id}">${o.label}<output id="${id}o"></output></label><input type="range" id="${id}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${o.value}"></div>`;
+  const i = $("#" + id, el), out = $("#" + id + "o", el);
+  const upd = () => { out.textContent = (o.fmt || ((v) => v))(+i.value); o.onInput && o.onInput(+i.value); };
+  i.addEventListener("input", upd); upd();
+  return { get: () => +i.value, set: (v) => { i.value = v; upd(); } };
+}
+
+/* ---------- classify (also powers match) ---------- */
+function classify(el, o) {
+  const items = o.items.map((x, i) => ({ ...x, id: i })), cap = o.cap || 99;
+  el.classList.add("cls"); if (o.match) el.classList.add("match");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<div class="pool" data-b="pool" aria-label="Items to place"></div>
+    <div class="buckets">${o.buckets.map((b, i) => `<div class="bk" data-b="${i}"><h4>${b.label}</h4><div class="slot"></div></div>`).join("")}</div>
+    <div class="row"><button class="b pri" data-a="check">Check</button><button class="b" data-a="reset">Reset</button></div><div class="msg" aria-live="polite"></div>`;
+  const pool = $(".pool", el), msg = $(".msg", el);
+  let sel = null;
+  const chip = (it) => { const c = document.createElement("button"); c.className = "chip"; c.type = "button"; c.draggable = true; c.textContent = it.text; c.dataset.id = it.id;
+    c.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", it.id); sel = c; });
+    c.addEventListener("click", (e) => { e.stopPropagation(); if (sel === c) { c.classList.remove("sel"); sel = null; } else { sel && sel.classList.remove("sel"); sel = c; c.classList.add("sel"); } });
+    return c; };
+  const place = (c, zone) => {
+    const slot = zone === pool ? pool : $(".slot", zone);
+    if (zone !== pool && slot.children.length >= cap) { const old = slot.firstElementChild; pool.appendChild(old); }
+    slot.appendChild(c); c.classList.remove("sel", "ok", "no"); sel = null; msg.textContent = "";
+  };
+  const fill = () => { pool.innerHTML = ""; $$(".slot", el).forEach((s) => (s.innerHTML = "")); (o.noShuffle ? items : shuffle(items)).forEach((it) => pool.appendChild(chip(it))); msg.textContent = ""; };
+  [pool, ...$$(".bk", el)].forEach((z) => {
+    z.addEventListener("dragover", (e) => { e.preventDefault(); z.classList.add("over"); });
+    z.addEventListener("dragleave", () => z.classList.remove("over"));
+    z.addEventListener("drop", (e) => { e.preventDefault(); z.classList.remove("over"); const c = $(`[data-id="${e.dataTransfer.getData("text/plain")}"]`, el); c && place(c, z); });
+    z.addEventListener("click", () => { if (sel) place(sel, z); });
+  });
+  $("[data-a=check]", el).onclick = () => {
+    let ok = 0;
+    $$(".bk", el).forEach((b) => $$(".chip", b).forEach((c) => { const good = items[+c.dataset.id].b === +b.dataset.b; c.classList.toggle("ok", good); c.classList.toggle("no", !good); if (good) ok++; }));
+    const left = $$(".chip", pool).length;
+    msg.textContent = left ? `${left} still to place. ${ok} correct so far.` : ok === items.length ? "All correct. " + (o.done || "") : `${ok} of ${items.length} correct. Red ones are in the wrong place; move them and check again.`;
+  };
+  $("[data-a=reset]", el).onclick = fill;
+  fill();
+}
+function match(el, o) {
+  classify(el, { match: true, cap: 1, prompt: o.prompt, buckets: o.pairs.map((p) => ({ label: p[0] })), items: o.pairs.map((p, i) => ({ text: p[1], b: i })), done: o.done });
+}
+
+/* ---------- ordering ---------- */
+function order(el, o) {
+  el.classList.add("ord");
+  el.innerHTML = `${o.prompt ? `<p>${o.prompt}</p>` : ""}<ol></ol><div class="row"><button class="b pri" data-a="check">Check order</button><button class="b" data-a="reset">Shuffle again</button></div><div class="msg" aria-live="polite"></div>`;
+  const ol = $("ol", el), msg = $(".msg", el);
+  let dragEl = null;
+  const make = (t, id) => { const li = document.createElement("li"); li.draggable = true; li.dataset.id = id; li.innerHTML = `<span>${t}</span><button class="b" type="button" aria-label="Move up">↑</button><button class="b" type="button" aria-label="Move down">↓</button>`;
+    li.addEventListener("dragstart", () => { dragEl = li; li.classList.add("drag"); });
+    li.addEventListener("dragend", () => { li.classList.remove("drag"); dragEl = null; });
+    li.addEventListener("dragover", (e) => { e.preventDefault(); if (!dragEl || dragEl === li) return; const r = li.getBoundingClientRect(); ol.insertBefore(dragEl, e.clientY < r.top + r.height / 2 ? li : li.nextSibling); });
+    $$("button", li)[0].onclick = () => { li.previousElementSibling && ol.insertBefore(li, li.previousElementSibling); };
+    $$("button", li)[1].onclick = () => { li.nextElementSibling && ol.insertBefore(li.nextElementSibling, li); };
+    return li; };
+  const fill = () => { ol.innerHTML = ""; let s; do { s = shuffle(o.items.map((t, i) => [t, i])); } while (o.items.length > 1 && s.every((x, i) => x[1] === i)); s.forEach(([t, i]) => ol.appendChild(make(t, i))); msg.textContent = ""; };
+  $("[data-a=check]", el).onclick = () => { let ok = 0; $$("li", ol).forEach((li, i) => { const g = +li.dataset.id === i; li.classList.toggle("ok", g); li.classList.toggle("no", !g); if (g) ok++; }); msg.textContent = ok === o.items.length ? "Correct order. " + (o.done || "") : `${ok} of ${o.items.length} in the right place.`; };
+  $("[data-a=reset]", el).onclick = fill; fill();
+}
+
+/* ---------- multiple choice ---------- */
+function quiz(el, o) {
+  el.classList.add("qz");
+  let score = 0, answered = 0;
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p class="qt">${i + 1}. ${q.q}</p>${q.opts.map((t, k) => `<button class="opt" data-k="${k}">${String.fromCharCode(65 + k)}. ${t}</button>`).join("")}<div class="why"><b>${"Answer: " + String.fromCharCode(65 + q.a)}.</b> ${q.why}</div></div>`).join("") + `<div class="score" aria-live="polite"></div><button class="b" data-a="again">Try again</button>`;
+  const sc = $(".score", el);
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i];
+    $$(".opt", box).forEach((b) => b.addEventListener("click", () => { if (box.classList.contains("done")) return; box.classList.add("done"); answered++; const k = +b.dataset.k; if (k === q.a) score++; b.classList.add(k === q.a ? "ok" : "no"); $$(".opt", box)[q.a].classList.add("ok"); sc.textContent = `Score: ${score} / ${answered} answered (of ${o.qs.length})`; })); });
+  $("[data-a=again]", el).onclick = () => { score = answered = 0; sc.textContent = ""; $$(".q", el).forEach((b) => { b.classList.remove("done"); $$(".opt", b).forEach((x) => x.classList.remove("ok", "no")); }); };
+}
+
+/* ---------- calculations ---------- */
+function calc(el, o) {
+  el.classList.add("calc");
+  el.innerHTML = o.qs.map((q, i) => `<div class="q" data-i="${i}"><p>${i + 1}. ${q.q}</p>
+    <div class="row"><input type="text" inputmode="decimal" aria-label="Answer ${i + 1}" placeholder="${q.ph || "answer"}">${q.unit ? `<span>${q.unit}</span>` : ""}<button class="b pri" data-a="c">Check</button><button class="b" data-a="h">Hint</button><button class="b" data-a="s">Show working</button><span class="fb" aria-live="polite"></span></div>
+    <div class="sol" data-s="h">${q.hint || "Write the formula first, then substitute."}</div><div class="sol" data-s="s">${q.sol}</div></div>`).join("");
+  $$(".q", el).forEach((box) => { const q = o.qs[+box.dataset.i], inp = $("input", box), fb = $(".fb", box);
+    const check = () => { const v = parseFloat(inp.value.replace(/[,$%\s−]/g, (m) => (m === "−" ? "-" : ""))); const good = !isNaN(v) && Math.abs(v - q.a) <= (q.tol ?? 0.01); fb.textContent = good ? "✓ Correct" : "✗ Not quite"; fb.className = "fb " + (good ? "ok" : "no"); };
+    $("[data-a=c]", box).onclick = check; inp.addEventListener("keydown", (e) => e.key === "Enter" && check());
+    $("[data-a=h]", box).onclick = () => $("[data-s=h]", box).classList.toggle("show");
+    $("[data-a=s]", box).onclick = () => $("[data-s=s]", box).classList.toggle("show"); });
+}
+
+/* ---------- flashcards ---------- */
+function cards(el, o) {
+  let deck = o.cards.map((c) => c), i = 0, back = false, known = new Set();
+  el.classList.add("fc");
+  el.innerHTML = `<div class="face" tabindex="0" role="button" aria-label="Flip card"></div><div class="row" style="margin-top:10px"><button class="b" data-a="p">◀</button><button class="b" data-a="f">Flip</button><button class="b" data-a="n">▶</button><button class="b" data-a="s">Shuffle</button><button class="b pri" data-a="k">I know this</button><span class="note" data-c></span></div>`;
+  const face = $(".face", el), cnt = $("[data-c]", el);
+  const paint = () => { const c = deck[i]; face.className = "face" + (back ? " back" : ""); face.innerHTML = `<div><small>${back ? "Definition" : "Term"}</small>${back ? c[1] : "<b>" + c[0] + "</b>"}</div>`; cnt.textContent = `${i + 1} / ${deck.length} · known ${known.size}`; };
+  const flip = () => { back = !back; paint(); };
+  face.onclick = flip; face.onkeydown = (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), flip());
+  $("[data-a=f]", el).onclick = flip;
+  $("[data-a=n]", el).onclick = () => { i = (i + 1) % deck.length; back = false; paint(); };
+  $("[data-a=p]", el).onclick = () => { i = (i + deck.length - 1) % deck.length; back = false; paint(); };
+  $("[data-a=s]", el).onclick = () => { deck = shuffle(deck); i = 0; back = false; paint(); };
+  $("[data-a=k]", el).onclick = () => { known.add(deck[i][0]); i = (i + 1) % deck.length; back = false; paint(); };
+  paint();
+}
+
+window.Lib = { initTabs, SV, ptsPath, stepper, slider, classify, match, order, quiz, calc, cards, fmtN, esc };
+
+/* Generic axes-and-curves helper for micro diagrams. Plot({xmax,ymax,xl,yl}) returns mapping and drawing functions that build SVG strings. */
+function Plot(o) {
+  const W = o.W || 760, H = o.H || 400, l = o.l || 66, r = o.r || 36, t = o.t || 26, b = o.b || 50;
+  const X = (x) => l + (x / o.xmax) * (W - l - r), Y = (y) => H - b - (y / o.ymax) * (H - t - b);
+  const P = { W, H, X, Y };
+  P.axes = () => SV.line(X(0), Y(o.ymax), X(0), Y(0)) + SV.line(X(0), Y(0), X(o.xmax), Y(0))
+    + SV.text(X(0) + 8, t - 6, o.yl || "Price / costs (£)", "sm") + SV.text(X(o.xmax), Y(0) + 34, o.xl || "Quantity", "sm", { "text-anchor": "end" });
+  P.curve = (f, cls = "c1", x0 = 0, x1 = o.xmax, extra) => {
+    const pts = [];
+    for (let i = 0; i <= 80; i++) { const x = x0 + (x1 - x0) * i / 80, y = f(x); if (isFinite(y) && y >= -0.001 && y <= o.ymax) pts.push([X(x), Y(y)]); }
+    return pts.length > 1 ? SV.path(ptsPath(pts), cls, extra) : "";
+  };
+  P.seg = (xa, ya, xb, yb, cls = "c1", extra) => SV.line(X(xa), Y(ya), X(xb), Y(yb), cls, extra);
+  P.label = (x, y, txt, cls = "lbl bd t1", anchor = "start") => SV.text(X(x) + 4, Y(y) + 4, txt, cls, { "text-anchor": anchor });
+  P.guide = (x, y, extra) => SV.line(X(0), Y(y), X(x), Y(y), "gr", extra) + SV.line(X(x), Y(y), X(x), Y(0), "gr", extra);
+  P.dot = (x, y, cls = "dot1", r = 6, extra) => SV.circle(X(x), Y(y), r, cls, extra);
+  P.tx = (x, txt, cls = "sm") => SV.text(X(x), Y(0) + 18, txt, cls, { "text-anchor": "middle" });
+  P.ty = (y, txt, cls = "sm") => SV.text(X(0) - 8, Y(y) + 4, txt, cls, { "text-anchor": "end" });
+  P.rect = (xa, ya, xb, yb, cls = "f1", extra) => SV.rect(X(xa), Y(yb), X(xb) - X(xa), Y(ya) - Y(yb), cls, extra);
+  return P;
+}
+
+/* ---------- AD/AS ---------- */
+const PA = Plot({ xmax: 110, ymax: 110, xl: "Real GDP", yl: "Price level" });
+const SRAS = (s) => (x) => 10 + s + 0.8 * x, AD = (d) => (x) => 90 + d - 0.8 * x;
+function adas(st) {
+  const d = st.d || 0, s = st.s || 0, l = st.l || 0, L = st.L === undefined ? 50 : st.L;
+  const eq = (d, s) => { const q = (80 + d - s) / 1.6; return [q, AD(d)(q)]; };
+  let o = PA.axes();
+  if (L) { o += PA.seg(L, 0, L, 100, "c3") + PA.label(L, 104, Math.abs(l) > 2 ? "LRAS1" : "LRAS", "lbl bd t3", "middle") + PA.tx(L, "Yfe");
+    if (Math.abs(l) > 2) o += PA.seg(L + l, 0, L + l, 100, "c4 dash") + PA.label(L + l, 104, "LRAS2", "lbl bd t4", "middle"); }
+  o += PA.curve(SRAS(0), "c3") + PA.label(96, SRAS(0)(96) + 7, Math.abs(s) > 2 ? "SRAS1" : "SRAS", "lbl bd t3", "end")
+    + PA.curve(AD(0), "c1") + PA.label(96, AD(0)(96) + 7, Math.abs(d) > 2 ? "AD1" : "AD", "lbl bd t1");
+  const [q1, p1] = eq(0, 0);
+  o += PA.guide(q1, p1) + PA.dot(q1, p1) + PA.ty(p1, "P1") + (L === q1 ? "" : PA.tx(q1, "Y1"));
+  if (Math.abs(d) > 2) o += PA.curve(AD(d), "c4") + PA.label(d > 0 ? 36 : 12, d > 0 ? AD(d)(36) + 6 : AD(d)(12) - 7, "AD2", "lbl bd t4");
+  if (Math.abs(s) > 2) o += PA.curve(SRAS(s), "c2") + PA.label(s > 0 ? 72 : 96, SRAS(s)(s > 0 ? 72 : 96) + (s > 0 ? 7 : -7), "SRAS2", "lbl bd t2", "end");
+  if (Math.abs(d) > 2 || Math.abs(s) > 2) { const [q, p] = eq(d, s); o += PA.guide(q, p) + PA.dot(q, p, "dot4") + PA.ty(p, Math.abs(p - p1) > 3 ? "P2" : "") + PA.tx(q, Math.abs(q - q1) > 3 ? "Y2" : ""); }
+  return o;
+}
+const KY = (q) => q <= 40 ? 30 : 30 + (q - 40) ** 2 / 40;
+function kpic(st) {
+  const d = st.d || 0;
+  let lo = 0, hi = 80;
+  for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; AD(d)(m) > KY(m) ? (lo = m) : (hi = m); }
+  const q = lo, p = q > 79.9 ? AD(d)(80) : KY(q);
+  return PA.axes() + PA.curve(KY, "c3", 0, 80) + PA.seg(80, 70, 80, 105, "c3") + PA.label(80, 108, "LRAS", "lbl bd t3", "middle")
+    + PA.curve(AD(d), "c1") + PA.label(14, AD(d)(14) + 7, "AD", "lbl bd t1") + PA.guide(q, p) + PA.dot(q, p) + PA.tx(q, "Y") + PA.ty(p, "P") + PA.tx(80, q > 75 ? "" : "Yfe");
+}
+/* scenario buttons driving a diagram */
+function scen(el, list, draw = adas) {
+  el.innerHTML = `<div class="row" role="group" aria-label="Scenarios"></div><svg viewBox="0 0 760 400" role="img" aria-label="Diagram for the chosen scenario"></svg><div class="verdict" aria-live="polite"></div>`;
+  const row = $(".row", el), svg = $("svg", el), out = $(".verdict", el);
+  const show = (i) => { svg.innerHTML = draw(list[i][1]); out.innerHTML = list[i][2]; $$("button", row).forEach((b, j) => b.classList.toggle("pri", i === j)); };
+  list.forEach(([t], i) => { const b = document.createElement("button"); b.className = "b"; b.type = "button"; b.textContent = t; b.onclick = () => show(i); row.appendChild(b); });
+  show(0);
+}
+
+$("#adStatic").innerHTML = adas({ d: 26, L: 0 });
+Lib.stepper($("#st1"), { w: 760, h: 400, label: "Shifts in AD", base: { d: 0 }, draw: (s) => adas({ d: s.d, L: 0 }), steps: [
+  { cap: "One AD curve. A change in the price level alone moves us along it.", s: {} },
+  { cap: "Income tax is cut: disposable income and consumption rise, so AD shifts <b>right</b>.", s: { d: 24 } },
+  { cap: "Interest rates rise sharply: consumption and investment fall, so AD shifts <b>left</b>.", s: { d: -26 } },
+] });
+Lib.stepper($("#st2"), { w: 760, h: 400, label: "Fall in investment", base: { d: 0 }, draw: (s) => adas({ d: s.d, L: 0 }), steps: [
+  { cap: "The economy is in equilibrium.", s: {} },
+  { cap: "Business confidence collapses and firms postpone projects.", s: { d: -12 } },
+  { cap: "Lower investment shifts AD left: real GDP and the price level are lower than before.", s: { d: -28 } },
+] });
+const V = { C: 1400, I: 350, G: 450, X: 700, M: 750 };
+function sum() { const ad = V.C + V.I + V.G + V.X - V.M, f = (n) => Lib.fmtN(100 * n / ad, 1) + "%";
+  $("#sumOut").innerHTML = `AD = <b>£${ad}bn</b>. C ${f(V.C)}, I ${f(V.I)}, G ${f(V.G)}, net trade £${V.X - V.M}bn (${f(V.X - V.M)}).`; }
+[["C", "Consumption ", 1000, 1800], ["I", "Investment ", 200, 500], ["G", "Government spending ", 300, 600], ["X", "Exports ", 500, 900], ["M", "Imports ", 500, 1000]].forEach(([k, label, min, max]) =>
+  Lib.slider($("#sl" + k), { id: "ad" + k, label, min, max, step: 10, value: V[k], fmt: (v) => "£" + v + "bn", onInput: (v) => { V[k] = v; sum(); } }));
+scen($("#lab"), [
+  ["House prices surge", { d: 24, L: 0 }, "Positive wealth effect: consumption may rise and AD shifts right."],
+  ["Pound appreciates", { d: -22, L: 0 }, "Exports dearer and imports cheaper: net trade may fall and AD shifts left."],
+  ["World recession", { d: -28, L: 0 }, "Demand for exports falls, and confidence and investment may follow."],
+  ["Government builds rail", { d: 22, L: 0 }, "Government investment raises AD now and may raise AS later."],
+  ["Saving ratio rises", { d: -20, L: 0 }, "Households spend a smaller share of income, so consumption may fall."],
+]);
+/* ---------- practise ---------- */
+Lib.classify($("#cl1"), { prompt: "Sort each example.", buckets: [{"label": "Consumption"}, {"label": "Investment"}, {"label": "Government spending"}, {"label": "Exports"}, {"label": "Imports"}, {"label": "Not part of AD"}], items: [{"text": "A family buys a new sofa", "b": 0}, {"text": "A student pays for a haircut", "b": 0}, {"text": "A bakery buys a new oven", "b": 1}, {"text": "A water firm lays new pipes", "b": 1}, {"text": "Paying state school teachers", "b": 2}, {"text": "Buying medicines for public hospitals", "b": 2}, {"text": "A US firm buys British legal advice", "b": 3}, {"text": "A UK shop buys phones made in China", "b": 4}, {"text": "State pension payments", "b": 5}, {"text": "Buying second-hand shares", "b": 5}] });
+Lib.classify($("#cl2"), { prompt: "What happens to AD?", buckets: [{"label": "AD shifts right"}, {"label": "AD shifts left"}, {"label": "Movement along AD"}], items: [{"text": "Interest rates are cut", "b": 0}, {"text": "Consumer confidence improves", "b": 0}, {"text": "A major trading partner booms", "b": 0}, {"text": "Income tax rises", "b": 1}, {"text": "Banks restrict lending", "b": 1}, {"text": "The exchange rate rises sharply", "b": 1}, {"text": "The price level rises because costs increase", "b": 2}, {"text": "The price level falls after oil gets cheaper", "b": 2}] });
+Lib.match($("#m1"), { prompt: "Match each term to its meaning.", pairs: [["Disposable income", "Income after direct tax plus benefits"], ["Saving ratio", "Saving as a percentage of disposable income"], ["Net investment", "Gross investment minus depreciation"], ["Animal spirits", "Keynes's term for instinct and mood in decisions"], ["Wealth effect", "Spending changes because asset values change"], ["Accelerator", "Investment responds to the rate of change of output"]] });
+Lib.order($("#o1"), { prompt: "Order the chain of reasoning.", items: ["The Bank of England cuts Bank Rate", "Borrowing becomes cheaper and saving less rewarding", "Consumption and investment are likely to rise", "AD shifts right", "Real output and employment may rise", "The price level may also rise"], done: "Effects can take well over a year to work through." });
+Lib.calc($("#ca1"), { qs: [{"q": "C = £900bn, I = £200bn, G = £250bn, X = £300bn, M = £350bn. Calculate AD.", "a": 1300, "unit": "£bn", "sol": "900 + 200 + 250 + 300 − 350 = <b>£1,300bn</b>"}, {"q": "Using those figures, what percentage of AD is consumption? One decimal place.", "a": 69.2, "unit": "%", "sol": "900 ÷ 1,300 × 100 = <b>69.2%</b>"}, {"q": "Gross investment is £80bn and depreciation £55bn. Calculate net investment.", "a": 25, "unit": "£bn", "sol": "80 − 55 = <b>£25bn</b>"}, {"q": "Disposable income is £40,000 and £3,000 is saved. Calculate the saving ratio.", "a": 7.5, "unit": "%", "sol": "3,000 ÷ 40,000 × 100 = <b>7.5%</b>"}, {"q": "Disposable income rises by £500 and consumption rises by £400. Calculate the marginal propensity to consume.", "a": 0.8, "unit": "", "sol": "400 ÷ 500 = <b>0.8</b>"}] });
+Lib.quiz($("#qz1"), { qs: [{"q": "Which is the largest part of UK AD?", "opts": ["Investment", "Consumption", "Government spending", "Net trade"], "a": 1, "why": "Household spending is about 60%."}, {"q": "A change in the price level causes:", "opts": ["A shift of AD", "A movement along AD", "A shift of LRAS", "No change"], "a": 1, "why": "Other factors shift the curve."}, {"q": "Which is excluded from G?", "opts": ["Nurses' pay", "State pensions", "Road repairs", "Army equipment"], "a": 1, "why": "Pensions are transfer payments."}, {"q": "A stronger pound is likely to:", "opts": ["Raise net exports", "Lower net exports", "Raise export volumes", "Shift AD right"], "a": 1, "why": "Exports become dearer."}, {"q": "Higher interest rates are likely to:", "opts": ["Raise investment", "Lower investment", "Raise consumption", "Lower saving"], "a": 1, "why": "Borrowing costs more."}, {"q": "Depreciation is:", "opts": ["A fall in the currency only", "Capital wearing out or becoming obsolete", "Negative saving", "A tax"], "a": 1, "why": "Here it means loss of capital value."}, {"q": "Rising house prices may:", "opts": ["Cut consumption", "Raise consumption", "Raise the saving ratio", "Cut confidence"], "a": 1, "why": "Owners feel wealthier."}] });
+Lib.cards($("#fc1"), { cards: [["Aggregate demand", "Total planned spending on a country's output at each price level."], ["Consumption", "Household spending on goods and services."], ["Investment", "Spending on capital goods."], ["Gross investment", "Total investment before depreciation."], ["Net investment", "Gross investment minus depreciation."], ["Government expenditure", "Spending on public goods and services, excluding transfers."], ["Net trade", "Exports minus imports."], ["Disposable income", "Income after direct taxes and benefits."], ["Saving ratio", "Share of disposable income saved."], ["Protectionism", "Policies such as tariffs that restrict imports."]] });
+
+Lib.initTabs();
+</script>
+</body></html>

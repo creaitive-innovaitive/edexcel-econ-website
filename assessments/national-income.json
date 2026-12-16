@@ -1,0 +1,199 @@
+{
+ "slug": "national-income",
+ "title": "National Income: assessment",
+ "pass_pct": 70,
+ "questions": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "q": "Which is a withdrawal?",
+   "opts": [
+    "Investment",
+    "Saving",
+    "Exports",
+    "Government spending"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Injections and withdrawals",
+   "ok": "Correct: It leaves the circular flow.",
+   "fb": "It leaves the circular flow. Review the Learn tab.",
+   "model": "Saving"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "q": "Which is a flow?",
+   "opts": [
+    "A house",
+    "Annual wages",
+    "Shares held",
+    "A pension pot"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Circular flow",
+   "ok": "Correct: It is received over time.",
+   "fb": "It is received over time. Review the Learn tab.",
+   "model": "Annual wages"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "q": "If J exceeds W, national income is likely to:",
+   "opts": [
+    "Fall",
+    "Rise",
+    "Stay the same",
+    "Become zero"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Injections and withdrawals",
+   "ok": "Correct: Spending is being added.",
+   "fb": "Spending is being added. Review the Learn tab.",
+   "model": "Rise"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "q": "Equilibrium real output is where:",
+   "opts": [
+    "AD = AS",
+    "X = 0",
+    "G = 0",
+    "Prices are zero"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Equilibrium",
+   "ok": "Correct: Demand equals supply.",
+   "fb": "Demand equals supply. Review the Learn tab.",
+   "model": "AD = AS"
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "q": "A rightward AD shift usually:",
+   "opts": [
+    "Cuts output",
+    "Raises output and price level",
+    "Cuts prices only",
+    "Shifts LRAS left"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Equilibrium",
+   "ok": "Correct: Movement up the SRAS curve.",
+   "fb": "Movement up the SRAS curve. Review the Learn tab.",
+   "model": "Raises output and price level"
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "q": "The multiplier formula is:",
+   "opts": [
+    "1 / MPC",
+    "1 / MPW",
+    "MPW / 1",
+    "MPC + MPS"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Multiplier",
+   "ok": "Correct: It is the reciprocal of the withdrawals share.",
+   "fb": "It is the reciprocal of the withdrawals share. Review the Learn tab.",
+   "model": "1 / MPW"
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "q": "A higher MPT will make the multiplier:",
+   "opts": [
+    "Larger",
+    "Smaller",
+    "Unchanged",
+    "Infinite"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Multiplier",
+   "ok": "Correct: More is taken each round.",
+   "fb": "More is taken each round. Review the Learn tab.",
+   "model": "Smaller"
+  },
+  {
+   "id": "q8",
+   "type": "mcq",
+   "q": "A higher MPC will make the multiplier:",
+   "opts": [
+    "Larger",
+    "Smaller",
+    "Zero",
+    "Negative"
+   ],
+   "ans": "0",
+   "marks": 1,
+   "topic": "Multiplier",
+   "ok": "Correct: More is passed on.",
+   "fb": "More is passed on. Review the Learn tab.",
+   "model": "Larger"
+  },
+  {
+   "id": "q9",
+   "type": "mcq",
+   "q": "The multiplier effect on output is weakest when:",
+   "opts": [
+    "There is spare capacity",
+    "The economy is at full capacity",
+    "MPC is high",
+    "Imports are low"
+   ],
+   "ans": "1",
+   "marks": 1,
+   "topic": "Significance",
+   "ok": "Correct: Extra demand mainly raises prices.",
+   "fb": "Extra demand mainly raises prices. Review the Learn tab.",
+   "model": "The economy is at full capacity"
+  },
+  {
+   "id": "q10",
+   "type": "num",
+   "q": "MPC = 0.6. Multiplier?",
+   "ans": 2.5,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 1 / 0.4.",
+   "fb": "1 / 0.4. Check the worked examples.",
+   "model": "2.5"
+  },
+  {
+   "id": "q11",
+   "type": "num",
+   "q": "MPS 0.05, MPT 0.25, MPM 0.2. Multiplier?",
+   "ans": 2,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 1 / 0.5.",
+   "fb": "1 / 0.5. Check the worked examples.",
+   "model": "2"
+  },
+  {
+   "id": "q12",
+   "type": "num",
+   "q": "Multiplier 1.5 and injection £20bn. Change in national income in £bn?",
+   "ans": 30,
+   "tol": 0.05,
+   "marks": 1,
+   "topic": "Calculations",
+   "hint": "Enter a number.",
+   "ok": "Correct: 20 x 1.5.",
+   "fb": "20 x 1.5. Check the worked examples.",
+   "model": "30"
+  }
+ ]
+}
