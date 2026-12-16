@@ -4,11 +4,12 @@
 #Assess|10|Question text     one question, in order
 = 3                          keep the page's existing question 3 unchanged (e.g. a calculation)
 > Extract: ...               short context printed with the question
-D: ...                       diagram the answer should include
+D: ...                       caption of the diagram, which is drawn by examdiagrams.py
 {K}text {A}text {N}text      one answer paragraph per line, coloured by assessment objective
 ! ...                        common mistake
 """
 import re, sys, pathlib
+from examdiagrams import figure
 
 KIT = pathlib.Path(__file__).parent / "artifact-kit"
 SPLIT = {8: "KAA 6 + evaluation 2", 10: "KAA 6 + evaluation 4", 12: "KAA 8 + evaluation 4", 15: "KAA 9 + evaluation 6", 25: "KAA 16 + evaluation 9"}
@@ -23,9 +24,9 @@ def para(line):
     assert not bits[0].strip(), "untagged text: " + line[:60]
     return "<p>" + " ".join(f'<span class="mk {c.lower()}" data-t="{c}">{t.strip()}</span>' for c, t in zip(bits[1::2], bits[2::2])) + "</p>"
 
-def render(n, cmd, marks, question, lines):
+def render(page, n, cmd, marks, question, lines):
     ctx = "".join(f'<div class="tip"><b class="h">Extract</b>{l[1:].strip()}</div>' for l in lines if l.startswith(">"))
-    dia = "".join(f'<div class="tip"><b class="h">Diagram to include</b>{l[2:].strip()}</div>' for l in lines if l.startswith("D:"))
+    dia = "".join(figure(page, n, l[2:].strip()) for l in lines if l.startswith("D:"))
     ans = "".join(para(l) for l in lines if l.startswith("{"))
     warn = "".join(f'<div class="warn"><b class="h">Common mistake</b>{l[1:].strip()}</div>' for l in lines if l.startswith("!"))
     assert ans, question
@@ -46,7 +47,7 @@ def apply(name, qs):
         if q[0] == "=":
             new.append(re.sub(r"<summary>Q\d+ ", f"<summary>Q{i} ", old[int(q[1]) - 1]))
         else:
-            new.append(render(i, q[0], int(q[1]), q[2], q[3]))
+            new.append(render(name, i, q[0], int(q[1]), q[2], q[3]))
     first, last = s.index(old[0]), s.index(old[-1]) + len(old[-1])
     s = s[:first] + "".join(new) + s[last:]
     s = re.sub(r"<p>Written in the style of Edexcel (Paper \d)\..*?</p>", lambda m: "<p>" + INTRO.format(paper=m[1]) + "</p>", s)
