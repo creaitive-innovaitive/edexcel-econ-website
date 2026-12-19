@@ -197,6 +197,12 @@ ARTIFACTS = [
      "desc": "All 89 Theme 3 questions from Papers 1 and 3 (2017 to 2025), filterable by topic, command word and marks.",
      "places": [(A, "exam-technique"), (A, "paper-3")]},
 
+    {"src": "exam-papers-guide", "title": "How the Exam Papers Work", "kind": "Exam technique",
+     "desc": "The three 9EC0 papers: themes, sections, question choice, marks and timing.",
+     "places": [(A, "exam-technique"), (A, "paper-3")]},
+    {"src": "quantitative-skills", "title": "Quantitative Skills", "kind": "Exam technique",
+     "desc": "Index numbers, real values, percentages, median and quantiles, composite indicators and seasonal adjustment, with practice.",
+     "places": [(A, "exam-technique")]},
     {"src": "technique-command-words", "title": "Command Words and Mark Allocation", "kind": "Exam technique",
      "desc": "What each Edexcel command word asks for and how marks are split across knowledge, application, analysis and evaluation.",
      "places": [(A, "exam-technique")]},
